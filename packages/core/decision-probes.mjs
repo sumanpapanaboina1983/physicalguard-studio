@@ -109,3 +109,11 @@ export function custodyGate({graspObserved,inStaging,released}){
  if(released&&inStaging)return {sourceUnits:0,stagingUnits:1}
  return {sourceUnits:0,stagingUnits:0}
 }
+// Fleet map telemetry focus gate. A sample for a robot other than the one selected
+// is never shown, regardless of freshness — selection alone decides whose pose is
+// visible, so a late reply for the previous robot can never bleed into the display.
+export function telemetryFocusGate({selected,sampleRobot,fresh}){
+ if(selected!==sampleRobot)return {showPose:false,label:'unknown'}
+ if(!fresh)return {showPose:false,label:'stale'}
+ return {showPose:true,label:'current'}
+}
