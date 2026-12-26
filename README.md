@@ -58,7 +58,7 @@ Start with the [roadmap](specifications/delivery-phases.md). Capture genuine too
 
 ## AWS Amplify deployment status
 
-A real AWS Amplify Gen 3 app, `physicalguard-preview`, is deployed from the static review build (`npm run stage:preview` → `dist/amplify-preview`; synthetic demo data only, no API, database or credentials). Deployment `3tdrmfp7bs` is live at `https://preview-amyo--physicalguard-preview.amplify.app`.
+A real AWS Amplify Gen 3 app, `physicalguard-preview`, is deployed with the static Studio UI **and** the real `apps/api` server behind it, backed by Amplify Gen 3's own managed Postgres (`npm run stage:app` → `dist/amplify-app`) — not a demo-data-only static preview. Deployment `rkp3iuqvzm` is live at `https://preview-amyo--physicalguard-preview.amplify.app`. Verified against the real public URL with two independent, signed-out clients each creating their own session and reading only their own workspace (D00-F05); see its evidence report for the full walkthrough.
 
 **It is deliberately private right now**, gated behind AWS sign-in (Amplify Gen 3 access control, IAM Identity Center, scope `all`) so it is not publicly reachable before the hackathon submission is ready. An anonymous request gets a `302` to AWS sign-in, not the site.
 
@@ -74,7 +74,7 @@ To re-gate it afterward:
 aws amplifygen3 access-control enable --env preview --profile pg-personal
 ~~~
 
-Full command log, the exact diff, and the AWS org policy history behind this (including how an earlier Service Control Policy block on `amplifygen3:*` was found and later lifted) are in [evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md](evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md) and [specifications/hackathon/aws-pending-actions.md](specifications/hackathon/aws-pending-actions.md). `infrastructure/aws/amplify.jsonc` holds the app's persistent identity so `npm run stage:preview` never orphans it.
+Full command log, the exact diff, and the AWS org policy history behind this (including how an earlier Service Control Policy block on `amplifygen3:*` was found and later lifted) are in [evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md](evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md), [evidence/feature-verification/3.0.0/D00-F05/verification-report.md](evidence/feature-verification/3.0.0/D00-F05/verification-report.md) and [specifications/hackathon/aws-pending-actions.md](specifications/hackathon/aws-pending-actions.md). `infrastructure/aws/amplify.jsonc` holds the app's persistent identity so `npm run stage:app` never orphans it; `infrastructure/aws/bootstrap.sh` replays the whole setup (IAM user, build, backend, access control, environment variables) idempotently for a fresh AWS account.
 
 [Technology decisions](specifications/tech-stack.md) · [Local API](specifications/local-api.md) · [Hackathon evidence](specifications/hackathon/evidence-index.md) · [AWS preview runbook](infrastructure/aws/README.md)
 

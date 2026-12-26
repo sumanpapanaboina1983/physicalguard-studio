@@ -46,6 +46,7 @@
     "links": "node tools/check-links.mjs",
     "boundaries": "node tools/boundaries.mjs",
     "stage:preview": "node infrastructure/aws/stage.mjs",
+    "stage:app": "node infrastructure/aws/stage-app.mjs",
     "test:security": "node --test tests/security/*.test.ts",
     "test:contracts": "node --test tests/contracts/*.test.ts",
     "test:browser:plan": "node tools/plan-tests.mjs"

@@ -58,7 +58,7 @@ function implementation(tx: Tx, close: () => Promise<void>): Store {
         for (const [version, file] of MIGRATIONS) {
           if ((await q("select version from pgstudio_migrations where version=$1", [version])).length)
             continue;
-          const ddl = await readFile(new URL(`../migrations/${file}`, import.meta.url), "utf8");
+          const ddl = await readFile(new URL(`../sql/${file}`, import.meta.url), "utf8");
           for (const s of ddl.split(";")) if (s.trim()) await q(s);
           await q("insert into pgstudio_migrations(version) values ($1)", [version]);
         }
@@ -145,34 +145,44 @@ function implementation(tx: Tx, close: () => Promise<void>): Store {
     close,
   };
 }
+function poolStore(pool: pg.Pool): Store {
+  return implementation(
+    async (work) => {
+      const client = await pool.connect();
+      try {
+        await client.query("BEGIN");
+        const out = await work(async (s, a = []) => (await client.query(s, a)).rows);
+        await client.query("COMMIT");
+        return out;
+      } catch (e) {
+        await client.query("ROLLBACK");
+        throw e;
+      } finally {
+        client.release();
+      }
+    },
+    () => pool.end(),
+  );
+}
 export async function openStore(
   mode = process.env.PG_STORE ?? "embedded",
   data = process.env.PG_DATA ?? ".local/pg",
 ): Promise<Store> {
   if (mode === "postgres") {
     if (!process.env.DATABASE_URL) throw Error("DATABASE_URL required");
-    const pool = new pg.Pool({
-      connectionString: process.env.DATABASE_URL,
-      max: 5,
-      connectionTimeoutMillis: 5000,
-    });
-    return implementation(
-      async (work) => {
-        const client = await pool.connect();
-        try {
-          await client.query("BEGIN");
-          const out = await work(async (s, a = []) => (await client.query(s, a)).rows);
-          await client.query("COMMIT");
-          return out;
-        } catch (e) {
-          await client.query("ROLLBACK");
-          throw e;
-        } finally {
-          client.release();
-        }
-      },
-      () => pool.end(),
+    return poolStore(
+      new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 5, connectionTimeoutMillis: 5000 }),
     );
+  }
+  if (mode === "amplify") {
+    // Deployed behind Amplify Gen 3: amplify_admin on the branch's managed Postgres, reached
+    // through its relay. db-js reads AMPLIFY_BACKEND_BRANCH_ARN and the AMPLIFY_DATABASE_*
+    // variables the deployment sets; there is no static connection string because the password
+    // is a Sign-In token. This bypasses Amplify's own RLS/Data API entirely — our own schema
+    // and session scoping are unrelated to it and own authorization themselves.
+    const { createDatabaseConnector } = await import("@aws-amplifygen3/db-js");
+    const config = await createDatabaseConnector().pgConfig();
+    return poolStore(new pg.Pool({ ...config, max: 5, connectionTimeoutMillis: 5000 }));
   }
   if (!["embedded", "memory"].includes(mode)) throw Error("Unknown PG_STORE");
   if (mode === "embedded") await mkdir(data, { recursive: true });

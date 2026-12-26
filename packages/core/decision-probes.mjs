@@ -43,6 +43,15 @@ export function eligibilitySubset({siteKnown,proofExists,nowMs,expiresMs}){
  const reason=!siteKnown?'context':!proofExists?'missing':nowMs>=expiresMs?'expired':'clear'
  return {verdict:reason==='clear'?'eligible':'held',reason}
 }
+// Cloud environment readiness: a host without trusted transaction support blocks
+// authorization rollout even when static hosting and reachability both check out.
+export function cloudEnvironmentGate({quota,publicReachable,trustedWrites,buildMatch}){
+ if(!quota)return {state:'quotaBlocked'}
+ if(!publicReachable)return {state:'unreachable'}
+ if(!trustedWrites)return {state:'staticOnly'}
+ if(!buildMatch)return {state:'wrongBuild'}
+ return {state:'previewReady'}
+}
 // Status badge projection: label and icon never depend on color alone, and a missing
 // font never changes which icon or label a status gets.
 export function badgeProjection({status}){

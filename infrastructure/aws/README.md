@@ -4,17 +4,21 @@
 
 `npm run stage:preview` creates `dist/amplify-preview` from the new Claude UI, including local assets and licenses. The local debug export is stripped. This static review build has synthetic data only. It excludes the API, engineering panel and WASM worker. No AWS call occurs. The sample [amplify.yml](amplify.yml) is supplied here for review, outside auto-discovery at the repository root. Set the build image to the Node and npm versions in the root manifest. Reproduce locally before activating any hosting path.
 
-## Deployed: Amplify Gen 3 app `physicalguard-preview` (private, gated)
+## Deployed: Amplify Gen 3 app `physicalguard-preview` (full stack, private, gated)
 
-Step 3 of the plan below is done for real, not just reproduced locally. `amplify.jsonc` (committed here, restored into `dist/amplify-preview` by `stage.mjs` on every build since that folder is wiped each run) is the app's identity. Current state:
+Step 3 of the plan below, and D00-F05, are done for real, not just reproduced locally: this is the static Studio UI **and** the real `apps/api` server, backed by Amplify Gen 3's own managed Postgres — not a browser-fixture-only preview. `infrastructure/aws/amplify.jsonc` (committed here, restored into `dist/amplify-app` by `stage-app.mjs` on every build since that folder is wiped each run) is the app's identity. Current state:
 
-- App: `physicalguard-preview`, region `us-east-2`, environments `preview` and `production`.
-- Last deployment: `3tdrmfp7bs`, URL `https://preview-amyo--physicalguard-preview.amplify.app`.
-- Access control: **enabled** on `preview` (IAM Identity Center, scope `all`) — not publicly reachable. This is intentional: the submission isn't ready yet. Confirm with `curl -sI <url>` (expect `302` to AWS sign-in) or `aws amplifygen3 access-control list --profile pg-personal`.
-- To redeploy after a Studio change: `npm run stage:preview && (cd dist/amplify-preview && aws amplifygen3 deploy --prebuilt . --profile pg-personal)`.
+- App: `physicalguard-preview`, region `us-east-2`, environments `preview` and `production`. Backend: `READY` (managed Postgres on branch `source-upload`).
+- Last deployment: `rkp3iuqvzm`, URL `https://preview-amyo--physicalguard-preview.amplify.app`. `/api/*` routes to the real server; everything else to the static UI.
+- Environment variables set on `preview`: `PG_STORE=amplify` (use the managed Postgres, not the embedded/ephemeral fallback) and `PUBLIC_ORIGIN` (the real deployed URL, so the server's own same-origin check passes for real requests).
+- Access control: **enabled** on `preview` (IAM Identity Center, scope `all`) — not publicly reachable. This is intentional: the submission isn't ready yet. Confirm with `curl -sI <url>` (expect `302`/`403` without sign-in) or `aws amplifygen3 access-control list --profile pg-personal`.
+- To redeploy after a Studio or server change: `npm run stage:app && (cd dist/amplify-app && npx @aws-amplifygen3/adapter-nodejs build --entrypoint server.mjs --route /api --static-dir public && cp -r sql .amplify/compute/sql && aws amplifygen3 deploy --prebuilt .amplify --profile pg-personal)`.
 - To open publicly for submission (HC05): `aws amplifygen3 access-control disable --env preview --profile pg-personal` — no confirmation prompt, takes effect immediately.
+- The earlier, static-only build (`npm run stage:preview` → `dist/amplify-preview`, [`stage.mjs`](stage.mjs)) still exists for a UI-only local/offline review; it is no longer what gets deployed.
 
-Full command log and the AWS org policy history (an earlier Service Control Policy denied `amplifygen3:*`; later lifted, re-verified live): [evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md](../../evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md).
+Full command log, the AWS org policy history (an earlier Service Control Policy denied `amplifygen3:*`; later lifted, re-verified live), and the full D00-F05 walkthrough (two real isolated clients against the live backend): [evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md](../../evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md), [evidence/feature-verification/3.0.0/D00-F05/verification-report.md](../../evidence/feature-verification/3.0.0/D00-F05/verification-report.md).
+
+Everything above was first done by hand. [`bootstrap.sh`](bootstrap.sh) replays the IAM user, app creation and access-control gating as idempotent AWS CLI steps, so the same app can be stood up again in a different AWS account without re-deriving these commands. AWS-native tooling only (CLI + Amplify Gen 3's own `amplify.jsonc`), no Terraform — Amplify Gen 3 is CloudFormation-backed (`AWS::AmplifyGen3::App`/`Environment`) but its own CLI reading this committed config is its intended reproduction path.
 
 ## D00-F01 through D00-F05
 
