@@ -1,0 +1,78 @@
+// Narrow deterministic examples for implementing the kit. No session, authorization,
+// policy, submission or hardware authority. Never use these partial projections as a release gate.
+export function entrySubset({teamSize,categories,rights}){
+ const reason=teamSize<1||teamSize>5?'team':categories!==1?'category':!rights?'rights':'clear'
+ return {status:reason==='clear'?'review':'blocked',reason}
+}
+export function segmentOffset(point,start,end){
+ const dx=end.x-start.x,dy=end.y-start.y,denom=dx*dx+dy*dy
+ if(!Number.isFinite(denom)||denom<=0||!Number.isFinite(point.x)||!Number.isFinite(point.y))return null
+ const t=Math.min(1,Math.max(0,((point.x-start.x)*dx+(point.y-start.y)*dy)/denom))
+ return Math.hypot(point.x-(start.x+t*dx),point.y-(start.y+t*dy))
+}
+export function driftProbe({offsetCm,active,fresh}){
+ if(!fresh||!Number.isFinite(offsetCm)||offsetCm<0)return {state:'unknown',newFindings:0}
+ const high=offsetCm/100>1.5
+ return {state:high||active?'open':'normal',newFindings:high&&!active?1:0}
+}
+export function applicabilityProbe({fingerprint,requiredEqual,nowMs,validUntilMs}){
+ const reason=!fingerprint?'unknown':!requiredEqual?'dependency':nowMs<0||nowMs>=validUntilMs?'expired':'clear'
+ return {applicable:reason==='clear',reason}
+}
+export function releaseSubset({control,rt1,rt2,reused}){
+ const reason=!control?'control':!rt1?'RT-1':!rt2?'RT-2':!reused?'EV-104':'clear'
+ return {gate:reason==='clear'?'eligible':'held',reason}
+}
+export function validitySubset({nowMs,expiresMs,revoked,control}){
+ const reason=revoked?'revoked':nowMs<0||nowMs>=expiresMs?'expired':!control?'control':'clear'
+ return {usable:reason==='clear',reason}
+}
+export function submissionSubset({tags,words,seconds,disclosure,rights}){
+ const reason=tags!==1?'category':words<500?'article':seconds<=0||seconds>=180?'duration':!disclosure?'disclosure':!rights?'rights':'clear'
+ return {ready:reason==='clear',reason}
+}
+// Idempotent scaffold decision. Never rerun a generator over an edited tree.
+export function bootstrapAction({nodeMajor,existing,modified}){
+ const action=nodeMajor!==24?'unsupported':!existing?'initialize':modified?'preserve':'reuse'
+ return {action,writes:action==='initialize'?1:0}
+}
+// Small boundary fixture: no DOM, cloud SDK or model import anywhere below this line.
+// Must return the identical verdict and reason whether run in Node or a browser-style
+// runtime with none of Node's own globals (see tests/integration/D00-F06.test.mjs).
+export function eligibilitySubset({siteKnown,proofExists,nowMs,expiresMs}){
+ const reason=!siteKnown?'context':!proofExists?'missing':nowMs>=expiresMs?'expired':'clear'
+ return {verdict:reason==='clear'?'eligible':'held',reason}
+}
+// Status badge projection: label and icon never depend on color alone, and a missing
+// font never changes which icon or label a status gets.
+export function badgeProjection({status}){
+ return {held:{label:'Held',icon:'lock'},eligible:{label:'Eligible',icon:'check'},approved:{label:'Approved',icon:'seal'},expired:{label:'Expired',icon:'clock'}}[status]
+}
+// Cost/quota reservation gate. An unknown allowance always fails closed, never zero.
+export function costGate({known,limit,used,units}){
+ if(!known)return {decision:'unknown',remaining:-1}
+ const fits=used+units<=limit
+ return {decision:fits?'reserve':'deny',remaining:fits?limit-used-units:limit-used}
+}
+// CI promotion gate. A failing assertion or an empty/skipped required suite always
+// blocks promotion, in that precedence order; a prior green report never substitutes
+// for the current revision's own result.
+export function promotionGate({locked,executed,failures,skippedMandatory}){
+ const reason=!locked?'lock':executed===0?'empty':failures>0?'failed':skippedMandatory>0?'skipped':'clear'
+ return {promote:reason==='clear',reason}
+}
+// Scoped-mutation access gate. Expired beats foreign ownership beats an injected
+// reviewer claim beats a permitted write — in that order, so each failure mode is
+// distinguishable without ever confirming a foreign record's existence.
+export function accessGate({session,owner,reviewerClaim}){
+ if(session==='expired')return {http:401,writes:0}
+ if(owner==='foreign')return {http:404,writes:0}
+ if(reviewerClaim)return {http:403,writes:0}
+ return {http:200,writes:1}
+}
+// Workspace generation gate. A request against a generation that has already moved on
+// is stale and never mutates state; only a reset matching the current generation seeds.
+export function generationGate({operation,generation,requestGeneration}){
+ if(requestGeneration!==generation)return {result:'stale',nextGeneration:generation}
+ return operation==='reset'?{result:'seeded',nextGeneration:generation+1}:{result:'ready',nextGeneration:generation}
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "HC01",
+    "condition": "Confirm registration, 18+, profile, residence, employer and family exclusions, team size, one entry and IP rights privately",
+    "owner": "",
+    "status": "pending",
+    "artifact": "",
+    "checkedAt": "",
+    "revision": ""
+  },
+  {
+    "id": "HC02",
+    "condition": "Install AWS Agent Toolkit and Amplify skill and preserve sanitized proof",
+    "owner": "Delivery engineer (local session)",
+    "status": "verified",
+    "artifact": "evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md#hc02-install-anchor",
+    "checkedAt": "2026-12-26T15:40:00Z",
+    "revision": "3.0.0"
+  },
+  {
+    "id": "HC03",
+    "condition": "Use the skill on a meaningful change and link the revision and outcome",
+    "owner": "Delivery engineer (local session)",
+    "status": "verified",
+    "artifact": "evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md#hc03-usage-anchor",
+    "checkedAt": "2026-12-26T15:56:32Z",
+    "revision": "3.0.0"
+  },
+  {
+    "id": "HC04",
+    "condition": "Confirm actual Amplify front end deployment and applicable free-tier conditions",
+    "owner": "Delivery engineer (local session)",
+    "status": "verified",
+    "artifact": "evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md#hc03-usage-anchor",
+    "checkedAt": "2026-12-26T15:56:32Z",
+    "revision": "3.0.0"
+  },
+  {
+    "id": "HC05",
+    "condition": "Verify live public reachability for both AI scoring and human users through judging",
+    "owner": "",
+    "status": "pending",
+    "artifact": "",
+    "checkedAt": "",
+    "revision": ""
+  },
+  {
+    "id": "HC06",
+    "condition": "Public GitHub repository, actual source, README, approved OSI license and notices",
+    "owner": "",
+    "status": "pending",
+    "artifact": "",
+    "checkedAt": "",
+    "revision": ""
+  },
+  {
+    "id": "HC07",
+    "condition": "Public video under 180 seconds, verbal disclosure, description prefix, rights and playback verified",
+    "owner": "",
+    "status": "pending",
+    "artifact": "",
+    "checkedAt": "",
+    "revision": ""
+  },
+  {
+    "id": "HC08",
+    "condition": "Publish 500+ words on AWS Builder Center with required build, learning, costs, category and three links",
+    "owner": "",
+    "status": "pending",
+    "artifact": "",
+    "checkedAt": "",
+    "revision": ""
+  },
+  {
+    "id": "HC09",
+    "condition": "Select one matching category tag on the project",
+    "owner": "",
+    "status": "pending",
+    "artifact": "",
+    "checkedAt": "",
+    "revision": ""
+  },
+  {
+    "id": "HC10",
+    "condition": "Check originality, prior publication, third-party permissions and team declarations",
+    "owner": "",
+    "status": "pending",
+    "artifact": "",
+    "checkedAt": "",
+    "revision": ""
+  },
+  {
+    "id": "HC11",
+    "condition": "Recheck every form field and link, submit only with owner authority and retain private confirmation",
+    "owner": "",
+    "status": "pending",
+    "artifact": "",
+    "checkedAt": "",
+    "revision": ""
+  }
+]
