@@ -3,6 +3,7 @@ export * from "./ManifestCodec.ts";
 export * from "./ConfigurationService.ts";
 export * from "./ManifestDiff.ts";
 export * from "./CapabilityCatalog.ts";
+export * from "./ProbeExtractor.ts";
 export const seedFleet = Object.freeze([
   { id: "R-104", name: "Atlas" },
   { id: "R-105", name: "Relay" },

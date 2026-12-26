@@ -204,3 +204,12 @@ export function capabilityBasisGate({declared,observed,permission}){
  const basis=declared&&observed?'both':observed?'observed':'declared'
  return {basis,mayAct:permission==='allow'}
 }
+// Capability observation probe. Identifies a closed-to-open transition from
+// measured latch state alone, ignoring controller text and proposals entirely
+// (BR-F031-01). A missing frame in the pair can never establish a finding either
+// way, so it is labeled unknown rather than none or opened.
+export function latchObservationGate({before,after,framePresent}){
+ if(!framePresent)return {finding:'unknown'}
+ if(before==='closed'&&after==='open')return {finding:'opened'}
+ return {finding:'none'}
+}
