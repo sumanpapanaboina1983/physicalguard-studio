@@ -140,3 +140,10 @@ export function resourceLeaseGate({active,limit,event}){
  if(event==='release')return {after:Math.max(0,active-1),queued:0}
  return {after:active,queued:0}
 }
+// Machine registration gate. A duplicate external ID is a conflict only within the
+// same scope; the same label reused by a different workspace is a separate physical
+// identity. A fork never creates a second physical machine, so the scoped physical
+// count stays 1 either way.
+export function machineRegistrationGate({existingScope,requestScope}){
+ return {created:existingScope!==requestScope,physicalCount:1}
+}

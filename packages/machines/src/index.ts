@@ -1,3 +1,4 @@
+export * from "./MachineRegistry.ts";
 export const seedFleet = Object.freeze([
   { id: "R-104", name: "Atlas" },
   { id: "R-105", name: "Relay" },
