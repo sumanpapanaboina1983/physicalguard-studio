@@ -1,0 +1,49 @@
+{
+  "feature": "RT-04",
+  "revision": null,
+  "verifier": null,
+  "checks": [
+    {
+      "criterion": "AC-F044-01",
+      "test": "TS-F044-01",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F044-02",
+      "test": "TS-F044-02",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F044-03",
+      "test": "TS-F044-03",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F044-04",
+      "test": "TS-F044-04",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F044-05",
+      "test": "TS-F044-05",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F044-06",
+      "test": "TS-F044-06",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    }
+  ]
+}

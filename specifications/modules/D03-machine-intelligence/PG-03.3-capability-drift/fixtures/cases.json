@@ -1,0 +1,46 @@
+[
+  {
+    "id": "PG-03.3-C01",
+    "input": {
+      "oldKg": 2,
+      "newKg": 3,
+      "sameScope": true
+    },
+    "expected": {
+      "change": "expanded"
+    }
+  },
+  {
+    "id": "PG-03.3-C02",
+    "input": {
+      "oldKg": 3,
+      "newKg": 2,
+      "sameScope": true
+    },
+    "expected": {
+      "change": "narrowed"
+    }
+  },
+  {
+    "id": "PG-03.3-C03",
+    "input": {
+      "oldKg": 2,
+      "newKg": 2,
+      "sameScope": true
+    },
+    "expected": {
+      "change": "unchanged"
+    }
+  },
+  {
+    "id": "PG-03.3-C04",
+    "input": {
+      "oldKg": 2,
+      "newKg": 3,
+      "sameScope": false
+    },
+    "expected": {
+      "change": "incomparable"
+    }
+  }
+]

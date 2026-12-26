@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D00-F02 operation input",
+  "type": "object",
+  "properties": {
+    "cliVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "installRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skillInvocation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commit": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "cliVersion",
+    "installRef",
+    "skillInvocation",
+    "commit"
+  ],
+  "additionalProperties": false
+}

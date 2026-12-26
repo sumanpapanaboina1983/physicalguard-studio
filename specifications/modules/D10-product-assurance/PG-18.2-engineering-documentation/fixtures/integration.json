@@ -1,0 +1,8 @@
+{
+  "feature": "PG-18.2",
+  "setup": "Have another person extract a clean archive with no profile, follow only README and identify the synthetic decision source.",
+  "expected": "Record commands and observed welcome screen. Reader must distinguish offline checks from live proof and locate vendor notices before public release.",
+  "additionalFault": "Disable all local profiles and try the documented offline path from a directory with spaces. Compare every required asset to the redistribution inventory",
+  "independentReview": "Run commands from an empty directory and reconcile third-party assets with notices",
+  "status": "planned"
+}

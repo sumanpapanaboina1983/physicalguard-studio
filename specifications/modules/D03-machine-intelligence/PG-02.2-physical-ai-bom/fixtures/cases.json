@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PG-02.2-C01",
+    "input": {
+      "schemaMajor": 1,
+      "duplicate": false,
+      "dangling": false
+    },
+    "expected": {
+      "accepted": true,
+      "reason": "clear"
+    }
+  },
+  {
+    "id": "PG-02.2-C02",
+    "input": {
+      "schemaMajor": 2,
+      "duplicate": false,
+      "dangling": false
+    },
+    "expected": {
+      "accepted": false,
+      "reason": "version"
+    }
+  },
+  {
+    "id": "PG-02.2-C03",
+    "input": {
+      "schemaMajor": 1,
+      "duplicate": true,
+      "dangling": false
+    },
+    "expected": {
+      "accepted": false,
+      "reason": "duplicate"
+    }
+  },
+  {
+    "id": "PG-02.2-C04",
+    "input": {
+      "schemaMajor": 1,
+      "duplicate": false,
+      "dangling": true
+    },
+    "expected": {
+      "accepted": false,
+      "reason": "reference"
+    }
+  }
+]

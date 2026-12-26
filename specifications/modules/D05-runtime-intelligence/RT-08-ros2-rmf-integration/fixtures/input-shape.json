@@ -1,0 +1,19 @@
+{
+  "recording": "recording-17",
+  "frameMap": [
+    {
+      "frame": "frame-17",
+      "xM": 0,
+      "yM": 0,
+      "yawRad": 1
+    }
+  ],
+  "timeBase": 1,
+  "robotMap": [
+    {
+      "from": "AS-04",
+      "to": "RT-2",
+      "kind": "dependency"
+    }
+  ]
+}

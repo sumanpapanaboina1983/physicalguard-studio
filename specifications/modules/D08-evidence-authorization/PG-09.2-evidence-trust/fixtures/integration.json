@@ -1,0 +1,8 @@
+{
+  "feature": "PG-09.2",
+  "setup": "Take a valid-looking digest and change provenance from verified observer to browser fixture. Then remove EV-104 from a complete-looking set.",
+  "expected": "Neither can count as trusted proof. Preserve raw record labels, distinguish untrusted source from missing record and show the relevant gate reason.",
+  "additionalFault": "Remove EV-104 after an eligible read then refresh directly. Replace a verified observation with an identical untrusted fixture and compare the distinct blockers",
+  "independentReview": "Compare dimension outcomes to a hand-authored evidence table and the raw source",
+  "status": "planned"
+}

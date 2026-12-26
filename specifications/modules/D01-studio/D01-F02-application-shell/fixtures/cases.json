@@ -1,0 +1,50 @@
+[
+  {
+    "id": "D01-F02-C01",
+    "input": {
+      "route": "evidence",
+      "scope": "active",
+      "selection": "EV-104"
+    },
+    "expected": {
+      "view": "evidence",
+      "restoreFocus": true
+    }
+  },
+  {
+    "id": "D01-F02-C02",
+    "input": {
+      "route": "machines",
+      "scope": "active",
+      "selection": "R-104"
+    },
+    "expected": {
+      "view": "machines",
+      "restoreFocus": true
+    }
+  },
+  {
+    "id": "D01-F02-C03",
+    "input": {
+      "route": "unknown",
+      "scope": "active",
+      "selection": "none"
+    },
+    "expected": {
+      "view": "recovery",
+      "restoreFocus": false
+    }
+  },
+  {
+    "id": "D01-F02-C04",
+    "input": {
+      "route": "evidence",
+      "scope": "expired",
+      "selection": "EV-104"
+    },
+    "expected": {
+      "view": "restart",
+      "restoreFocus": false
+    }
+  }
+]

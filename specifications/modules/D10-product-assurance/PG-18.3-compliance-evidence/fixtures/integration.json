@@ -1,0 +1,8 @@
+{
+  "feature": "PG-18.3",
+  "setup": "Give the reviewer a register with installation proof copied into the usage row and a preview link from a different revision.",
+  "expected": "Reject both mismatches. Replace with revision-matched distinct evidence, open in the intended audience context and record reviewer and timestamp.",
+  "additionalFault": "Replace a usage link with the installation anchor and point deployment proof at a stale revision. Ensure both discrepancies remain visible after fixing only one",
+  "independentReview": "Have a second reader open every public artifact without owner access",
+  "status": "planned"
+}

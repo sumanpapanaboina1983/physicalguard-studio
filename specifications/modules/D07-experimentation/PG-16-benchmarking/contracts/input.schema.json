@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-16 operation input",
+  "type": "object",
+  "properties": {
+    "frozenInputs": {
+      "type": "string",
+      "minLength": 1
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "full": {
+      "$ref": "#/$defs/Suite"
+    },
+    "targeted": {
+      "$ref": "#/$defs/Suite"
+    }
+  },
+  "required": [
+    "frozenInputs",
+    "labels",
+    "full",
+    "targeted"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Suite": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Finding"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "snapshot",
+        "complete",
+        "results"
+      ],
+      "additionalProperties": false
+    },
+    "Finding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "outcome",
+        "sourceRefs"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

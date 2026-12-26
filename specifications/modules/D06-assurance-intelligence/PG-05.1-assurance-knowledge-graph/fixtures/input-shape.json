@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "nodes": [
+    "exampleRef-17"
+  ],
+  "typedEdges": [
+    {
+      "from": "AS-04",
+      "to": "RT-2",
+      "kind": "dependency"
+    }
+  ],
+  "scope": "A-standard"
+}

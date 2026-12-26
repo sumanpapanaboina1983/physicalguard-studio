@@ -1,0 +1,8 @@
+{
+  "feature": "PG-05.1",
+  "setup": "Build controller → AS-04 → RT-2 → decision. Add an edge from decision back to the controller in the dependency relation.",
+  "expected": "Traversal visits each once. Reject the invalid cycle before commit. Confirm the existing valid path remains available through the linked list.",
+  "additionalFault": "Add a descriptive reference back to an earlier claim and a separate dependency cycle. Reject the dependency cycle while preserving safe traversal of descriptive links",
+  "independentReview": "Compare forward and reverse reachability with a manually enumerated graph",
+  "status": "planned"
+}

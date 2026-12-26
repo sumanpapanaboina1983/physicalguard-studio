@@ -1,0 +1,46 @@
+[
+  {
+    "id": "PG-08.4-C01",
+    "input": {
+      "affected": "RT-2",
+      "mappingComplete": true,
+      "mandatory": "RT-1"
+    },
+    "expected": {
+      "selection": "both"
+    }
+  },
+  {
+    "id": "PG-08.4-C02",
+    "input": {
+      "affected": "none",
+      "mappingComplete": true,
+      "mandatory": "RT-1"
+    },
+    "expected": {
+      "selection": "ordinary"
+    }
+  },
+  {
+    "id": "PG-08.4-C03",
+    "input": {
+      "affected": "RT-2",
+      "mappingComplete": false,
+      "mandatory": "RT-1"
+    },
+    "expected": {
+      "selection": "full"
+    }
+  },
+  {
+    "id": "PG-08.4-C04",
+    "input": {
+      "affected": "RT-2",
+      "mappingComplete": true,
+      "mandatory": "none"
+    },
+    "expected": {
+      "selection": "restricted"
+    }
+  }
+]

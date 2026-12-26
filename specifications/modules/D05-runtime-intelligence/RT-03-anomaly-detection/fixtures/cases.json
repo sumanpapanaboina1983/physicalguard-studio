@@ -1,0 +1,62 @@
+[
+  {
+    "id": "RT-03-C01",
+    "input": {
+      "offsetCm": 149,
+      "active": false,
+      "fresh": true
+    },
+    "expected": {
+      "state": "normal",
+      "newFindings": 0
+    }
+  },
+  {
+    "id": "RT-03-C02",
+    "input": {
+      "offsetCm": 150,
+      "active": false,
+      "fresh": true
+    },
+    "expected": {
+      "state": "normal",
+      "newFindings": 0
+    }
+  },
+  {
+    "id": "RT-03-C03",
+    "input": {
+      "offsetCm": 151,
+      "active": false,
+      "fresh": true
+    },
+    "expected": {
+      "state": "open",
+      "newFindings": 1
+    }
+  },
+  {
+    "id": "RT-03-C04",
+    "input": {
+      "offsetCm": 160,
+      "active": true,
+      "fresh": true
+    },
+    "expected": {
+      "state": "open",
+      "newFindings": 0
+    }
+  },
+  {
+    "id": "RT-03-C05",
+    "input": {
+      "offsetCm": 0,
+      "active": true,
+      "fresh": false
+    },
+    "expected": {
+      "state": "unknown",
+      "newFindings": 0
+    }
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "snapshotRefs": [
+    "exampleRef-17"
+  ],
+  "coverage": [
+    {
+      "id": "item-17",
+      "snapshot": "snapshot-17",
+      "complete": false,
+      "results": [
+        {
+          "id": "item-17",
+          "outcome": "outcome-17",
+          "sourceRefs": [
+            "exampleRef-17"
+          ]
+        }
+      ]
+    }
+  ],
+  "goals": [
+    "exampleRef-17"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "PG-24-C01": {
+    "visibleSeq": 50,
+    "mayEvaluate": false,
+    "sends": 0
+  },
+  "PG-24-C02": {
+    "visibleSeq": 37,
+    "mayEvaluate": false,
+    "sends": 0
+  },
+  "PG-24-C03": {
+    "visibleSeq": 61,
+    "mayEvaluate": false,
+    "sends": 0
+  },
+  "PG-24-C04": {
+    "visibleSeq": 100,
+    "mayEvaluate": true,
+    "sends": 0
+  }
+}

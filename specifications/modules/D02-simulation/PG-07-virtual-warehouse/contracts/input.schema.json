@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-07 operation input",
+  "type": "object",
+  "properties": {
+    "siteVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "zones": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Zone"
+      }
+    },
+    "fixture": {
+      "type": "string",
+      "minLength": 1
+    },
+    "startPose": {
+      "$ref": "#/$defs/Pose"
+    }
+  },
+  "required": [
+    "siteVersion",
+    "zones",
+    "fixture",
+    "startPose"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Pose": {
+      "type": "object",
+      "properties": {
+        "xM": {
+          "type": "number"
+        },
+        "yM": {
+          "type": "number"
+        },
+        "headingRad": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "xM",
+        "yM",
+        "headingRad"
+      ],
+      "additionalProperties": false
+    },
+    "Zone": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "xM": {
+          "type": "number"
+        },
+        "yM": {
+          "type": "number"
+        },
+        "widthM": {
+          "type": "number"
+        },
+        "heightM": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "xM",
+        "yM",
+        "widthM",
+        "heightM"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

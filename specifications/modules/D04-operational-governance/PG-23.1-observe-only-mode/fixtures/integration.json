@@ -1,0 +1,8 @@
+{
+  "feature": "PG-23.1",
+  "setup": "Run a restricted proposal twice under sandbox observation. Replay its request with scope set to operational floor.",
+  "expected": "Record distinct policy and observed outcomes only in the sandbox. Reject the floor request before dispatch. Neither trace may satisfy the enforcement check.",
+  "additionalFault": "Submit the identical denied action to an isolated worker and a floor context. Verify the first yields a labeled observation and the second has zero dispatches",
+  "independentReview": "Read proposed, evaluated and executed sequences and inspect gate eligibility",
+  "status": "planned"
+}

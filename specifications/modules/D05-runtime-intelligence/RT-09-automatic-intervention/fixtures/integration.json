@@ -1,0 +1,8 @@
+{
+  "feature": "RT-09",
+  "setup": "Enable a scoped simulated pause and deliver one authorized trigger twice. Change the requested action to return, then expire the pause policy.",
+  "expected": "At most one virtual pause via RT-05. Return and expired requests have no send. Record separate rejection reasons and disable the rule on reset.",
+  "additionalFault": "Race two matching trigger events then expire authorization before the next episode. Require one simulated pause total and zero external calls",
+  "independentReview": "Confirm zero external transports and no automatic recovery in negative cases",
+  "status": "planned"
+}

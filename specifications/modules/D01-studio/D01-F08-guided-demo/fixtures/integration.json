@@ -1,0 +1,8 @@
+{
+  "feature": "D01-F08",
+  "setup": "Start a fresh guide, attempt approval before RT-2, finish the required runs, confirm once and revisit the approval chapter.",
+  "expected": "First attempt reports blockers. One new passport exists after revisiting. A normal navigation through the same actions yields the same gate reasons.",
+  "additionalFault": "Complete the journey by keyboard in a fresh context, repeat through free exploration and compare candidate, run and approval counts across both paths",
+  "independentReview": "Observe a novice complete the journey without narration and compare audit entries",
+  "status": "planned"
+}

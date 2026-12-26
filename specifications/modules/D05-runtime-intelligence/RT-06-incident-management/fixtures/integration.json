@@ -1,0 +1,8 @@
+{
+  "feature": "RT-06",
+  "setup": "Open two incidents on separate missions. Recover the first and replay its recovery event in the second viewer.",
+  "expected": "Close only the first operational episode. Exactly one route-verification task remains for it. Second episode retains its original status.",
+  "additionalFault": "Open a separate episode on a second machine and replay the first recovery twice. Check task count and preserved independent episode state",
+  "independentReview": "Read incident history after a new mission and ensure original records persist",
+  "status": "planned"
+}

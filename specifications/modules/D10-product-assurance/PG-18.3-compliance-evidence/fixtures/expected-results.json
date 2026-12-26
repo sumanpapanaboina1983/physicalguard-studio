@@ -1,0 +1,17 @@
+{
+  "PG-18.3-C01": {
+    "decision": "reviewable"
+  },
+  "PG-18.3-C02": {
+    "decision": "broken"
+  },
+  "PG-18.3-C03": {
+    "decision": "sensitive"
+  },
+  "PG-18.3-C04": {
+    "decision": "stale"
+  },
+  "PG-18.3-C05": {
+    "decision": "duplicate"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "index": [
+    {
+      "from": "AS-04",
+      "to": "RT-2",
+      "kind": "dependency"
+    }
+  ],
+  "revision": 1
+}

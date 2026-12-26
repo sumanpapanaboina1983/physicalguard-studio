@@ -1,0 +1,7 @@
+export const seedFleet = Object.freeze([
+  { id: "R-104", name: "Atlas" },
+  { id: "R-105", name: "Relay" },
+]);
+export function isDemoSubject(id: string, cfg: string) {
+  return id === seedFleet[0]?.id && (cfg === "v1" || cfg === "v2");
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PG-15-C01",
+    "input": {
+      "schemaMajor": 1,
+      "rights": true,
+      "uniqueIds": true
+    },
+    "expected": {
+      "activate": true,
+      "reason": "clear"
+    }
+  },
+  {
+    "id": "PG-15-C02",
+    "input": {
+      "schemaMajor": 2,
+      "rights": true,
+      "uniqueIds": true
+    },
+    "expected": {
+      "activate": false,
+      "reason": "version"
+    }
+  },
+  {
+    "id": "PG-15-C03",
+    "input": {
+      "schemaMajor": 1,
+      "rights": false,
+      "uniqueIds": true
+    },
+    "expected": {
+      "activate": false,
+      "reason": "rights"
+    }
+  },
+  {
+    "id": "PG-15-C04",
+    "input": {
+      "schemaMajor": 1,
+      "rights": true,
+      "uniqueIds": false
+    },
+    "expected": {
+      "activate": false,
+      "reason": "collision"
+    }
+  }
+]

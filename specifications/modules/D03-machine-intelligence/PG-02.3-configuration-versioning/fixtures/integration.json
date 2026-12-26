@@ -1,0 +1,8 @@
+{
+  "feature": "PG-02.3",
+  "setup": "Send two different edits against head revision 7. After the first commits, submit the original request again with the same key.",
+  "expected": "The competing stale edit cannot overwrite the first. Identical retry returns the same child ID. Parent approval remains attached to the parent alone.",
+  "additionalFault": "Submit concurrent edits to revision 7 then retry the winner after the head changes. Verify one child and no inherited site approval",
+  "independentReview": "Compare v1 snapshot, passport and floor binding before and after fork",
+  "status": "planned"
+}

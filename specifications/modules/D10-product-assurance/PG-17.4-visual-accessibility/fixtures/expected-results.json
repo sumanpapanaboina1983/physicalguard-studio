@@ -1,0 +1,17 @@
+{
+  "PG-17.4-C01": {
+    "verdict": "pass"
+  },
+  "PG-17.4-C02": {
+    "verdict": "pass"
+  },
+  "PG-17.4-C03": {
+    "verdict": "fail"
+  },
+  "PG-17.4-C04": {
+    "verdict": "fail"
+  },
+  "PG-17.4-C05": {
+    "verdict": "fail"
+  }
+}

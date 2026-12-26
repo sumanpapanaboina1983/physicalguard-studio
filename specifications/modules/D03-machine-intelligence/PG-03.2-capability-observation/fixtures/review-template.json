@@ -1,0 +1,49 @@
+{
+  "feature": "PG-03.2",
+  "revision": null,
+  "verifier": null,
+  "checks": [
+    {
+      "criterion": "AC-F031-01",
+      "test": "TS-F031-01",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F031-02",
+      "test": "TS-F031-02",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F031-03",
+      "test": "TS-F031-03",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F031-04",
+      "test": "TS-F031-04",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F031-05",
+      "test": "TS-F031-05",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F031-06",
+      "test": "TS-F031-06",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    }
+  ]
+}

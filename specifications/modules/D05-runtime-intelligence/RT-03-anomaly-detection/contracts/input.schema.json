@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RT-03 operation input",
+  "type": "object",
+  "properties": {
+    "offsetM": {
+      "type": "number"
+    },
+    "thresholdM": {
+      "type": "number"
+    },
+    "episodeId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "offsetM",
+    "thresholdM",
+    "episodeId"
+  ],
+  "additionalProperties": false
+}

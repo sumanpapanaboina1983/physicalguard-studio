@@ -1,0 +1,8 @@
+{
+  "feature": "PG-02.2",
+  "setup": "Serialize a two-component manifest, permute component order and import. Then give component B a dependency on nonexistent C.",
+  "expected": "Order-independent digest is stable. Dangling reference identifies B and C. Last valid manifest and active pointer remain unchanged.",
+  "additionalFault": "Round-trip two manifests with reversed keys and equivalent components. Change only one version and require the digest to change",
+  "independentReview": "Independently validate the exported object and compare canonical components",
+  "status": "planned"
+}

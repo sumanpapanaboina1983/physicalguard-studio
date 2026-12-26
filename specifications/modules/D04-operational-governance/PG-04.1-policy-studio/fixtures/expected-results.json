@@ -1,0 +1,18 @@
+{
+  "PG-04.1-C01": {
+    "diagnostic": "valid",
+    "publishable": true
+  },
+  "PG-04.1-C02": {
+    "diagnostic": "site",
+    "publishable": false
+  },
+  "PG-04.1-C03": {
+    "diagnostic": "action",
+    "publishable": false
+  },
+  "PG-04.1-C04": {
+    "diagnostic": "control",
+    "publishable": false
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PG-26-C01",
+    "input": {
+      "slots": 2,
+      "jobs": 3,
+      "crashed": 0
+    },
+    "expected": {
+      "peak": 2,
+      "successful": 3
+    }
+  },
+  {
+    "id": "PG-26-C02",
+    "input": {
+      "slots": 2,
+      "jobs": 3,
+      "crashed": 1
+    },
+    "expected": {
+      "peak": 2,
+      "successful": 2
+    }
+  },
+  {
+    "id": "PG-26-C03",
+    "input": {
+      "slots": 1,
+      "jobs": 3,
+      "crashed": 0
+    },
+    "expected": {
+      "peak": 1,
+      "successful": 3
+    }
+  },
+  {
+    "id": "PG-26-C04",
+    "input": {
+      "slots": 4,
+      "jobs": 2,
+      "crashed": 1
+    },
+    "expected": {
+      "peak": 2,
+      "successful": 1
+    }
+  }
+]

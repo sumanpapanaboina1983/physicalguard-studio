@@ -1,0 +1,8 @@
+{
+  "feature": "D01-F05",
+  "setup": "Replay matched frames at 1000 and 1002 ms with identical categorical events, then change only the latch outcome. Repeat with a different seed.",
+  "expected": "Ignore timing jitter alone. Pin the genuine difference to its frame. Show a non-comparable warning after the seed change.",
+  "additionalFault": "Inject 2 ms timestamp jitter with matching outcomes, then remove a latch frame entirely. Jitter cannot create a finding and absence is insufficient data",
+  "independentReview": "Compare visible first difference with independently labeled event IDs",
+  "status": "planned"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-03.1 operation input",
+  "type": "object",
+  "properties": {
+    "config": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "config",
+    "scope",
+    "origin"
+  ],
+  "additionalProperties": false
+}

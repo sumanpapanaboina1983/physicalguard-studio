@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-17.3 successful operation output",
+  "type": "object",
+  "properties": {
+    "latencyMs": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cost": {
+      "$ref": "#/$defs/Cost"
+    }
+  },
+  "required": [
+    "latencyMs",
+    "bytes",
+    "cost"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Cost": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amountDecimal": {
+          "type": "string"
+        },
+        "measured": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "currency",
+        "amountDecimal",
+        "measured"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

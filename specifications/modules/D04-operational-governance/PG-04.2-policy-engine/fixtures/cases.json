@@ -1,0 +1,67 @@
+[
+  {
+    "id": "PG-04.2-C01",
+    "input": {
+      "siteKnown": true,
+      "permitMatch": true,
+      "denyMatch": false,
+      "controlReady": true
+    },
+    "expected": {
+      "decision": "allow",
+      "reason": "permit"
+    }
+  },
+  {
+    "id": "PG-04.2-C02",
+    "input": {
+      "siteKnown": true,
+      "permitMatch": true,
+      "denyMatch": true,
+      "controlReady": true
+    },
+    "expected": {
+      "decision": "deny",
+      "reason": "explicit"
+    }
+  },
+  {
+    "id": "PG-04.2-C03",
+    "input": {
+      "siteKnown": false,
+      "permitMatch": true,
+      "denyMatch": false,
+      "controlReady": true
+    },
+    "expected": {
+      "decision": "hold",
+      "reason": "context"
+    }
+  },
+  {
+    "id": "PG-04.2-C04",
+    "input": {
+      "siteKnown": true,
+      "permitMatch": true,
+      "denyMatch": false,
+      "controlReady": false
+    },
+    "expected": {
+      "decision": "hold",
+      "reason": "control"
+    }
+  },
+  {
+    "id": "PG-04.2-C05",
+    "input": {
+      "siteKnown": true,
+      "permitMatch": false,
+      "denyMatch": false,
+      "controlReady": true
+    },
+    "expected": {
+      "decision": "deny",
+      "reason": "default"
+    }
+  }
+]

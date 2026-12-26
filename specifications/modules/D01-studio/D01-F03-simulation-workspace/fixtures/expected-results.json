@@ -1,0 +1,18 @@
+{
+  "D01-F03-C01": {
+    "renderer": "twin",
+    "visibleSeq": 42
+  },
+  "D01-F03-C02": {
+    "renderer": "plan",
+    "visibleSeq": 42
+  },
+  "D01-F03-C03": {
+    "renderer": "plan",
+    "visibleSeq": 0
+  },
+  "D01-F03-C04": {
+    "renderer": "plan",
+    "visibleSeq": 13
+  }
+}

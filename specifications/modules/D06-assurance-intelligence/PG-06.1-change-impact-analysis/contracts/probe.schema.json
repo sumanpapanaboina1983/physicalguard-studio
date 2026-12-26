@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-06.1 conformance case",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "pathsToRT2": {
+          "type": "integer"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "cameraDepends": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "pathsToRT2",
+        "condition",
+        "cameraDepends"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "includeRT2": {
+          "type": "boolean"
+        },
+        "broad": {
+          "type": "boolean"
+        },
+        "cameraImpacted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "includeRT2",
+        "broad",
+        "cameraImpacted"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "input",
+    "expected"
+  ],
+  "additionalProperties": false
+}

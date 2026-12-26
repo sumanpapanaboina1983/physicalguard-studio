@@ -1,0 +1,8 @@
+{
+  "feature": "D02-F07",
+  "setup": "Use two worker slots. Start A and B, queue C, kill B and deliver its final callback twice.",
+  "expected": "C acquires one slot, A keeps its state and peak active count stays at two. Terminating all work returns lease count to zero.",
+  "additionalFault": "Use a two-slot pool with a third waiting job. Deliver crash and timeout for the same holder and check the waiting job starts only once",
+  "independentReview": "Measure live worker count and retained buffers after repeated resets",
+  "status": "planned"
+}

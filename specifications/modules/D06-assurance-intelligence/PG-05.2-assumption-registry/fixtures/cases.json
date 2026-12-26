@@ -1,0 +1,46 @@
+[
+  {
+    "id": "PG-05.2-C01",
+    "input": {
+      "bound": true,
+      "attempts": 3,
+      "counterexample": false
+    },
+    "expected": {
+      "state": "bounded"
+    }
+  },
+  {
+    "id": "PG-05.2-C02",
+    "input": {
+      "bound": true,
+      "attempts": 0,
+      "counterexample": false
+    },
+    "expected": {
+      "state": "untested"
+    }
+  },
+  {
+    "id": "PG-05.2-C03",
+    "input": {
+      "bound": true,
+      "attempts": 3,
+      "counterexample": true
+    },
+    "expected": {
+      "state": "contradicted"
+    }
+  },
+  {
+    "id": "PG-05.2-C04",
+    "input": {
+      "bound": false,
+      "attempts": 3,
+      "counterexample": false
+    },
+    "expected": {
+      "state": "unusable"
+    }
+  }
+]

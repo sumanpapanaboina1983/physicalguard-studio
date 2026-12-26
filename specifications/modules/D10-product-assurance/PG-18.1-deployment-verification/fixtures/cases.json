@@ -1,0 +1,67 @@
+[
+  {
+    "id": "PG-18.1-C01",
+    "input": {
+      "publicAccess": true,
+      "correctBuild": true,
+      "worker": true,
+      "scopedRead": true
+    },
+    "expected": {
+      "ship": true,
+      "reason": "clear"
+    }
+  },
+  {
+    "id": "PG-18.1-C02",
+    "input": {
+      "publicAccess": false,
+      "correctBuild": true,
+      "worker": true,
+      "scopedRead": true
+    },
+    "expected": {
+      "ship": false,
+      "reason": "access"
+    }
+  },
+  {
+    "id": "PG-18.1-C03",
+    "input": {
+      "publicAccess": true,
+      "correctBuild": false,
+      "worker": true,
+      "scopedRead": true
+    },
+    "expected": {
+      "ship": false,
+      "reason": "revision"
+    }
+  },
+  {
+    "id": "PG-18.1-C04",
+    "input": {
+      "publicAccess": true,
+      "correctBuild": true,
+      "worker": false,
+      "scopedRead": true
+    },
+    "expected": {
+      "ship": false,
+      "reason": "asset"
+    }
+  },
+  {
+    "id": "PG-18.1-C05",
+    "input": {
+      "publicAccess": true,
+      "correctBuild": true,
+      "worker": true,
+      "scopedRead": false
+    },
+    "expected": {
+      "ship": false,
+      "reason": "backend"
+    }
+  }
+]

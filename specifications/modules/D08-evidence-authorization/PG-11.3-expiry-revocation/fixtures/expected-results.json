@@ -1,0 +1,22 @@
+{
+  "PG-11.3-C01": {
+    "usable": true,
+    "reason": "clear"
+  },
+  "PG-11.3-C02": {
+    "usable": false,
+    "reason": "expired"
+  },
+  "PG-11.3-C03": {
+    "usable": false,
+    "reason": "expired"
+  },
+  "PG-11.3-C04": {
+    "usable": false,
+    "reason": "revoked"
+  },
+  "PG-11.3-C05": {
+    "usable": false,
+    "reason": "control"
+  }
+}

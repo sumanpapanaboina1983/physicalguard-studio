@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D09-F06 successful operation output",
+  "type": "object",
+  "properties": {
+    "provenanceId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "provenanceId"
+  ],
+  "additionalProperties": false
+}

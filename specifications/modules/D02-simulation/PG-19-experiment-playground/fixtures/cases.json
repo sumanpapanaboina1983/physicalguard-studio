@@ -1,0 +1,57 @@
+[
+  {
+    "id": "PG-19-C01",
+    "input": {
+      "runState": "ready",
+      "event": "start"
+    },
+    "expected": {
+      "next": "running",
+      "newRuns": 1
+    }
+  },
+  {
+    "id": "PG-19-C02",
+    "input": {
+      "runState": "running",
+      "event": "cancel"
+    },
+    "expected": {
+      "next": "stopped",
+      "newRuns": 0
+    }
+  },
+  {
+    "id": "PG-19-C03",
+    "input": {
+      "runState": "stopped",
+      "event": "lateFrame"
+    },
+    "expected": {
+      "next": "stopped",
+      "newRuns": 0
+    }
+  },
+  {
+    "id": "PG-19-C04",
+    "input": {
+      "runState": "completed",
+      "event": "edit"
+    },
+    "expected": {
+      "next": "draft",
+      "newRuns": 0
+    }
+  },
+  {
+    "id": "PG-19-C05",
+    "input": {
+      "runState": "running",
+      "event": "finish"
+    },
+    "expected": {
+      "next": "completed",
+      "newRuns": 0
+    }
+  }
+]

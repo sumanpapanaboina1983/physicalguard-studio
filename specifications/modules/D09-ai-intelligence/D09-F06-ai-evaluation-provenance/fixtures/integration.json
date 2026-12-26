@@ -1,0 +1,8 @@
+{
+  "feature": "D09-F06",
+  "setup": "Replay stored output for the same model and prompt as a previous live call. Set remaining live allowance to zero.",
+  "expected": "Replay remains labeled with original reference and zero new invocations. Live attempt is denied. Verify no prompt secrets appear in the exported record.",
+  "additionalFault": "Run a recording with the same provider identifier as a live response while live budget is disabled. Inspect both provider call count and visible source",
+  "independentReview": "Reconcile recorded calls to metered counts and test for sensitive values in logs",
+  "status": "planned"
+}

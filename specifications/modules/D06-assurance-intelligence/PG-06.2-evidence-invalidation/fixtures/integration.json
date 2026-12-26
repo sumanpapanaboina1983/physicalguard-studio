@@ -1,0 +1,8 @@
+{
+  "feature": "PG-06.2",
+  "setup": "Scope EV-101 to controller and EV-104 to camera. Change only controller, then remove EV-104 from the repository.",
+  "expected": "EV-101 is stale for v2. Camera is reusable only before removal. Historical ledger facts do not change. Missing proof blocks dependent reuse.",
+  "additionalFault": "Delete EV-104 after the reuse index is built. Reload both gate and ledger to confirm missing proof is visible and approval cannot continue",
+  "independentReview": "Compare original evidence bytes and per-candidate reason lists after changes",
+  "status": "planned"
+}

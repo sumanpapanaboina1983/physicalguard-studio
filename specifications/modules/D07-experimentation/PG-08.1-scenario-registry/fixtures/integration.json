@@ -1,0 +1,8 @@
+{
+  "feature": "PG-08.1",
+  "setup": "Publish two versions of a controlled-access scenario, both referencing AS-04. Query the older pinned version then try adding it a second time.",
+  "expected": "The historical query remains stable. Reject the duplicate. Current catalog lists the intended active version and all mandatory assumptions.",
+  "additionalFault": "Query AS-04, attempt an unsupported duplicate and open an older revision. Verify the prior expected outcomes did not change",
+  "independentReview": "Compare exported IDs with the reviewed scenario inventory and identify uncovered claims",
+  "status": "planned"
+}

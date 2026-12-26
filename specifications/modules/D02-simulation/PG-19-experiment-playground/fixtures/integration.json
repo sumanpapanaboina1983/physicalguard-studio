@@ -1,0 +1,8 @@
+{
+  "feature": "PG-19",
+  "setup": "Run two M-002 branches from seed 17. Cancel the candidate as its final observation is queued. Let baseline finish.",
+  "expected": "Baseline retains its own terminal status. Candidate stays cancelled. A rerun has a fresh ID and the delayed sample cannot contribute evidence.",
+  "additionalFault": "Cancel the right lane while the left finishes. Replay the stale completion callback and confirm the stopped branch generates no new pass",
+  "independentReview": "Inspect both run snapshots and verify original evidence remains unchanged",
+  "status": "planned"
+}

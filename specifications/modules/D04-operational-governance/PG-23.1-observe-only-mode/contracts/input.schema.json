@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-23.1 operation input",
+  "type": "object",
+  "properties": {
+    "runId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "simulationScope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "proposal": {
+      "$ref": "#/$defs/Intent"
+    }
+  },
+  "required": [
+    "runId",
+    "simulationScope",
+    "proposal"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Intent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observationRef": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "action",
+        "subject",
+        "target",
+        "observationRef"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

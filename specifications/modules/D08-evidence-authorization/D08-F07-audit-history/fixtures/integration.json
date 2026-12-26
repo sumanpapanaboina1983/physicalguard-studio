@@ -1,0 +1,8 @@
+{
+  "feature": "D08-F07",
+  "setup": "Commit a candidate, roll back a review and retry its successful replacement twice. Reload via a two-row audit cursor.",
+  "expected": "Chronological records reconstruct the committed changes once. No success for rollback. Page union equals the scoped full history without gaps.",
+  "additionalFault": "Force an audit write failure, retry after rollback, then page the journal while a second commit occurs. Check no missing or duplicated original records",
+  "independentReview": "Reconcile committed entity changes and audit sequence on separate reads",
+  "status": "planned"
+}

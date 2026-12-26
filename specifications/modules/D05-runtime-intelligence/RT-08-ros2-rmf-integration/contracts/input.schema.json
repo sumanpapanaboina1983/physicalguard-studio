@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RT-08 operation input",
+  "type": "object",
+  "properties": {
+    "recording": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frameMap": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Transform"
+      }
+    },
+    "timeBase": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "robotMap": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Edge"
+      }
+    }
+  },
+  "required": [
+    "recording",
+    "frameMap",
+    "timeBase",
+    "robotMap"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Edge": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "Transform": {
+      "type": "object",
+      "properties": {
+        "frame": {
+          "type": "string",
+          "minLength": 1
+        },
+        "xM": {
+          "type": "number"
+        },
+        "yM": {
+          "type": "number"
+        },
+        "yawRad": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "frame",
+        "xM",
+        "yM",
+        "yawRad"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

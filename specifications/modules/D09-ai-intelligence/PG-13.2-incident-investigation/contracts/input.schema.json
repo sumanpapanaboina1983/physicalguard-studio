@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-13.2 operation input",
+  "type": "object",
+  "properties": {
+    "incidentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cursor": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "observationRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "incidentId",
+    "cursor",
+    "observationRefs"
+  ],
+  "additionalProperties": false
+}

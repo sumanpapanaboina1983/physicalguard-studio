@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D01-F02 successful operation output",
+  "type": "object",
+  "properties": {
+    "view": {
+      "type": "string",
+      "minLength": 1
+    },
+    "focusTarget": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "view",
+    "focusTarget"
+  ],
+  "additionalProperties": false
+}

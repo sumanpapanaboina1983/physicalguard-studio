@@ -1,0 +1,8 @@
+{
+  "feature": "D00-F05",
+  "setup": "Load the exact preview in two fresh browser contexts. Put a unique marker in A. Read from B and then reload A.",
+  "expected": "B sees no marker. A recovers its value through the trusted API. Record the build ID, response codes and cleanup. A static page alone fails this check.",
+  "additionalFault": "Simulate the four probe failures with a local transport. For HC04 and HC05 independently verify the real public URL and backend isolation while signed out",
+  "independentReview": "Reopen from another network and compare returned build ID with deployment logs",
+  "status": "planned"
+}

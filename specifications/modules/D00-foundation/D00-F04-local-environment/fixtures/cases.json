@@ -1,0 +1,50 @@
+[
+  {
+    "id": "D00-F04-C01",
+    "input": {
+      "operation": "read",
+      "generation": 1,
+      "requestGeneration": 1
+    },
+    "expected": {
+      "result": "ready",
+      "nextGeneration": 1
+    }
+  },
+  {
+    "id": "D00-F04-C02",
+    "input": {
+      "operation": "reset",
+      "generation": 1,
+      "requestGeneration": 1
+    },
+    "expected": {
+      "result": "seeded",
+      "nextGeneration": 2
+    }
+  },
+  {
+    "id": "D00-F04-C03",
+    "input": {
+      "operation": "write",
+      "generation": 2,
+      "requestGeneration": 1
+    },
+    "expected": {
+      "result": "stale",
+      "nextGeneration": 2
+    }
+  },
+  {
+    "id": "D00-F04-C04",
+    "input": {
+      "operation": "reset",
+      "generation": 3,
+      "requestGeneration": 2
+    },
+    "expected": {
+      "result": "stale",
+      "nextGeneration": 3
+    }
+  }
+]

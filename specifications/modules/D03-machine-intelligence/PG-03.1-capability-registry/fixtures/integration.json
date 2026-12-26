@@ -1,0 +1,8 @@
+{
+  "feature": "PG-03.1",
+  "setup": "Import a declaration for CAP-05 and link no trace. Supply a separate explicit prohibition for CAP-07.",
+  "expected": "The first stays untested, the second prohibited. Additional observed capability can change the observed column only.",
+  "additionalFault": "Observe a denied behavior in an isolated lab and refresh the machine panel. Permission must remain denied while the observation becomes visible",
+  "independentReview": "Check the independent capability and permission columns against source manifests",
+  "status": "planned"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "D00-F08",
+  "setup": "Run the pipeline against one failing assertion, an empty required suite and a corrected fixture on three temporary revisions.",
+  "expected": "Only the last may reach a preview gate. Inspect each result for exact commit, suite name, actual count and a redacted failure attachment.",
+  "additionalFault": "Simulate an empty report returned with exit zero and a required suite reported as skipped. Both must keep preview promotion closed",
+  "independentReview": "Inspect the CI exit code on a deliberately failing temporary branch",
+  "status": "planned"
+}

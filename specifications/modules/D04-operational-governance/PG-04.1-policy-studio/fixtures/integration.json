@@ -1,0 +1,8 @@
+{
+  "feature": "PG-04.1",
+  "setup": "Create a draft blocking a controlled item with no action selected. Restore the action and compare with current production policy.",
+  "expected": "Inline error clears when fixed. Preview reports one changed outcome. Published head remains unchanged until explicit version publication.",
+  "additionalFault": "Remove a required action, attempt publication, repair it and preview. Check the active policy revision after every click",
+  "independentReview": "Compare persisted published version with the draft before and after cancel",
+  "status": "planned"
+}

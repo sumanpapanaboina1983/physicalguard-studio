@@ -1,0 +1,9 @@
+{
+  "service": "service-17",
+  "plan": "plan-17",
+  "limit": 1,
+  "consumed": 1,
+  "period": "period-17",
+  "units": 1,
+  "requestId": "requestId-17"
+}

@@ -1,0 +1,13 @@
+{
+  "baseId": "baseId-17",
+  "mission": "M-002",
+  "site": "Warehouse A",
+  "zonePatch": {
+    "id": "item-17",
+    "xM": 0,
+    "yM": 0,
+    "widthM": 2,
+    "heightM": 3
+  },
+  "seed": 17
+}

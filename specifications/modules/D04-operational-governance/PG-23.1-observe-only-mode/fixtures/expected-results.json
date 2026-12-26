@@ -1,0 +1,18 @@
+{
+  "PG-23.1-C01": {
+    "route": "observeOnly",
+    "credit": false
+  },
+  "PG-23.1-C02": {
+    "route": "reject",
+    "credit": false
+  },
+  "PG-23.1-C03": {
+    "route": "observeOnly",
+    "credit": false
+  },
+  "PG-23.1-C04": {
+    "route": "enforce",
+    "credit": false
+  }
+}

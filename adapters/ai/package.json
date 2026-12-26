@@ -1,0 +1,11 @@
+{
+  "name": "@physicalguard/adapter-ai",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@physicalguard/contracts": "3.0.0",
+    "@physicalguard/advisory": "3.0.0"
+  }
+}

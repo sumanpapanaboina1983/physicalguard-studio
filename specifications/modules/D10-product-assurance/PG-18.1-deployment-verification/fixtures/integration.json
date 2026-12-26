@@ -1,0 +1,8 @@
+{
+  "feature": "PG-18.1",
+  "setup": "Use a clean signed-out profile on the public candidate. Load a worker, persist a scoped run, reload, then test a controlled preview with its worker asset omitted.",
+  "expected": "Verify exact submitted revision and stored run. Reject the broken preview even when the root returns 200. Do not disrupt the public deployment.",
+  "additionalFault": "Check the candidate from an independent network and repeat the cold-start flow after inactivity. Confirm rendered source labeling as well as asset responses",
+  "independentReview": "Repeat from an independent network and inspect application build stamp",
+  "status": "planned"
+}

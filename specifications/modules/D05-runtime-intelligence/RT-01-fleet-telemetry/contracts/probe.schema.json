@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RT-01 conformance case",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "lastSeq": {
+          "type": "integer"
+        },
+        "incomingSeq": {
+          "type": "integer"
+        },
+        "sameEpoch": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "lastSeq",
+        "incomingSeq",
+        "sameEpoch"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string"
+        },
+        "projectedSeq": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "state",
+        "projectedSeq"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "input",
+    "expected"
+  ],
+  "additionalProperties": false
+}

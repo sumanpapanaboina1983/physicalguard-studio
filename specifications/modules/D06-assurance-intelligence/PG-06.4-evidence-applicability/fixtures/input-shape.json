@@ -1,0 +1,15 @@
+{
+  "record": {
+    "id": "item-17",
+    "revision": "rev-17",
+    "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source": "synthetic",
+    "scope": "A-standard",
+    "validUntil": "2026-12-25T12:00:00Z"
+  },
+  "targetScope": "targetScope-17",
+  "dependencyRefs": [
+    "exampleRef-17"
+  ],
+  "now": "2026-12-25T12:00:00Z"
+}

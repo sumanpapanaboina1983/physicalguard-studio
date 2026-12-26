@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D00-F05 successful operation output",
+  "type": "object",
+  "properties": {
+    "buildRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publicUrl": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rollbackRef": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "buildRef",
+    "publicUrl",
+    "rollbackRef"
+  ],
+  "additionalProperties": false
+}

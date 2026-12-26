@@ -1,0 +1,14 @@
+{
+  "PG-06.2-C01": {
+    "disposition": "reusable"
+  },
+  "PG-06.2-C02": {
+    "disposition": "stale"
+  },
+  "PG-06.2-C03": {
+    "disposition": "missing"
+  },
+  "PG-06.2-C04": {
+    "disposition": "incompatible"
+  }
+}

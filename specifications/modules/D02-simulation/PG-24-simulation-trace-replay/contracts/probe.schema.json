@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-24 conformance case",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "terminal": {
+          "type": "string"
+        },
+        "lastSeq": {
+          "type": "integer"
+        },
+        "seekSeq": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "terminal",
+        "lastSeq",
+        "seekSeq"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "visibleSeq": {
+          "type": "integer"
+        },
+        "mayEvaluate": {
+          "type": "boolean"
+        },
+        "sends": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "visibleSeq",
+        "mayEvaluate",
+        "sends"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "input",
+    "expected"
+  ],
+  "additionalProperties": false
+}

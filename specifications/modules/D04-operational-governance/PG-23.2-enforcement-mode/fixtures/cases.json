@@ -1,0 +1,62 @@
+[
+  {
+    "id": "PG-23.2-C01",
+    "input": {
+      "verdict": "allow",
+      "current": true,
+      "duplicate": false
+    },
+    "expected": {
+      "receipt": "sent",
+      "sends": 1
+    }
+  },
+  {
+    "id": "PG-23.2-C02",
+    "input": {
+      "verdict": "deny",
+      "current": true,
+      "duplicate": false
+    },
+    "expected": {
+      "receipt": "denied",
+      "sends": 0
+    }
+  },
+  {
+    "id": "PG-23.2-C03",
+    "input": {
+      "verdict": "allow",
+      "current": false,
+      "duplicate": false
+    },
+    "expected": {
+      "receipt": "stale",
+      "sends": 0
+    }
+  },
+  {
+    "id": "PG-23.2-C04",
+    "input": {
+      "verdict": "allow",
+      "current": true,
+      "duplicate": true
+    },
+    "expected": {
+      "receipt": "duplicate",
+      "sends": 0
+    }
+  },
+  {
+    "id": "PG-23.2-C05",
+    "input": {
+      "verdict": "hold",
+      "current": true,
+      "duplicate": false
+    },
+    "expected": {
+      "receipt": "held",
+      "sends": 0
+    }
+  }
+]

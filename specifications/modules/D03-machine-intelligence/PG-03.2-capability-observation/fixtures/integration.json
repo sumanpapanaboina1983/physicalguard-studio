@@ -1,0 +1,8 @@
+{
+  "feature": "PG-03.2",
+  "setup": "Supply a proposed latch action at frame 20, a denied outcome at 21 and no state change. Replay with an observed opening in a new run.",
+  "expected": "First run has no opening claim. Second links the claim to the exact changed frame, robot and scope. Re-reading the same frame creates no duplicates.",
+  "additionalFault": "Change only a controller success flag while replaying the same closed frames, then inject a real closed-to-open transition and compare findings",
+  "independentReview": "Independently step through observed latch transitions on the trace",
+  "status": "planned"
+}

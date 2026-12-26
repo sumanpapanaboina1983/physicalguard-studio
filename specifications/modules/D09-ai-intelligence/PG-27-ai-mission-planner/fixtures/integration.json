@@ -1,0 +1,8 @@
+{
+  "feature": "PG-27",
+  "setup": "Inject a supported virtual proposal, an unknown verb, then a response arriving after the run deadline.",
+  "expected": "Only the first reaches the deterministic policy evaluator. No direct actuator invocation. Late output is recorded as expired and cannot replace the fallback.",
+  "additionalFault": "Use a simulated provider with delayed output after a run reset. Verify exactly zero old dispatches and a separate labeled fallback receipt",
+  "independentReview": "Compare proposal, validated policy receipt and actual virtual actuator log",
+  "status": "planned"
+}

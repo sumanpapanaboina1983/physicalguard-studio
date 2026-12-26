@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-18.4 operation input",
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "wordCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "duration": {
+      "type": "number"
+    },
+    "rights": {
+      "type": "boolean"
+    },
+    "disclosure": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "category",
+    "links",
+    "wordCount",
+    "duration",
+    "rights",
+    "disclosure"
+  ],
+  "additionalProperties": false
+}

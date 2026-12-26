@@ -1,0 +1,22 @@
+{
+  "D00-F01-C01": {
+    "status": "review",
+    "reason": "clear"
+  },
+  "D00-F01-C02": {
+    "status": "review",
+    "reason": "clear"
+  },
+  "D00-F01-C03": {
+    "status": "blocked",
+    "reason": "team"
+  },
+  "D00-F01-C04": {
+    "status": "blocked",
+    "reason": "category"
+  },
+  "D00-F01-C05": {
+    "status": "blocked",
+    "reason": "rights"
+  }
+}

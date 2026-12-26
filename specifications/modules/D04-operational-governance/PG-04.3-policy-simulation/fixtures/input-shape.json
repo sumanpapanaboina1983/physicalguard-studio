@@ -1,0 +1,11 @@
+{
+  "draft": "draft-17",
+  "request": {
+    "id": "item-17",
+    "action": "retrieve",
+    "subject": "subject-17",
+    "target": "target-17",
+    "observationRef": "observationRef-17"
+  },
+  "assumedAuthorization": false
+}

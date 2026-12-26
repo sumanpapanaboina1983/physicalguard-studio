@@ -1,0 +1,22 @@
+{
+  "PG-27-C01": {
+    "result": "virtual",
+    "sends": 1
+  },
+  "PG-27-C02": {
+    "result": "invalid",
+    "sends": 0
+  },
+  "PG-27-C03": {
+    "result": "late",
+    "sends": 0
+  },
+  "PG-27-C04": {
+    "result": "disabled",
+    "sends": 0
+  },
+  "PG-27-C05": {
+    "result": "denied",
+    "sends": 0
+  }
+}

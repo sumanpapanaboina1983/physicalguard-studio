@@ -1,0 +1,11 @@
+{
+  "reviewedScope": "reviewedScope-17",
+  "issuedAt": "2026-12-25T12:00:00Z",
+  "evidenceRefs": [
+    "exampleRef-17"
+  ],
+  "restrictions": [
+    "exampleRef-17"
+  ],
+  "simulationOnly": true
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-17.3 operation input",
+  "type": "object",
+  "properties": {
+    "build": {
+      "type": "string",
+      "minLength": 1
+    },
+    "device": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workload": {
+      "type": "string",
+      "minLength": 1
+    },
+    "period": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "build",
+    "device",
+    "workload",
+    "period"
+  ],
+  "additionalProperties": false
+}

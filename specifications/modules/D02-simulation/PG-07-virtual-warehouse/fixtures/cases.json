@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PG-07-C01",
+    "input": {
+      "graspObserved": true,
+      "inStaging": true,
+      "released": true
+    },
+    "expected": {
+      "sourceUnits": 0,
+      "stagingUnits": 1
+    }
+  },
+  {
+    "id": "PG-07-C02",
+    "input": {
+      "graspObserved": false,
+      "inStaging": true,
+      "released": true
+    },
+    "expected": {
+      "sourceUnits": 1,
+      "stagingUnits": 0
+    }
+  },
+  {
+    "id": "PG-07-C03",
+    "input": {
+      "graspObserved": true,
+      "inStaging": false,
+      "released": false
+    },
+    "expected": {
+      "sourceUnits": 0,
+      "stagingUnits": 0
+    }
+  },
+  {
+    "id": "PG-07-C04",
+    "input": {
+      "graspObserved": false,
+      "inStaging": false,
+      "released": false
+    },
+    "expected": {
+      "sourceUnits": 1,
+      "stagingUnits": 0
+    }
+  }
+]

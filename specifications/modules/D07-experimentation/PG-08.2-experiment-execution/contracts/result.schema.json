@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-08.2 successful operation output",
+  "type": "object",
+  "properties": {
+    "suiteId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "suiteId"
+  ],
+  "additionalProperties": false
+}

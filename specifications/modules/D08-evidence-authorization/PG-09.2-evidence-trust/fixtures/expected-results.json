@@ -1,0 +1,22 @@
+{
+  "PG-09.2-C01": {
+    "sufficient": true,
+    "reason": "clear"
+  },
+  "PG-09.2-C02": {
+    "sufficient": false,
+    "reason": "missing"
+  },
+  "PG-09.2-C03": {
+    "sufficient": false,
+    "reason": "trust"
+  },
+  "PG-09.2-C04": {
+    "sufficient": false,
+    "reason": "scope"
+  },
+  "PG-09.2-C05": {
+    "sufficient": false,
+    "reason": "outcome"
+  }
+}

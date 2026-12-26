@@ -1,0 +1,8 @@
+{
+  "feature": "PG-08.4",
+  "setup": "Label AS-04 as affected and RT-1 as invariant. Submit a user-selected list containing only RT-2. Add an unmapped dependency.",
+  "expected": "Selector includes both tests with separate reasons. Unknown mapping expands to the full catalog or holds. Compare against independent labels.",
+  "additionalFault": "Allow a user to request only RT-2 under the normal policy. Compare the final included set to the policy invariant list and an exhaustive reference",
+  "independentReview": "Compare selected IDs with independently labeled expected IDs and exhaustive results",
+  "status": "planned"
+}

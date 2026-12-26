@@ -1,0 +1,19 @@
+/* PhysicalGuard Studio design tokens. One dark theme in every viewer setting: control rooms are dark on purpose. */
+:root{
+  color-scheme:dark;
+  /* surfaces */
+  --ink-0:#0b1220; --ink-1:#101a28; --ink-2:#172335; --ink-3:#1f2e44; --line:#28394f; --line-2:#3a4f6b;
+  /* text */
+  --tx:#e8eef6; --tx-2:#a8b5c7; --tx-3:#8696ab;
+  /* action */
+  --teal:#41d6c3; --teal-ink:#04211d; --teal-dim:#143b40;
+  /* status: always paired with an icon and words */
+  --ok:#3ccb97; --warn:#f5b95e; --hold:#ff7f88; --unk:#a9b1c9; --elig:#7fd4ff;
+  /* configuration series */
+  --v1:#7db2ff; --v2:#e3a5ff;
+  /* passport paper */
+  --paper:#e9eef4; --paper-ink:#132033; --paper-2:#52637a;
+  --r-s:6px; --r:10px;
+  --rail:84px; --side:356px;
+  --font:"Archivo","Helvetica Neue",Arial,sans-serif;
+}

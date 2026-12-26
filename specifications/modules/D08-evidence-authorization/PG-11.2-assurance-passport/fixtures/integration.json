@@ -1,0 +1,8 @@
+{
+  "feature": "PG-11.2",
+  "setup": "Issue the v2 passport using evidence set E. Capture canonical export. Repeat RT-1 with a new evidence ID and export the original passport again.",
+  "expected": "Canonical record and E remain unchanged. Current applicability is separate. Warehouse B denial preserves the earlier A authorization history.",
+  "additionalFault": "Export approved v2, rerun RT-1 with a different evidence ID and compare original and later export bytes. Confirm use-time status is computed independently",
+  "independentReview": "Compare original and later as-issued JSON bytes, then query both site scopes",
+  "status": "planned"
+}

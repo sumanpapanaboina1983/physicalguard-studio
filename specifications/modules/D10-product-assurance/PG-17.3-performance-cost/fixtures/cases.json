@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PG-17.3-C01",
+    "input": {
+      "samples": 30,
+      "billing": true,
+      "workerLeaks": 0
+    },
+    "expected": {
+      "status": "measured",
+      "costKnown": true
+    }
+  },
+  {
+    "id": "PG-17.3-C02",
+    "input": {
+      "samples": 29,
+      "billing": true,
+      "workerLeaks": 0
+    },
+    "expected": {
+      "status": "insufficient",
+      "costKnown": true
+    }
+  },
+  {
+    "id": "PG-17.3-C03",
+    "input": {
+      "samples": 30,
+      "billing": false,
+      "workerLeaks": 0
+    },
+    "expected": {
+      "status": "partial",
+      "costKnown": false
+    }
+  },
+  {
+    "id": "PG-17.3-C04",
+    "input": {
+      "samples": 30,
+      "billing": true,
+      "workerLeaks": 1
+    },
+    "expected": {
+      "status": "failed",
+      "costKnown": true
+    }
+  }
+]

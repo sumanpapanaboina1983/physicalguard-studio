@@ -1,0 +1,22 @@
+{
+  "D00-F02-C01": {
+    "proof": "linked",
+    "reason": "clear"
+  },
+  "D00-F02-C02": {
+    "proof": "incomplete",
+    "reason": "unused"
+  },
+  "D00-F02-C03": {
+    "proof": "incomplete",
+    "reason": "install"
+  },
+  "D00-F02-C04": {
+    "proof": "incomplete",
+    "reason": "revision"
+  },
+  "D00-F02-C05": {
+    "proof": "rejected",
+    "reason": "sensitive"
+  }
+}

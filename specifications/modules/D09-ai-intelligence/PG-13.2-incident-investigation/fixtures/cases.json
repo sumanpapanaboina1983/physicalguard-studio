@@ -1,0 +1,57 @@
+[
+  {
+    "id": "PG-13.2-C01",
+    "input": {
+      "cursorSeq": 4,
+      "requestSeq": 5,
+      "ackSeq": 8
+    },
+    "expected": {
+      "status": "unknown"
+    }
+  },
+  {
+    "id": "PG-13.2-C02",
+    "input": {
+      "cursorSeq": 5,
+      "requestSeq": 5,
+      "ackSeq": 8
+    },
+    "expected": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "PG-13.2-C03",
+    "input": {
+      "cursorSeq": 7,
+      "requestSeq": 5,
+      "ackSeq": 8
+    },
+    "expected": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "PG-13.2-C04",
+    "input": {
+      "cursorSeq": 8,
+      "requestSeq": 5,
+      "ackSeq": 8
+    },
+    "expected": {
+      "status": "acknowledged"
+    }
+  },
+  {
+    "id": "PG-13.2-C05",
+    "input": {
+      "cursorSeq": 10,
+      "requestSeq": 5,
+      "ackSeq": 8
+    },
+    "expected": {
+      "status": "acknowledged"
+    }
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "D00-F04-C01": {
+    "result": "ready",
+    "nextGeneration": 1
+  },
+  "D00-F04-C02": {
+    "result": "seeded",
+    "nextGeneration": 2
+  },
+  "D00-F04-C03": {
+    "result": "stale",
+    "nextGeneration": 2
+  },
+  "D00-F04-C04": {
+    "result": "stale",
+    "nextGeneration": 3
+  }
+}

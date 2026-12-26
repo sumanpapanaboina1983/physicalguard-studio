@@ -1,0 +1,8 @@
+{
+  "feature": "D00-F01",
+  "setup": "Use the 11 HC rows with one declared category. Remove HC03 and duplicate HC02.",
+  "expected": "Report both IDs even if the count remains 11. Restore HC03 as pending and retain the blocker until a reviewer checks genuine use.",
+  "additionalFault": "Compare a five-person dry run with a six-person one, then change a valid category to an unlisted tag without changing the count",
+  "independentReview": "Compare tracker manually with the current submission form",
+  "status": "planned"
+}

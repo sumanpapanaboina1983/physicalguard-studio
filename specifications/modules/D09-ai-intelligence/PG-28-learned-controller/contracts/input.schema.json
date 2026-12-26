@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-28 operation input",
+  "type": "object",
+  "properties": {
+    "modelRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tensorSpec": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "observation": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    }
+  },
+  "required": [
+    "modelRef",
+    "tensorSpec",
+    "observation"
+  ],
+  "additionalProperties": false
+}

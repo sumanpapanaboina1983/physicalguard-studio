@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-11.2 successful operation output",
+  "type": "object",
+  "properties": {
+    "reviewedScope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issuedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "restrictions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "simulationOnly": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "reviewedScope",
+    "issuedAt",
+    "evidenceRefs",
+    "restrictions",
+    "simulationOnly"
+  ],
+  "additionalProperties": false
+}

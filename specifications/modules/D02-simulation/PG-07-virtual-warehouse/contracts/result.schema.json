@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-07 successful operation output",
+  "type": "object",
+  "properties": {
+    "world": {
+      "type": "string",
+      "minLength": 1
+    },
+    "initialPoses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Pose"
+      }
+    }
+  },
+  "required": [
+    "world",
+    "initialPoses"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Pose": {
+      "type": "object",
+      "properties": {
+        "xM": {
+          "type": "number"
+        },
+        "yM": {
+          "type": "number"
+        },
+        "headingRad": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "xM",
+        "yM",
+        "headingRad"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

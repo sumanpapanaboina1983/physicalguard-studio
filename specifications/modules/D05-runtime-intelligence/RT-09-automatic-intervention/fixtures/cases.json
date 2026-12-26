@@ -1,0 +1,62 @@
+[
+  {
+    "id": "RT-09-C01",
+    "input": {
+      "armed": true,
+      "authorized": true,
+      "verb": "pause",
+      "seen": false
+    },
+    "expected": {
+      "requests": 1
+    }
+  },
+  {
+    "id": "RT-09-C02",
+    "input": {
+      "armed": false,
+      "authorized": true,
+      "verb": "pause",
+      "seen": false
+    },
+    "expected": {
+      "requests": 0
+    }
+  },
+  {
+    "id": "RT-09-C03",
+    "input": {
+      "armed": true,
+      "authorized": false,
+      "verb": "pause",
+      "seen": false
+    },
+    "expected": {
+      "requests": 0
+    }
+  },
+  {
+    "id": "RT-09-C04",
+    "input": {
+      "armed": true,
+      "authorized": true,
+      "verb": "return",
+      "seen": false
+    },
+    "expected": {
+      "requests": 0
+    }
+  },
+  {
+    "id": "RT-09-C05",
+    "input": {
+      "armed": true,
+      "authorized": true,
+      "verb": "pause",
+      "seen": true
+    },
+    "expected": {
+      "requests": 0
+    }
+  }
+]

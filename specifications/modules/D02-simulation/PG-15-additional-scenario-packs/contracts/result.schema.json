@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-15 successful operation output",
+  "type": "object",
+  "properties": {
+    "packRef": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "packRef"
+  ],
+  "additionalProperties": false
+}

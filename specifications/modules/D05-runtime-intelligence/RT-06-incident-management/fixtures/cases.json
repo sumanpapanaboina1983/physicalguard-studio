@@ -1,0 +1,46 @@
+[
+  {
+    "id": "RT-06-C01",
+    "input": {
+      "stage": "open",
+      "event": "pauseAck"
+    },
+    "expected": {
+      "next": "paused",
+      "tasksAdded": 0
+    }
+  },
+  {
+    "id": "RT-06-C02",
+    "input": {
+      "stage": "paused",
+      "event": "recovered"
+    },
+    "expected": {
+      "next": "closed",
+      "tasksAdded": 1
+    }
+  },
+  {
+    "id": "RT-06-C03",
+    "input": {
+      "stage": "closed",
+      "event": "recovered"
+    },
+    "expected": {
+      "next": "closed",
+      "tasksAdded": 0
+    }
+  },
+  {
+    "id": "RT-06-C04",
+    "input": {
+      "stage": "open",
+      "event": "unrelated"
+    },
+    "expected": {
+      "next": "open",
+      "tasksAdded": 0
+    }
+  }
+]

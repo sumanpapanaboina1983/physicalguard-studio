@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PG-23.1-C01",
+    "input": {
+      "sandbox": true,
+      "requested": "observe",
+      "rule": "deny"
+    },
+    "expected": {
+      "route": "observeOnly",
+      "credit": false
+    }
+  },
+  {
+    "id": "PG-23.1-C02",
+    "input": {
+      "sandbox": false,
+      "requested": "observe",
+      "rule": "deny"
+    },
+    "expected": {
+      "route": "reject",
+      "credit": false
+    }
+  },
+  {
+    "id": "PG-23.1-C03",
+    "input": {
+      "sandbox": true,
+      "requested": "observe",
+      "rule": "allow"
+    },
+    "expected": {
+      "route": "observeOnly",
+      "credit": false
+    }
+  },
+  {
+    "id": "PG-23.1-C04",
+    "input": {
+      "sandbox": true,
+      "requested": "enforce",
+      "rule": "deny"
+    },
+    "expected": {
+      "route": "enforce",
+      "credit": false
+    }
+  }
+]

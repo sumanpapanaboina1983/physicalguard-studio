@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PG-18.2-C01",
+    "input": {
+      "cleanStart": true,
+      "notices": true,
+      "privateDependency": false
+    },
+    "expected": {
+      "publish": true,
+      "reason": "clear"
+    }
+  },
+  {
+    "id": "PG-18.2-C02",
+    "input": {
+      "cleanStart": false,
+      "notices": true,
+      "privateDependency": false
+    },
+    "expected": {
+      "publish": false,
+      "reason": "startup"
+    }
+  },
+  {
+    "id": "PG-18.2-C03",
+    "input": {
+      "cleanStart": true,
+      "notices": false,
+      "privateDependency": false
+    },
+    "expected": {
+      "publish": false,
+      "reason": "licenses"
+    }
+  },
+  {
+    "id": "PG-18.2-C04",
+    "input": {
+      "cleanStart": true,
+      "notices": true,
+      "privateDependency": true
+    },
+    "expected": {
+      "publish": false,
+      "reason": "private"
+    }
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "D01-F02-C01": {
+    "view": "evidence",
+    "restoreFocus": true
+  },
+  "D01-F02-C02": {
+    "view": "machines",
+    "restoreFocus": true
+  },
+  "D01-F02-C03": {
+    "view": "recovery",
+    "restoreFocus": false
+  },
+  "D01-F02-C04": {
+    "view": "restart",
+    "restoreFocus": false
+  }
+}

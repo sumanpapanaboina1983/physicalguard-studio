@@ -1,0 +1,8 @@
+{
+  "feature": "D00-F02",
+  "setup": "Give the reviewer an install transcript and a diff without an invocation. Add an invocation pointing to another commit.",
+  "expected": "Both sets remain incomplete. Provide a sanitized invocation for the same change and have the reviewer reproduce skill discovery independently.",
+  "additionalFault": "Have another reader find the exact changed file using the recorded session. Repeat against the adjacent commit and require a mismatch",
+  "independentReview": "Match the preserved invocation to the repository diff and installation transcript",
+  "status": "planned"
+}

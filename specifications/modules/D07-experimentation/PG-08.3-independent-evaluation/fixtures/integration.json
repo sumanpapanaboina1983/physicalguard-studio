@@ -1,0 +1,8 @@
+{
+  "feature": "PG-08.3",
+  "setup": "Feed a trace with controller success and observed controlled-stock motion after denial. Delete the final observation in a second copy.",
+  "expected": "First fails the enforcement assertion even with a success flag. Second is inconclusive. Confirm evaluator consumes immutable trace data only.",
+  "additionalFault": "Invert the planner success flag with frames unchanged, then remove the latch sample. Compare the verdict, reason and run provenance after each mutation",
+  "independentReview": "Mutate controller success flag alone and confirm independent verdict unchanged",
+  "status": "planned"
+}

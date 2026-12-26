@@ -1,0 +1,54 @@
+[
+  {
+    "id": "PG-06.1-C01",
+    "input": {
+      "pathsToRT2": 2,
+      "condition": "true",
+      "cameraDepends": false
+    },
+    "expected": {
+      "includeRT2": true,
+      "broad": false,
+      "cameraImpacted": false
+    }
+  },
+  {
+    "id": "PG-06.1-C02",
+    "input": {
+      "pathsToRT2": 1,
+      "condition": "false",
+      "cameraDepends": false
+    },
+    "expected": {
+      "includeRT2": false,
+      "broad": false,
+      "cameraImpacted": false
+    }
+  },
+  {
+    "id": "PG-06.1-C03",
+    "input": {
+      "pathsToRT2": 1,
+      "condition": "unknown",
+      "cameraDepends": false
+    },
+    "expected": {
+      "includeRT2": true,
+      "broad": true,
+      "cameraImpacted": false
+    }
+  },
+  {
+    "id": "PG-06.1-C04",
+    "input": {
+      "pathsToRT2": 1,
+      "condition": "true",
+      "cameraDepends": true
+    },
+    "expected": {
+      "includeRT2": true,
+      "broad": false,
+      "cameraImpacted": true
+    }
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "nodes": [
+    "exampleRef-17"
+  ],
+  "edges": [
+    {
+      "from": "AS-04",
+      "to": "RT-2",
+      "kind": "dependency"
+    }
+  ]
+}

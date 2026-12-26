@@ -1,0 +1,54 @@
+[
+  {
+    "id": "RT-08-C01",
+    "input": {
+      "xM": 1,
+      "yM": 2,
+      "mapped": true
+    },
+    "expected": {
+      "mapX": 4,
+      "mapY": 2,
+      "state": "recorded"
+    }
+  },
+  {
+    "id": "RT-08-C02",
+    "input": {
+      "xM": 0,
+      "yM": 0,
+      "mapped": true
+    },
+    "expected": {
+      "mapX": 3,
+      "mapY": 0,
+      "state": "recorded"
+    }
+  },
+  {
+    "id": "RT-08-C03",
+    "input": {
+      "xM": -1,
+      "yM": 4,
+      "mapped": true
+    },
+    "expected": {
+      "mapX": 2,
+      "mapY": 4,
+      "state": "recorded"
+    }
+  },
+  {
+    "id": "RT-08-C04",
+    "input": {
+      "xM": 1,
+      "yM": 2,
+      "mapped": false
+    },
+    "expected": {
+      "mapX": 0,
+      "mapY": 0,
+      "state": "quarantine"
+    }
+  }
+]

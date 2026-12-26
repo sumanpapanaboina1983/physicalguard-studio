@@ -1,0 +1,17 @@
+{
+  "observation": {
+    "machineId": "R-104",
+    "runId": "run-17",
+    "seq": 1,
+    "timeMs": 20,
+    "pose": {
+      "xM": 0,
+      "yM": 0,
+      "headingRad": 0
+    },
+    "speedMps": 1
+  },
+  "goal": "goal-17",
+  "actionSchema": "actionSchema-17",
+  "budget": 1
+}

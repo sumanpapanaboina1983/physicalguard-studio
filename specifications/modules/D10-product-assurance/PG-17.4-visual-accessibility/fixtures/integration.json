@@ -1,0 +1,8 @@
+{
+  "feature": "PG-17.4",
+  "setup": "At 390×844 and 1280×800, navigate from guide to approval by keyboard. Repeat with reduced motion and no WebGL.",
+  "expected": "Each visible result has text. Focus returns after cancel. Attach screenshots before and after. A hidden confirmation button fails despite a small pixel difference.",
+  "additionalFault": "Clip the confirmation button in a disposable sample style and hide the status label. A small diff percentage must not hide either failure",
+  "independentReview": "Review each viewport and keyboard video manually with baseline IDs",
+  "status": "planned"
+}

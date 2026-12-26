@@ -1,0 +1,14 @@
+{
+  "PG-08.4-C01": {
+    "selection": "both"
+  },
+  "PG-08.4-C02": {
+    "selection": "ordinary"
+  },
+  "PG-08.4-C03": {
+    "selection": "full"
+  },
+  "PG-08.4-C04": {
+    "selection": "restricted"
+  }
+}

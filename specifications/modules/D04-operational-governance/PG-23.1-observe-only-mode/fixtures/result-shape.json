@@ -1,0 +1,13 @@
+{
+  "wouldVerdict": "wouldVerdict-17",
+  "observedEffect": [
+    {
+      "id": "item-17",
+      "kind": "dependency",
+      "subject": "subject-17",
+      "seq": 1,
+      "timeMs": 20,
+      "sourceRef": "sourceRef-17"
+    }
+  ]
+}

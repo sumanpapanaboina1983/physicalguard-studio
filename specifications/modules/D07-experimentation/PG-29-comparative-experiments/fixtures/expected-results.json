@@ -1,0 +1,17 @@
+{
+  "PG-29-C01": {
+    "choice": "fast"
+  },
+  "PG-29-C02": {
+    "choice": "slow"
+  },
+  "PG-29-C03": {
+    "choice": "fast"
+  },
+  "PG-29-C04": {
+    "choice": "none"
+  },
+  "PG-29-C05": {
+    "choice": "unavailable"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "PG-18.4-C01": {
+    "ready": true,
+    "reason": "clear"
+  },
+  "PG-18.4-C02": {
+    "ready": false,
+    "reason": "article"
+  },
+  "PG-18.4-C03": {
+    "ready": false,
+    "reason": "duration"
+  },
+  "PG-18.4-C04": {
+    "ready": false,
+    "reason": "category"
+  },
+  "PG-18.4-C05": {
+    "ready": false,
+    "reason": "disclosure"
+  },
+  "PG-18.4-C06": {
+    "ready": false,
+    "reason": "rights"
+  }
+}

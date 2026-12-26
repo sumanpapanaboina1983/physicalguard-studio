@@ -1,0 +1,8 @@
+{
+  "feature": "PG-09.1",
+  "setup": "Submit the same run and assertion twice. Change the verdict under the original key, then submit an independently executed run.",
+  "expected": "Return the original evidence ID on identical retry. Reject modified content. New run obtains a distinct ID while original bytes remain stable.",
+  "additionalFault": "Replay a trace three times and ingest an independent rerun once. Compare row count, IDs and stored bytes from a second read",
+  "independentReview": "Rebuild the evidence list from raw trace receipts and compare IDs and original results",
+  "status": "planned"
+}

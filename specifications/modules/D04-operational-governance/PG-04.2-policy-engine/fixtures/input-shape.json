@@ -1,0 +1,21 @@
+{
+  "ruleSet": [
+    {
+      "id": "item-17",
+      "effect": "effect-17",
+      "action": "retrieve",
+      "asset": "RS-1",
+      "site": "Warehouse A",
+      "controls": [
+        "exampleRef-17"
+      ]
+    }
+  ],
+  "principal": "principal-17",
+  "action": "retrieve",
+  "asset": "RS-1",
+  "scope": "A-standard",
+  "controls": [
+    "exampleRef-17"
+  ]
+}

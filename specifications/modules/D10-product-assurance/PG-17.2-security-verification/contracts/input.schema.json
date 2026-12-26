@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-17.2 operation input",
+  "type": "object",
+  "properties": {
+    "scopeA": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scopeB": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recordId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "scopeA",
+    "scopeB",
+    "role",
+    "recordId"
+  ],
+  "additionalProperties": false
+}

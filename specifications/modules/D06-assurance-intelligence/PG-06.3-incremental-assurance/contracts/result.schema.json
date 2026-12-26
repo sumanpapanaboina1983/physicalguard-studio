@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-06.3 successful operation output",
+  "type": "object",
+  "properties": {
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "cacheUsed": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "requirements",
+    "cacheUsed"
+  ],
+  "additionalProperties": false
+}

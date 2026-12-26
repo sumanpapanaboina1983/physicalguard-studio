@@ -1,0 +1,18 @@
+{
+  "PG-05.1-C01": {
+    "publish": true,
+    "reason": "clear"
+  },
+  "PG-05.1-C02": {
+    "publish": false,
+    "reason": "dangling"
+  },
+  "PG-05.1-C03": {
+    "publish": false,
+    "reason": "type"
+  },
+  "PG-05.1-C04": {
+    "publish": false,
+    "reason": "cycle"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "feature": "D01-F07",
+  "revision": null,
+  "verifier": null,
+  "checks": [
+    {
+      "criterion": "AC-F016-01",
+      "test": "TS-F016-01",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F016-02",
+      "test": "TS-F016-02",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F016-03",
+      "test": "TS-F016-03",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F016-04",
+      "test": "TS-F016-04",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F016-05",
+      "test": "TS-F016-05",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F016-06",
+      "test": "TS-F016-06",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    }
+  ]
+}

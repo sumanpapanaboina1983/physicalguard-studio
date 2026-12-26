@@ -1,0 +1,17 @@
+{
+  "name": "@physicalguard/api",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@physicalguard/contracts": "3.0.0",
+    "@physicalguard/authorization": "3.0.0",
+    "@physicalguard/experiments": "3.0.0",
+    "@physicalguard/adapter-persistence": "3.0.0",
+    "@physicalguard/adapter-telemetry": "3.0.0",
+    "@physicalguard/adapter-ai": "3.0.0",
+    "@physicalguard/machines": "3.0.0",
+    "@physicalguard/runtime": "3.0.0",
+    "@physicalguard/core": "3.0.0"
+  }
+}

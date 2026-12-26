@@ -1,0 +1,18 @@
+{
+  "PG-09.1-C01": {
+    "outcome": "created",
+    "inserts": 1
+  },
+  "PG-09.1-C02": {
+    "outcome": "replay",
+    "inserts": 0
+  },
+  "PG-09.1-C03": {
+    "outcome": "conflict",
+    "inserts": 0
+  },
+  "PG-09.1-C04": {
+    "outcome": "created",
+    "inserts": 1
+  }
+}

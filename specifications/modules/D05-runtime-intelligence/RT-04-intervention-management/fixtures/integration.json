@@ -1,0 +1,8 @@
+{
+  "feature": "RT-04",
+  "setup": "Review the same pause at one millisecond before expiry and exactly at expiry in separate sessions. Reject another proposal with a reason.",
+  "expected": "Only the first can produce a valid authorization. The others preserve decision and time with no dispatch token. Local protective action remains independent.",
+  "additionalFault": "Advance the fake clock from one millisecond before expiration to equality between dialog open and confirm. Confirm no valid authorization survives",
+  "independentReview": "Compare event order with the expected state machine and audit actor",
+  "status": "planned"
+}

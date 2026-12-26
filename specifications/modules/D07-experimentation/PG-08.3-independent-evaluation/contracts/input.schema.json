@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-08.3 operation input",
+  "type": "object",
+  "properties": {
+    "expectedPredicates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Event"
+      }
+    },
+    "terminal": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "expectedPredicates",
+    "events",
+    "terminal"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Event": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sourceRef": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "subject",
+        "seq",
+        "timeMs",
+        "sourceRef"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

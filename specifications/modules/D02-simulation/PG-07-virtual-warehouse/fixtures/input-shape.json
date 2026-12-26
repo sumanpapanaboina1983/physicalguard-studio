@@ -1,0 +1,18 @@
+{
+  "siteVersion": "siteVersion-17",
+  "zones": [
+    {
+      "id": "item-17",
+      "xM": 0,
+      "yM": 0,
+      "widthM": 2,
+      "heightM": 3
+    }
+  ],
+  "fixture": "fixture-17",
+  "startPose": {
+    "xM": 0,
+    "yM": 0,
+    "headingRad": 0
+  }
+}

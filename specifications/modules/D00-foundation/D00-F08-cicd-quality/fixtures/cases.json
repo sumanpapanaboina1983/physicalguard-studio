@@ -1,0 +1,67 @@
+[
+  {
+    "id": "D00-F08-C01",
+    "input": {
+      "locked": true,
+      "executed": 8,
+      "failures": 0,
+      "skippedMandatory": 0
+    },
+    "expected": {
+      "promote": true,
+      "reason": "clear"
+    }
+  },
+  {
+    "id": "D00-F08-C02",
+    "input": {
+      "locked": false,
+      "executed": 8,
+      "failures": 0,
+      "skippedMandatory": 0
+    },
+    "expected": {
+      "promote": false,
+      "reason": "lock"
+    }
+  },
+  {
+    "id": "D00-F08-C03",
+    "input": {
+      "locked": true,
+      "executed": 0,
+      "failures": 0,
+      "skippedMandatory": 0
+    },
+    "expected": {
+      "promote": false,
+      "reason": "empty"
+    }
+  },
+  {
+    "id": "D00-F08-C04",
+    "input": {
+      "locked": true,
+      "executed": 8,
+      "failures": 1,
+      "skippedMandatory": 0
+    },
+    "expected": {
+      "promote": false,
+      "reason": "failed"
+    }
+  },
+  {
+    "id": "D00-F08-C05",
+    "input": {
+      "locked": true,
+      "executed": 8,
+      "failures": 0,
+      "skippedMandatory": 1
+    },
+    "expected": {
+      "promote": false,
+      "reason": "skipped"
+    }
+  }
+]

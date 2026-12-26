@@ -1,0 +1,12 @@
+{
+  "incidentRef": "incidentRef-17",
+  "affectedClaim": "affectedClaim-17",
+  "routeEvidence": {
+    "id": "item-17",
+    "revision": "rev-17",
+    "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source": "synthetic",
+    "scope": "A-standard",
+    "validUntil": "2026-12-25T12:00:00Z"
+  }
+}

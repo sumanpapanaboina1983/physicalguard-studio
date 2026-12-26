@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-17.4 operation input",
+  "type": "object",
+  "properties": {
+    "viewport": {
+      "$ref": "#/$defs/Viewport"
+    },
+    "scene": {
+      "type": "string",
+      "minLength": 1
+    },
+    "clock": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "focus": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "viewport",
+    "scene",
+    "clock",
+    "focus",
+    "source"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Viewport": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

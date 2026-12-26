@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PG-11.2-C01",
+    "input": {
+      "issuedEvidence": "EV-104",
+      "currentEvidence": "EV-104",
+      "site": "A"
+    },
+    "expected": {
+      "exported": "EV-104",
+      "scopeMatches": true
+    }
+  },
+  {
+    "id": "PG-11.2-C02",
+    "input": {
+      "issuedEvidence": "EV-104",
+      "currentEvidence": "EV-202",
+      "site": "A"
+    },
+    "expected": {
+      "exported": "EV-104",
+      "scopeMatches": true
+    }
+  },
+  {
+    "id": "PG-11.2-C03",
+    "input": {
+      "issuedEvidence": "EV-104",
+      "currentEvidence": "EV-202",
+      "site": "B"
+    },
+    "expected": {
+      "exported": "EV-104",
+      "scopeMatches": false
+    }
+  },
+  {
+    "id": "PG-11.2-C04",
+    "input": {
+      "issuedEvidence": "EV-105",
+      "currentEvidence": "EV-106",
+      "site": "B"
+    },
+    "expected": {
+      "exported": "EV-105",
+      "scopeMatches": false
+    }
+  }
+]

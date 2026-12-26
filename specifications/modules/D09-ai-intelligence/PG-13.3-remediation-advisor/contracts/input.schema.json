@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-13.3 operation input",
+  "type": "object",
+  "properties": {
+    "impactId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "eligibleActions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "policyRef": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "impactId",
+    "eligibleActions",
+    "policyRef"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,10 @@
+{
+  "source": "synthetic",
+  "version": "1",
+  "templateRef": "template-v1",
+  "inputRefs": [
+    "exampleRef-17"
+  ],
+  "usage": 1,
+  "outcome": "outcome-17"
+}

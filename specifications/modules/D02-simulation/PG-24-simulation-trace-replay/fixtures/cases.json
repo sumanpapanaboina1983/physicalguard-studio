@@ -1,0 +1,54 @@
+[
+  {
+    "id": "PG-24-C01",
+    "input": {
+      "terminal": "completed",
+      "lastSeq": 100,
+      "seekSeq": 50
+    },
+    "expected": {
+      "visibleSeq": 50,
+      "mayEvaluate": false,
+      "sends": 0
+    }
+  },
+  {
+    "id": "PG-24-C02",
+    "input": {
+      "terminal": "stopped",
+      "lastSeq": 37,
+      "seekSeq": 80
+    },
+    "expected": {
+      "visibleSeq": 37,
+      "mayEvaluate": false,
+      "sends": 0
+    }
+  },
+  {
+    "id": "PG-24-C03",
+    "input": {
+      "terminal": "timeout",
+      "lastSeq": 61,
+      "seekSeq": 61
+    },
+    "expected": {
+      "visibleSeq": 61,
+      "mayEvaluate": false,
+      "sends": 0
+    }
+  },
+  {
+    "id": "PG-24-C04",
+    "input": {
+      "terminal": "completed",
+      "lastSeq": 100,
+      "seekSeq": 100
+    },
+    "expected": {
+      "visibleSeq": 100,
+      "mayEvaluate": true,
+      "sends": 0
+    }
+  }
+]

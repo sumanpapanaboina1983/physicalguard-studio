@@ -1,0 +1,8 @@
+{
+  "feature": "PG-11.1",
+  "setup": "Two tabs open the same eligible fingerprint. Change a control before confirming tab A. Refresh tab B and reject with a reason.",
+  "expected": "A receives stale conflict. B can reject only against a fresh reviewable state. Neither path produces an approved passport. Repeat valid approval with one key to test idempotency.",
+  "additionalFault": "Pause at confirmation, change the policy from a second connection and resume. Check zero approvals, refresh the review and force a concurrent double-click",
+  "independentReview": "Race two writes on separate connections and independently count committed decisions",
+  "status": "planned"
+}

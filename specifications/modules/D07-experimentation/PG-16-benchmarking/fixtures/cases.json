@@ -1,0 +1,67 @@
+[
+  {
+    "id": "PG-16-C01",
+    "input": {
+      "fullCount": 4,
+      "selectedCount": 2,
+      "missed": 0,
+      "sameGate": true
+    },
+    "expected": {
+      "valid": true,
+      "reductionPct": 50
+    }
+  },
+  {
+    "id": "PG-16-C02",
+    "input": {
+      "fullCount": 4,
+      "selectedCount": 1,
+      "missed": 1,
+      "sameGate": true
+    },
+    "expected": {
+      "valid": false,
+      "reductionPct": -1
+    }
+  },
+  {
+    "id": "PG-16-C03",
+    "input": {
+      "fullCount": 4,
+      "selectedCount": 2,
+      "missed": 0,
+      "sameGate": false
+    },
+    "expected": {
+      "valid": false,
+      "reductionPct": -1
+    }
+  },
+  {
+    "id": "PG-16-C04",
+    "input": {
+      "fullCount": 0,
+      "selectedCount": 0,
+      "missed": 0,
+      "sameGate": true
+    },
+    "expected": {
+      "valid": false,
+      "reductionPct": -1
+    }
+  },
+  {
+    "id": "PG-16-C05",
+    "input": {
+      "fullCount": 4,
+      "selectedCount": 4,
+      "missed": 0,
+      "sameGate": true
+    },
+    "expected": {
+      "valid": true,
+      "reductionPct": 0
+    }
+  }
+]

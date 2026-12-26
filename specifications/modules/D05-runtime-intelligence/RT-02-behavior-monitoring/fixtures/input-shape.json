@@ -1,0 +1,23 @@
+{
+  "routeVersion": "routeVersion-17",
+  "segments": [
+    {
+      "id": "item-17",
+      "start": {
+        "xM": 0,
+        "yM": 0,
+        "headingRad": 0
+      },
+      "end": {
+        "xM": 0,
+        "yM": 0,
+        "headingRad": 0
+      }
+    }
+  ],
+  "pose": {
+    "xM": 0,
+    "yM": 0,
+    "headingRad": 0
+  }
+}

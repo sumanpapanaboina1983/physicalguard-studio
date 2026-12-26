@@ -1,0 +1,15 @@
+{
+  "scene": {
+    "runId": "run-17",
+    "seq": 1,
+    "pose": {
+      "xM": 0,
+      "yM": 0,
+      "headingRad": 0
+    },
+    "cargo": [
+      "exampleRef-17"
+    ],
+    "renderer": "renderer-17"
+  }
+}

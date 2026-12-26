@@ -1,0 +1,18 @@
+{
+  "D01-F08-C01": {
+    "action": "explainBlockers",
+    "issuesPassport": false
+  },
+  "D01-F08-C02": {
+    "action": "openReview",
+    "issuesPassport": false
+  },
+  "D01-F08-C03": {
+    "action": "showHistory",
+    "issuesPassport": false
+  },
+  "D01-F08-C04": {
+    "action": "checkScope",
+    "issuesPassport": false
+  }
+}

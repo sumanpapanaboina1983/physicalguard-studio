@@ -1,0 +1,8 @@
+{
+  "feature": "PG-15",
+  "setup": "Use a pack with names colliding with the base scenario, first without rights metadata and then with namespaced IDs and permission records.",
+  "expected": "Reject incomplete pack atomically. Activate the repaired version in its own namespace. Remove it and compare base registry digests.",
+  "additionalFault": "Activate a pack under a namespace, start a pinned experiment, disable the pack and verify base fixtures and old run replay remain available",
+  "independentReview": "Run the original warehouse golden case before and after pack import",
+  "status": "planned"
+}

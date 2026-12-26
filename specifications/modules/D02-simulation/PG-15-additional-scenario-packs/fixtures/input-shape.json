@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "scenarios": [
+    "exampleRef-17"
+  ],
+  "assets": [
+    "exampleRef-17"
+  ],
+  "license": {
+    "id": "item-17",
+    "revision": "rev-17",
+    "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source": "synthetic",
+    "scope": "A-standard",
+    "validUntil": "2026-12-25T12:00:00Z"
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "D01-F04-C01",
+    "input": {
+      "selected": "Atlas",
+      "sampleRobot": "Atlas",
+      "fresh": true
+    },
+    "expected": {
+      "showPose": true,
+      "label": "current"
+    }
+  },
+  {
+    "id": "D01-F04-C02",
+    "input": {
+      "selected": "Relay",
+      "sampleRobot": "Atlas",
+      "fresh": true
+    },
+    "expected": {
+      "showPose": false,
+      "label": "unknown"
+    }
+  },
+  {
+    "id": "D01-F04-C03",
+    "input": {
+      "selected": "Relay",
+      "sampleRobot": "Relay",
+      "fresh": false
+    },
+    "expected": {
+      "showPose": false,
+      "label": "stale"
+    }
+  },
+  {
+    "id": "D01-F04-C04",
+    "input": {
+      "selected": "Relay",
+      "sampleRobot": "Relay",
+      "fresh": true
+    },
+    "expected": {
+      "showPose": true,
+      "label": "current"
+    }
+  }
+]

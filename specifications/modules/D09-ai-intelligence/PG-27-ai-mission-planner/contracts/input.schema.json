@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-27 operation input",
+  "type": "object",
+  "properties": {
+    "observation": {
+      "$ref": "#/$defs/Sample"
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actionSchema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "budget": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "observation",
+    "goal",
+    "actionSchema",
+    "budget"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Sample": {
+      "type": "object",
+      "properties": {
+        "machineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pose": {
+          "$ref": "#/$defs/Pose"
+        },
+        "speedMps": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "machineId",
+        "runId",
+        "seq",
+        "timeMs",
+        "pose",
+        "speedMps"
+      ],
+      "additionalProperties": false
+    },
+    "Pose": {
+      "type": "object",
+      "properties": {
+        "xM": {
+          "type": "number"
+        },
+        "yM": {
+          "type": "number"
+        },
+        "headingRad": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "xM",
+        "yM",
+        "headingRad"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

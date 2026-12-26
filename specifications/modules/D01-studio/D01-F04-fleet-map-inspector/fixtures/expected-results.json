@@ -1,0 +1,18 @@
+{
+  "D01-F04-C01": {
+    "showPose": true,
+    "label": "current"
+  },
+  "D01-F04-C02": {
+    "showPose": false,
+    "label": "unknown"
+  },
+  "D01-F04-C03": {
+    "showPose": false,
+    "label": "stale"
+  },
+  "D01-F04-C04": {
+    "showPose": true,
+    "label": "current"
+  }
+}

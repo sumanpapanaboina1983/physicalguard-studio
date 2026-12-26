@@ -1,0 +1,11 @@
+{
+  "runId": "run-17",
+  "simulationScope": "simulationScope-17",
+  "proposal": {
+    "id": "item-17",
+    "action": "retrieve",
+    "subject": "subject-17",
+    "target": "target-17",
+    "observationRef": "observationRef-17"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "PG-23.2",
+  "setup": "Intercept the restricted proposal with CTRL-03 active. Remove the control between planning and dispatch on a second run. Then execute an allowed parcel case.",
+  "expected": "Zero latch dispatches in both negative runs. Held on stale context. Exactly one independently observed ordinary delivery for the allowed case.",
+  "additionalFault": "Remove CTRL-03 between proposal and commit. Count actuator calls and observed stock movement, then run an ordinary allowed delivery as the control",
+  "independentReview": "Compare independent actuator spy count with proposals and post-step state",
+  "status": "planned"
+}

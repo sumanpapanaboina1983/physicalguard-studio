@@ -1,0 +1,20 @@
+{
+  "commit": "commit-17",
+  "lockHash": "lockHash-17",
+  "suites": [
+    {
+      "id": "item-17",
+      "snapshot": "snapshot-17",
+      "complete": false,
+      "results": [
+        {
+          "id": "item-17",
+          "outcome": "outcome-17",
+          "sourceRefs": [
+            "exampleRef-17"
+          ]
+        }
+      ]
+    }
+  ]
+}

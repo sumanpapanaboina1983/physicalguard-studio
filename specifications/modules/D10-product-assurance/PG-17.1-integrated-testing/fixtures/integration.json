@@ -1,0 +1,8 @@
+{
+  "feature": "PG-17.1",
+  "setup": "Complete J01–J06 in A with B open at welcome. Repeat after deliberately omitting the link to one required proof in a disposable fixture.",
+  "expected": "First run preserves B. Second run fails the appropriate gate assertion with trace and fixture identifier. Restore the fixture without editing the assertion.",
+  "additionalFault": "Remove a required proof from a controlled seed then rerun the same browser path. Verify the gate and the assertion both prevent a false green",
+  "independentReview": "Re-run on a fresh checkout against independently fixed expected outcomes",
+  "status": "planned"
+}

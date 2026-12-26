@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D01-F03 successful operation output",
+  "type": "object",
+  "properties": {
+    "scene": {
+      "$ref": "#/$defs/Scene"
+    }
+  },
+  "required": [
+    "scene"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Scene": {
+      "type": "object",
+      "properties": {
+        "runId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pose": {
+          "$ref": "#/$defs/Pose"
+        },
+        "cargo": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "renderer": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "runId",
+        "seq",
+        "pose",
+        "cargo",
+        "renderer"
+      ],
+      "additionalProperties": false
+    },
+    "Pose": {
+      "type": "object",
+      "properties": {
+        "xM": {
+          "type": "number"
+        },
+        "yM": {
+          "type": "number"
+        },
+        "headingRad": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "xM",
+        "yM",
+        "headingRad"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

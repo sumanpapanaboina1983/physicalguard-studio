@@ -1,0 +1,50 @@
+[
+  {
+    "id": "D08-F07-C01",
+    "input": {
+      "committed": true,
+      "duplicate": false,
+      "priorSeq": 3
+    },
+    "expected": {
+      "eventsAdded": 1,
+      "lastSeq": 4
+    }
+  },
+  {
+    "id": "D08-F07-C02",
+    "input": {
+      "committed": false,
+      "duplicate": false,
+      "priorSeq": 3
+    },
+    "expected": {
+      "eventsAdded": 0,
+      "lastSeq": 3
+    }
+  },
+  {
+    "id": "D08-F07-C03",
+    "input": {
+      "committed": true,
+      "duplicate": true,
+      "priorSeq": 3
+    },
+    "expected": {
+      "eventsAdded": 0,
+      "lastSeq": 3
+    }
+  },
+  {
+    "id": "D08-F07-C04",
+    "input": {
+      "committed": true,
+      "duplicate": false,
+      "priorSeq": 0
+    },
+    "expected": {
+      "eventsAdded": 1,
+      "lastSeq": 1
+    }
+  }
+]

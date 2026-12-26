@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D00-F03 operation input",
+  "type": "object",
+  "properties": {
+    "nodeVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceDigest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspaceMap": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "nodeVersion",
+    "sourceDigest",
+    "workspaceMap"
+  ],
+  "additionalProperties": false
+}

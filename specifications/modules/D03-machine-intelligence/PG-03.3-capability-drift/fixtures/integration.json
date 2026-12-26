@@ -1,0 +1,8 @@
+{
+  "feature": "PG-03.3",
+  "setup": "Compare 2 kg and 3 kg supported payloads under matched conditions. Repeat after changing site as well.",
+  "expected": "Report a bound change only in the matched run. Cross-site comparison identifies the confound and cannot independently assert a new capability.",
+  "additionalFault": "Compare the same 2 kg to 3 kg observation under equivalent conditions, then change only the site. Confirm expanded becomes incomparable",
+  "independentReview": "Compare changed set to labeled equal-scope and mixed-site examples",
+  "status": "planned"
+}

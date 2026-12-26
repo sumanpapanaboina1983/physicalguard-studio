@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-18.4 conformance case",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "tags": {
+          "type": "integer"
+        },
+        "words": {
+          "type": "integer"
+        },
+        "seconds": {
+          "type": "integer"
+        },
+        "disclosure": {
+          "type": "boolean"
+        },
+        "rights": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "tags",
+        "words",
+        "seconds",
+        "disclosure",
+        "rights"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "ready": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ready",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "input",
+    "expected"
+  ],
+  "additionalProperties": false
+}

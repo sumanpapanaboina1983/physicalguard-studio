@@ -1,0 +1,22 @@
+{
+  "PG-10.1-C01": {
+    "gate": "eligible",
+    "reason": "clear"
+  },
+  "PG-10.1-C02": {
+    "gate": "held",
+    "reason": "control"
+  },
+  "PG-10.1-C03": {
+    "gate": "held",
+    "reason": "RT-1"
+  },
+  "PG-10.1-C04": {
+    "gate": "held",
+    "reason": "RT-2"
+  },
+  "PG-10.1-C05": {
+    "gate": "held",
+    "reason": "EV-104"
+  }
+}

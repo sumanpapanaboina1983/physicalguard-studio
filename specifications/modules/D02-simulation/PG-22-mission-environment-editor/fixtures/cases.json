@@ -1,0 +1,62 @@
+[
+  {
+    "id": "PG-22-C01",
+    "input": {
+      "widthM": 2,
+      "inBounds": true,
+      "knownAsset": true
+    },
+    "expected": {
+      "saved": true,
+      "reason": "clear"
+    }
+  },
+  {
+    "id": "PG-22-C02",
+    "input": {
+      "widthM": 0,
+      "inBounds": true,
+      "knownAsset": true
+    },
+    "expected": {
+      "saved": false,
+      "reason": "width"
+    }
+  },
+  {
+    "id": "PG-22-C03",
+    "input": {
+      "widthM": -1,
+      "inBounds": true,
+      "knownAsset": true
+    },
+    "expected": {
+      "saved": false,
+      "reason": "width"
+    }
+  },
+  {
+    "id": "PG-22-C04",
+    "input": {
+      "widthM": 1,
+      "inBounds": false,
+      "knownAsset": true
+    },
+    "expected": {
+      "saved": false,
+      "reason": "bounds"
+    }
+  },
+  {
+    "id": "PG-22-C05",
+    "input": {
+      "widthM": 3,
+      "inBounds": true,
+      "knownAsset": false
+    },
+    "expected": {
+      "saved": false,
+      "reason": "asset"
+    }
+  }
+]

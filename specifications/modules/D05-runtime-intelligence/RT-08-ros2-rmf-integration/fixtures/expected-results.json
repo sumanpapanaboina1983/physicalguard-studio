@@ -1,0 +1,22 @@
+{
+  "RT-08-C01": {
+    "mapX": 4,
+    "mapY": 2,
+    "state": "recorded"
+  },
+  "RT-08-C02": {
+    "mapX": 3,
+    "mapY": 0,
+    "state": "recorded"
+  },
+  "RT-08-C03": {
+    "mapX": 2,
+    "mapY": 4,
+    "state": "recorded"
+  },
+  "RT-08-C04": {
+    "mapX": 0,
+    "mapY": 0,
+    "state": "quarantine"
+  }
+}

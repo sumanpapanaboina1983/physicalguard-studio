@@ -1,0 +1,50 @@
+[
+  {
+    "id": "D01-F03-C01",
+    "input": {
+      "webgl": true,
+      "requested": "twin",
+      "seq": 42
+    },
+    "expected": {
+      "renderer": "twin",
+      "visibleSeq": 42
+    }
+  },
+  {
+    "id": "D01-F03-C02",
+    "input": {
+      "webgl": false,
+      "requested": "twin",
+      "seq": 42
+    },
+    "expected": {
+      "renderer": "plan",
+      "visibleSeq": 42
+    }
+  },
+  {
+    "id": "D01-F03-C03",
+    "input": {
+      "webgl": true,
+      "requested": "plan",
+      "seq": 0
+    },
+    "expected": {
+      "renderer": "plan",
+      "visibleSeq": 0
+    }
+  },
+  {
+    "id": "D01-F03-C04",
+    "input": {
+      "webgl": false,
+      "requested": "plan",
+      "seq": 13
+    },
+    "expected": {
+      "renderer": "plan",
+      "visibleSeq": 13
+    }
+  }
+]

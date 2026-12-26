@@ -1,0 +1,8 @@
+{
+  "feature": "D04-F06",
+  "setup": "Publish two drafts based on policy head 12 in parallel. Restore the older version through a new draft.",
+  "expected": "One publish wins and one conflicts. Restoration appends a new revision, preserves history and forces dependent assessments to recheck.",
+  "additionalFault": "Run two publishers against the same base revision. Require exactly one success and verify new assessments use the winning digest",
+  "independentReview": "Inspect transaction event count and replay the prior version independently",
+  "status": "planned"
+}

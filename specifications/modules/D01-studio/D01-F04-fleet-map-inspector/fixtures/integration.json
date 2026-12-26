@@ -1,0 +1,8 @@
+{
+  "feature": "D01-F04",
+  "setup": "Select Atlas, then Relay. Deliver a delayed Atlas update after Relay becomes active. Remove the latest Relay pose.",
+  "expected": "Map selection remains Relay. Inspector displays unavailable position and never copies Atlas values. Reconnecting Relay updates exactly its own marker.",
+  "additionalFault": "Rapidly alternate Atlas and Relay during an update, then unplug the selected sample stream. Match inspector values against the two source sequences",
+  "independentReview": "Read selected pose and timestamp against a separate per-robot trace",
+  "status": "planned"
+}

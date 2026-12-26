@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-11.1 operation input",
+  "type": "object",
+  "properties": {
+    "assessmentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fingerprint": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string"
+    },
+    "acknowledged": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "assessmentId",
+    "fingerprint",
+    "decision",
+    "reason",
+    "acknowledged"
+  ],
+  "additionalProperties": false
+}

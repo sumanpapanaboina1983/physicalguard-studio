@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-02.3 operation input",
+  "type": "object",
+  "properties": {
+    "machineId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expectedRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "patch": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Change"
+      }
+    }
+  },
+  "required": [
+    "machineId",
+    "parentId",
+    "expectedRevision",
+    "patch"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Change": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "before": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "before",
+        "after"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

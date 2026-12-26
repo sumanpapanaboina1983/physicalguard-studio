@@ -1,0 +1,8 @@
+{
+  "feature": "D00-F03",
+  "setup": "Record the digest of js/twin.js. Change one comment locally. Run bootstrap twice in a disposable checkout.",
+  "expected": "Neither pass replaces the comment. Compare counts of shell nodes and scripts against the original, then launch without AWS environment variables.",
+  "additionalFault": "Start from paths containing spaces. Compare the original and edited working tree after a second initialization and exercise both welcome actions",
+  "independentReview": "Diff vendor bytes and count six original routes on clean clone",
+  "status": "planned"
+}

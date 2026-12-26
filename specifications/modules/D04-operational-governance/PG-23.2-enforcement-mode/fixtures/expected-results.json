@@ -1,0 +1,22 @@
+{
+  "PG-23.2-C01": {
+    "receipt": "sent",
+    "sends": 1
+  },
+  "PG-23.2-C02": {
+    "receipt": "denied",
+    "sends": 0
+  },
+  "PG-23.2-C03": {
+    "receipt": "stale",
+    "sends": 0
+  },
+  "PG-23.2-C04": {
+    "receipt": "duplicate",
+    "sends": 0
+  },
+  "PG-23.2-C05": {
+    "receipt": "held",
+    "sends": 0
+  }
+}

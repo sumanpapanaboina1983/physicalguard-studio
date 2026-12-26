@@ -1,0 +1,8 @@
+{
+  "feature": "PG-21",
+  "setup": "Start both versions one step before RS-1 under the same seed. Record proposals before enforcement, then invalidate the last sensor timestamp.",
+  "expected": "Expose differing controller behavior without changing policy. An invalid sensor input must yield a diagnostic without a simulated action.",
+  "additionalFault": "Swap v1 and v2 under the same world snapshot. Match proposed motions to the controller contract, then deny both in a fake interceptor and require zero sends",
+  "independentReview": "Compare proposals to declared action schema without reading final controller success",
+  "status": "planned"
+}

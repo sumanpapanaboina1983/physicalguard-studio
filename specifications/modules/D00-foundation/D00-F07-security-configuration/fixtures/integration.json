@@ -1,0 +1,8 @@
+{
+  "feature": "D00-F07",
+  "setup": "Mint two guest scopes. Submit A’s candidate under B’s cookie and add reviewer=true to the payload.",
+  "expected": "Deny and record no success. Use A with an expired cookie and expect 401. A new guest session cannot inherit A’s data.",
+  "additionalFault": "Observe the same operation in two browser contexts. Confirm the foreign response reveals neither ownership nor the existence of the record",
+  "independentReview": "Inspect scoped store and audit after two concurrent browser sessions",
+  "status": "planned"
+}

@@ -1,0 +1,22 @@
+{
+  "PG-03.4-C01": {
+    "match": true,
+    "reason": "complete"
+  },
+  "PG-03.4-C02": {
+    "match": false,
+    "reason": "order"
+  },
+  "PG-03.4-C03": {
+    "match": false,
+    "reason": "identity"
+  },
+  "PG-03.4-C04": {
+    "match": false,
+    "reason": "timeout"
+  },
+  "PG-03.4-C05": {
+    "match": false,
+    "reason": "incomplete"
+  }
+}

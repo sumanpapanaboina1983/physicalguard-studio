@@ -1,0 +1,15 @@
+{
+  "runId": "run-17",
+  "scopeRef": "scopeRef-17",
+  "traceRef": "traceRef-17",
+  "predicateVersion": "predicateVersion-17",
+  "observations": [
+    {
+      "id": "item-17",
+      "outcome": "outcome-17",
+      "sourceRefs": [
+        "exampleRef-17"
+      ]
+    }
+  ]
+}

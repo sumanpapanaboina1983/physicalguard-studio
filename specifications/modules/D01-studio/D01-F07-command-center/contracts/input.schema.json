@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D01-F07 operation input",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asOf": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "filter": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "scope",
+    "asOf",
+    "filter"
+  ],
+  "additionalProperties": false
+}

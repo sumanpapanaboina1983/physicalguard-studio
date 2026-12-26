@@ -1,0 +1,8 @@
+{
+  "feature": "D01-F02",
+  "setup": "Open EV-104 from the v2 comparison with a filter. Press Back twice, then Forward. Repeat after reset.",
+  "expected": "Before reset restore the originating filter, focus and version. After reset offer the new session without redisplaying old details.",
+  "additionalFault": "Deep-link to EV-104, press Back while a detail read is delayed, then Forward. A late reply must never overwrite the visible selection",
+  "independentReview": "Check URL, focus, selection and row count before and after return",
+  "status": "planned"
+}

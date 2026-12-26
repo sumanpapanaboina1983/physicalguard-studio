@@ -1,0 +1,8 @@
+{
+  "feature": "PG-20",
+  "setup": "Use seed 17, 20 ms steps and 100 ticks. Run once headless and once with rendering throttled. Then block the worker asset.",
+  "expected": "Compare 2 seconds of simulated progression against recorded adapter tolerance. Require the same ordered events, explicit degraded source on failure and no active worker after disposal.",
+  "additionalFault": "Compare seed 17 and two additional seeds against the free trajectory formula and measured stop contact. Block the worker import, retry and count remaining listeners",
+  "independentReview": "Compare worker event streams, peak memory and asset loading on Amplify preview",
+  "status": "planned"
+}

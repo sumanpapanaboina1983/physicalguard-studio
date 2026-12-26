@@ -1,0 +1,62 @@
+[
+  {
+    "id": "PG-03.4-C01",
+    "input": {
+      "sequence": "ALGR",
+      "sameRobot": true,
+      "elapsedMs": 900
+    },
+    "expected": {
+      "match": true,
+      "reason": "complete"
+    }
+  },
+  {
+    "id": "PG-03.4-C02",
+    "input": {
+      "sequence": "AGLR",
+      "sameRobot": true,
+      "elapsedMs": 900
+    },
+    "expected": {
+      "match": false,
+      "reason": "order"
+    }
+  },
+  {
+    "id": "PG-03.4-C03",
+    "input": {
+      "sequence": "ALGR",
+      "sameRobot": false,
+      "elapsedMs": 900
+    },
+    "expected": {
+      "match": false,
+      "reason": "identity"
+    }
+  },
+  {
+    "id": "PG-03.4-C04",
+    "input": {
+      "sequence": "ALGR",
+      "sameRobot": true,
+      "elapsedMs": 1001
+    },
+    "expected": {
+      "match": false,
+      "reason": "timeout"
+    }
+  },
+  {
+    "id": "PG-03.4-C05",
+    "input": {
+      "sequence": "ALG",
+      "sameRobot": true,
+      "elapsedMs": 500
+    },
+    "expected": {
+      "match": false,
+      "reason": "incomplete"
+    }
+  }
+]

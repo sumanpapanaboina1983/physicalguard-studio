@@ -1,0 +1,8 @@
+{
+  "feature": "PG-06.3",
+  "setup": "Compute a cold assessment, change a single component, then calculate incremental and uncached results. Corrupt one dependency version in cache.",
+  "expected": "Sorted required cases and reason sets match the cold calculation. Corruption forces recomputation or hold with no stale eligibility.",
+  "additionalFault": "Run the same change sequence with and without a cache. Modify an evidence expiry without changing the controller, then corrupt a dependency digest",
+  "independentReview": "Run independent cold traversal across permuted change sequences and compare decision reasons",
+  "status": "planned"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "PG-04.3",
+  "setup": "Test one candidate in test scope and floor scope. Toggle a hypothetical authorization on and off. Reload actual controls.",
+  "expected": "Show the different matching predicates. Compare stored versions, passport count and control bindings before and after. No mutation is allowed.",
+  "additionalFault": "Change the hypothetical grant in Lab, switch to floor then inspect CTRL-03 and current decision fingerprint from another session",
+  "independentReview": "Compare decision trace to stored rule version and count mutations before and after",
+  "status": "planned"
+}

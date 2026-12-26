@@ -1,0 +1,8 @@
+{
+  "feature": "PG-16",
+  "setup": "Use four passing reference cases A–D. Mark B and D affected. Select B and D, then select B alone with the same gate.",
+  "expected": "First yields 2 of 4 and 50% fewer selected cases on this synthetic input. Second reports D missing and suppresses reduction. Do not promote fixture ratios to measured benefit.",
+  "additionalFault": "Force a missing affected passing case while both releases are held. Confirm the claim of reduction is suppressed despite identical gate status",
+  "independentReview": "Recalculate set differences and timing medians from raw exports without selector logic",
+  "status": "planned"
+}

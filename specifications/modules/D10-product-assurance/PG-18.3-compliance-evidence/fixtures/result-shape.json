@@ -1,0 +1,10 @@
+{
+  "disposition": "disposition-17",
+  "reasons": [
+    {
+      "code": "PROOF_MISSING",
+      "subject": "subject-17",
+      "message": "A referenced observation is missing"
+    }
+  ]
+}

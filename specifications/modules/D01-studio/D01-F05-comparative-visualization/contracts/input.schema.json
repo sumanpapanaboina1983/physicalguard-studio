@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D01-F05 operation input",
+  "type": "object",
+  "properties": {
+    "leftRun": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rightRun": {
+      "type": "string",
+      "minLength": 1
+    },
+    "anchor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "clock": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "leftRun",
+    "rightRun",
+    "anchor",
+    "clock"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "PG-28",
+  "setup": "Load a licensed fixture with known shape and expected action range. Repeat with one missing observation dimension and a non-finite model output.",
+  "expected": "Check tolerance against a separately saved reference. Invalid variants disable the adapter. Show actual fallback source and record zero model-driven dispatches.",
+  "additionalFault": "Compare a valid small deterministic reference with a truncated tensor and a decoder returning NaN. A failure cannot dispatch through an unvalidated fallback",
+  "independentReview": "Compare output to a trusted reference tensor and confirm no direct dispatch",
+  "status": "planned"
+}

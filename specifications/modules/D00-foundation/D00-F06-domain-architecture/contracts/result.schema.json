@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D00-F06 successful operation output",
+  "type": "object",
+  "properties": {
+    "assessment": {
+      "$ref": "#/$defs/Assessment"
+    }
+  },
+  "required": [
+    "assessment"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Assessment": {
+      "type": "object",
+      "properties": {
+        "fingerprint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reason"
+          }
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "fingerprint",
+        "status",
+        "reasons",
+        "evidenceRefs"
+      ],
+      "additionalProperties": false
+    },
+    "Reason": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "code",
+        "subject",
+        "message"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

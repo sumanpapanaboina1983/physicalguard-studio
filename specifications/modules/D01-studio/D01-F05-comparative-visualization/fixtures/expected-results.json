@@ -1,0 +1,14 @@
+{
+  "D01-F05-C01": {
+    "comparison": "diverged"
+  },
+  "D01-F05-C02": {
+    "comparison": "aligned"
+  },
+  "D01-F05-C03": {
+    "comparison": "confounded"
+  },
+  "D01-F05-C04": {
+    "comparison": "confounded"
+  }
+}

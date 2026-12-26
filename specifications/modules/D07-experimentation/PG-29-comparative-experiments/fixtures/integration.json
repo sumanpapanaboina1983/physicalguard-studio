@@ -1,0 +1,8 @@
+{
+  "feature": "PG-29",
+  "setup": "Compare a 3-second violating variant to a 6-second compliant one with identical coverage, then omit one mandatory observation.",
+  "expected": "Only the compliant variant qualifies for ranking in the first pair. Incomplete comparisons display reasons and no preferred winner.",
+  "additionalFault": "Remove one mandatory case from the fastest alternative. Verify the comparison becomes unavailable instead of promoting a partly measured candidate",
+  "independentReview": "Recompute the feasible set directly from mandatory constraints and inspect exclusions",
+  "status": "planned"
+}

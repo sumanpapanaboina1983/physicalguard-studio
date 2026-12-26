@@ -1,0 +1,22 @@
+{
+  "D01-F01-C01": {
+    "label": "Held",
+    "icon": "lock"
+  },
+  "D01-F01-C02": {
+    "label": "Eligible",
+    "icon": "check"
+  },
+  "D01-F01-C03": {
+    "label": "Approved",
+    "icon": "seal"
+  },
+  "D01-F01-C04": {
+    "label": "Expired",
+    "icon": "clock"
+  },
+  "D01-F01-C05": {
+    "label": "Held",
+    "icon": "lock"
+  }
+}

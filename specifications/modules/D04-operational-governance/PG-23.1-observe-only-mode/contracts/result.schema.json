@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-23.1 successful operation output",
+  "type": "object",
+  "properties": {
+    "wouldVerdict": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observedEffect": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Event"
+      }
+    }
+  },
+  "required": [
+    "wouldVerdict",
+    "observedEffect"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Event": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sourceRef": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "subject",
+        "seq",
+        "timeMs",
+        "sourceRef"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

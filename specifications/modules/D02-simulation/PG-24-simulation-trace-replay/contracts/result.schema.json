@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-24 successful operation output",
+  "type": "object",
+  "properties": {
+    "cursor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cutoff": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "cursor",
+    "cutoff"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+{
+  "D04-F06-C01": {
+    "outcome": "published",
+    "nextHead": 8
+  },
+  "D04-F06-C02": {
+    "outcome": "conflict",
+    "nextHead": 8
+  },
+  "D04-F06-C03": {
+    "outcome": "invalid",
+    "nextHead": 7
+  },
+  "D04-F06-C04": {
+    "outcome": "published",
+    "nextHead": 9
+  }
+}

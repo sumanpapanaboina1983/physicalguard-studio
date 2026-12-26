@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-09.2 operation input",
+  "type": "object",
+  "properties": {
+    "evidenceRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "clock": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "evidenceRef",
+    "scope",
+    "requirements",
+    "clock"
+  ],
+  "additionalProperties": false
+}

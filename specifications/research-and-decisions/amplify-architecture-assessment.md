@@ -1,0 +1,5 @@
+# Amplify Architecture Assessment
+
+[Amplify backend](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-backend.html) describes PostgreSQL, authentication and a generated data API. [AI coding agent workflow](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.html) describes the skill and CLI. The existence of a data API does not prove trusted application transactions. Verify server execution, private tables, guest sessions, scoped roles, concurrent review, migrations, asset delivery and public reachability. Prefer a trusted server adapter within the tested Amplify deployment. If unavailable, evaluate an allowed server-side alternative only after quota, rule and cost review. Never move the gate into a browser to bypass the blocker.
+
+The documentation describes free-plan backend pausing after seven unused days with explicit resume required. Schedule owner health reviews through judging, know the resume procedure and test a cold start. Avoid assuming paid-account eligibility or zero cost. Save actual plan and bill evidence privately.

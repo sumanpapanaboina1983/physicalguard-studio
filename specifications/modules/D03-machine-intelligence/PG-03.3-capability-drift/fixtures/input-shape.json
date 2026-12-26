@@ -1,0 +1,23 @@
+{
+  "old": [
+    {
+      "id": "item-17",
+      "origin": "origin-17",
+      "permission": "permission-17",
+      "observationRefs": [
+        "exampleRef-17"
+      ]
+    }
+  ],
+  "new": [
+    {
+      "id": "item-17",
+      "origin": "origin-17",
+      "permission": "permission-17",
+      "observationRefs": [
+        "exampleRef-17"
+      ]
+    }
+  ],
+  "scope": "A-standard"
+}

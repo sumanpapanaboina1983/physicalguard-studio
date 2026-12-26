@@ -1,0 +1,8 @@
+{
+  "feature": "D01-F01",
+  "setup": "Load a held, eligible and approved chip at 200% with remote fonts blocked and a grayscale screenshot.",
+  "expected": "Read three unique text labels in the accessibility tree. Tab to each linked action and confirm focus remains visible without horizontal page scroll.",
+  "additionalFault": "Compare the same four states in grayscale at 390 and 1280 widths with network fonts unavailable. Traverse controls with visible focus",
+  "independentReview": "Compare computed styles and original mission capture with network fonts blocked",
+  "status": "planned"
+}

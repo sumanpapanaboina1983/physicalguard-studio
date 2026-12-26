@@ -1,0 +1,12 @@
+{
+  "records": [
+    {
+      "id": "item-17",
+      "origin": "origin-17",
+      "permission": "permission-17",
+      "observationRefs": [
+        "exampleRef-17"
+      ]
+    }
+  ]
+}

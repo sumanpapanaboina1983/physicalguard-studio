@@ -1,0 +1,67 @@
+[
+  {
+    "id": "PG-11.3-C01",
+    "input": {
+      "nowMs": 99,
+      "expiresMs": 100,
+      "revoked": false,
+      "control": true
+    },
+    "expected": {
+      "usable": true,
+      "reason": "clear"
+    }
+  },
+  {
+    "id": "PG-11.3-C02",
+    "input": {
+      "nowMs": 100,
+      "expiresMs": 100,
+      "revoked": false,
+      "control": true
+    },
+    "expected": {
+      "usable": false,
+      "reason": "expired"
+    }
+  },
+  {
+    "id": "PG-11.3-C03",
+    "input": {
+      "nowMs": 101,
+      "expiresMs": 100,
+      "revoked": false,
+      "control": true
+    },
+    "expected": {
+      "usable": false,
+      "reason": "expired"
+    }
+  },
+  {
+    "id": "PG-11.3-C04",
+    "input": {
+      "nowMs": 50,
+      "expiresMs": 100,
+      "revoked": true,
+      "control": true
+    },
+    "expected": {
+      "usable": false,
+      "reason": "revoked"
+    }
+  },
+  {
+    "id": "PG-11.3-C05",
+    "input": {
+      "nowMs": 50,
+      "expiresMs": 100,
+      "revoked": false,
+      "control": false
+    },
+    "expected": {
+      "usable": false,
+      "reason": "control"
+    }
+  }
+]

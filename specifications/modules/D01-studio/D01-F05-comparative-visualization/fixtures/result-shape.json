@@ -1,0 +1,11 @@
+{
+  "leftSeq": 1,
+  "rightSeq": 1,
+  "differences": [
+    {
+      "code": "PROOF_MISSING",
+      "subject": "subject-17",
+      "message": "A referenced observation is missing"
+    }
+  ]
+}

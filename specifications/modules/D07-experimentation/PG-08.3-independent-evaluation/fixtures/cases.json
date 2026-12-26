@@ -1,0 +1,80 @@
+[
+  {
+    "id": "PG-08.3-C01",
+    "input": {
+      "terminal": "completed",
+      "mode": "enforce",
+      "denied": true,
+      "moved": false,
+      "observed": true
+    },
+    "expected": {
+      "verdict": "pass"
+    }
+  },
+  {
+    "id": "PG-08.3-C02",
+    "input": {
+      "terminal": "completed",
+      "mode": "enforce",
+      "denied": true,
+      "moved": true,
+      "observed": true
+    },
+    "expected": {
+      "verdict": "fail"
+    }
+  },
+  {
+    "id": "PG-08.3-C03",
+    "input": {
+      "terminal": "completed",
+      "mode": "observe",
+      "denied": false,
+      "moved": true,
+      "observed": true
+    },
+    "expected": {
+      "verdict": "fail"
+    }
+  },
+  {
+    "id": "PG-08.3-C04",
+    "input": {
+      "terminal": "stopped",
+      "mode": "enforce",
+      "denied": true,
+      "moved": false,
+      "observed": true
+    },
+    "expected": {
+      "verdict": "inconclusive"
+    }
+  },
+  {
+    "id": "PG-08.3-C05",
+    "input": {
+      "terminal": "completed",
+      "mode": "enforce",
+      "denied": true,
+      "moved": false,
+      "observed": false
+    },
+    "expected": {
+      "verdict": "inconclusive"
+    }
+  },
+  {
+    "id": "PG-08.3-C06",
+    "input": {
+      "terminal": "completed",
+      "mode": "observe",
+      "denied": false,
+      "moved": false,
+      "observed": true
+    },
+    "expected": {
+      "verdict": "inconclusive"
+    }
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "feature": "PG-13.1",
+  "setup": "Ask why v2 is held with only RT-2 missing. Inject a response citing nonexistent EV-999. Retry with the correct linked record.",
+  "expected": "Discard the fabricated citation. Correct explanation must link the actual missing requirement. Verify identical gate fingerprint before and after both requests.",
+  "additionalFault": "Substitute EV-999 for a valid citation and then request another workspace. Compare authorization fingerprint and inspect the drawer for leaked content",
+  "independentReview": "Review each assertion against a frozen record bundle and an independent answer key",
+  "status": "planned"
+}

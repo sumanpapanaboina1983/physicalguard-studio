@@ -1,0 +1,1 @@
+Proposed versioned port definitions live in specifications/domain-contracts.md and integration-contracts.md. Add typed validators and positive/negative fixtures for each schema during D00-F06. No raw SDK types in domain logic.

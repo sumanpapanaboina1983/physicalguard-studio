@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D00-F04 conformance case",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string"
+        },
+        "generation": {
+          "type": "integer"
+        },
+        "requestGeneration": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation",
+        "generation",
+        "requestGeneration"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "string"
+        },
+        "nextGeneration": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "result",
+        "nextGeneration"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "input",
+    "expected"
+  ],
+  "additionalProperties": false
+}

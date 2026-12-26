@@ -1,0 +1,1 @@
+Read [the driver contract](../../specifications/acceptance/v2-conformance.md). Add a named run function to an ID.mjs module after the actual component is available. No expected output or case labels may be passed to product functions.

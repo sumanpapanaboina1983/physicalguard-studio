@@ -1,0 +1,8 @@
+{
+  "feature": "PG-22",
+  "setup": "Clone Warehouse A. Change site to B and set a zone width to −1 m. Correct the width and save twice using one request key.",
+  "expected": "First edit flags width with no new snapshot. Fixed input produces one new ID. Load both versions and confirm A’s geometry never changed.",
+  "additionalFault": "Edit only the site and reopen both snapshots in plan view. Confirm coordinates and digest of the earlier snapshot are unchanged",
+  "independentReview": "Compare serialized before and after states and both plan renderings",
+  "status": "planned"
+}

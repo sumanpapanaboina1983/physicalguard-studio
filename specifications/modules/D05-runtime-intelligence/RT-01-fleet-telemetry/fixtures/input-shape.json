@@ -1,0 +1,12 @@
+{
+  "machineId": "R-104",
+  "runId": "run-17",
+  "seq": 1,
+  "timeMs": 20,
+  "pose": {
+    "xM": 0,
+    "yM": 0,
+    "headingRad": 0
+  },
+  "speed": 1
+}

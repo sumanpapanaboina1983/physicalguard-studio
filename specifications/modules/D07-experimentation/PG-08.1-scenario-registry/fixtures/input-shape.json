@@ -1,0 +1,11 @@
+{
+  "id": "item-17",
+  "version": "1",
+  "cohort": "behavior",
+  "claims": [
+    "exampleRef-17"
+  ],
+  "expectedPredicates": [
+    "exampleRef-17"
+  ]
+}

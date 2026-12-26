@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RT-06 operation input",
+  "type": "object",
+  "properties": {
+    "incidentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "event": {
+      "$ref": "#/$defs/Event"
+    }
+  },
+  "required": [
+    "incidentId",
+    "version",
+    "event"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Event": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sourceRef": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "subject",
+        "seq",
+        "timeMs",
+        "sourceRef"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

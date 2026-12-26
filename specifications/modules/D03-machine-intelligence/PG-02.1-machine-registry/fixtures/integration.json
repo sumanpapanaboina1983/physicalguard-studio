@@ -1,0 +1,8 @@
+{
+  "feature": "PG-02.1",
+  "setup": "Register Atlas twice under the same external ID in A. Reuse that ID in B and fork a candidate in A.",
+  "expected": "One conflict in A. Separate scoped identity in B. Search in A returns the original machine with the candidate as a child.",
+  "additionalFault": "Race two registrations for one external ID, then fork the winner and query search, inspector and fleet totals independently",
+  "independentReview": "Count distinct machines in storage and compare filtered result",
+  "status": "planned"
+}

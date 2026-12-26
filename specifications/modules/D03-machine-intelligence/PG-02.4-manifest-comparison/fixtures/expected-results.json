@@ -1,0 +1,22 @@
+{
+  "PG-02.4-C01": {
+    "category": "changed",
+    "count": 1
+  },
+  "PG-02.4-C02": {
+    "category": "unchanged",
+    "count": 0
+  },
+  "PG-02.4-C03": {
+    "category": "added",
+    "count": 1
+  },
+  "PG-02.4-C04": {
+    "category": "removed",
+    "count": 1
+  },
+  "PG-02.4-C05": {
+    "category": "unknown",
+    "count": 1
+  }
+}

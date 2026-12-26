@@ -1,0 +1,8 @@
+{
+  "feature": "PG-11.3",
+  "setup": "Use an injected clock at validUntil minus 1 ms, exactly validUntil and 1 ms later. Independently revoke an otherwise fresh record and restore CTRL-03.",
+  "expected": "Only the first time is valid. Revocation stays effective across restoration. Loss of a required control must also block current use before expiry.",
+  "additionalFault": "Advance the exact clock through expiry, then remove CTRL-03 on another issued record. Revoke, restore the control and confirm historical bytes and current denial",
+  "independentReview": "Advance an independent test clock and compare historical record with use-time answers",
+  "status": "planned"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "PG-13.2",
+  "setup": "Freeze an incident at the pause-request frame. Insert an acknowledgment five frames later and ask for current status at both cursors.",
+  "expected": "Earlier answer cannot mention confirmed acknowledgment. Later answer cites its exact frame and still distinguishes observed recovery.",
+  "additionalFault": "Generate a late-cursor summary then seek backwards to just before the request. Ensure neither the rendered text nor the next model request contains future acknowledgment",
+  "independentReview": "Compare answer timeline with the incident record at two cutoffs",
+  "status": "planned"
+}

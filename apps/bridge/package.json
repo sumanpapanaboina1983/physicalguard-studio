@@ -1,0 +1,1 @@
+{"name":"@physicalguard/bridge","version":"3.0.0","private":true,"type":"module","dependencies":{"@physicalguard/contracts":"3.0.0","@physicalguard/adapter-simulation":"3.0.0"}}

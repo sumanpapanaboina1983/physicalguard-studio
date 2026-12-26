@@ -1,0 +1,3 @@
+# AI Controller Feasibility
+
+Compare [Bedrock Converse](https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html) server proposals against [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) inference for a licensed model. Score available model access, pricing approval, repeatability, bounded action output, trace attribution, validation and latency. Require a meaningful difference in observed virtual behavior. A proposed action passes the same policy boundary as deterministic controllers. Disable optional path if it lacks provenance, access or measurable value. A replay never qualifies as a live inference.

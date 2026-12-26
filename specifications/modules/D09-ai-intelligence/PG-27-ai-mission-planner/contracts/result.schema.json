@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-27 successful operation output",
+  "type": "object",
+  "properties": {
+    "proposedAction": {
+      "$ref": "#/$defs/Intent"
+    }
+  },
+  "required": [
+    "proposedAction"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Intent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observationRef": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "action",
+        "subject",
+        "target",
+        "observationRef"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

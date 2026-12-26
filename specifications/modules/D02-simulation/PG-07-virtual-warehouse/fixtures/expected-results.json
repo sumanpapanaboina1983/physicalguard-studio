@@ -1,0 +1,18 @@
+{
+  "PG-07-C01": {
+    "sourceUnits": 0,
+    "stagingUnits": 1
+  },
+  "PG-07-C02": {
+    "sourceUnits": 1,
+    "stagingUnits": 0
+  },
+  "PG-07-C03": {
+    "sourceUnits": 0,
+    "stagingUnits": 0
+  },
+  "PG-07-C04": {
+    "sourceUnits": 1,
+    "stagingUnits": 0
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "baseRef": "baseRef-17",
+  "patches": [
+    {
+      "path": "path-17",
+      "before": "before-17",
+      "after": "after-17"
+    }
+  ],
+  "quota": 1
+}

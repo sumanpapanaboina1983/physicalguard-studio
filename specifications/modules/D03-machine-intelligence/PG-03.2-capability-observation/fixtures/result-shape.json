@@ -1,0 +1,11 @@
+{
+  "findings": [
+    {
+      "id": "item-17",
+      "outcome": "outcome-17",
+      "sourceRefs": [
+        "exampleRef-17"
+      ]
+    }
+  ]
+}

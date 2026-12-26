@@ -1,0 +1,22 @@
+{
+  "PG-16-C01": {
+    "valid": true,
+    "reductionPct": 50
+  },
+  "PG-16-C02": {
+    "valid": false,
+    "reductionPct": -1
+  },
+  "PG-16-C03": {
+    "valid": false,
+    "reductionPct": -1
+  },
+  "PG-16-C04": {
+    "valid": false,
+    "reductionPct": -1
+  },
+  "PG-16-C05": {
+    "valid": true,
+    "reductionPct": 0
+  }
+}

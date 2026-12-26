@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-16 successful operation output",
+  "type": "object",
+  "properties": {
+    "misses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "agreement": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "misses",
+    "agreement"
+  ],
+  "additionalProperties": false
+}

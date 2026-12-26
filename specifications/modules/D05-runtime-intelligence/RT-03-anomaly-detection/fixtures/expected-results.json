@@ -1,0 +1,22 @@
+{
+  "RT-03-C01": {
+    "state": "normal",
+    "newFindings": 0
+  },
+  "RT-03-C02": {
+    "state": "normal",
+    "newFindings": 0
+  },
+  "RT-03-C03": {
+    "state": "open",
+    "newFindings": 1
+  },
+  "RT-03-C04": {
+    "state": "open",
+    "newFindings": 0
+  },
+  "RT-03-C05": {
+    "state": "unknown",
+    "newFindings": 0
+  }
+}

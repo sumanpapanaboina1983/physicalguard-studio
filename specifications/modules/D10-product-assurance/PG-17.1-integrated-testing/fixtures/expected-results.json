@@ -1,0 +1,18 @@
+{
+  "PG-17.1-C01": {
+    "release": true,
+    "reason": "clear"
+  },
+  "PG-17.1-C02": {
+    "release": false,
+    "reason": "incomplete"
+  },
+  "PG-17.1-C03": {
+    "release": false,
+    "reason": "trace"
+  },
+  "PG-17.1-C04": {
+    "release": false,
+    "reason": "isolation"
+  }
+}

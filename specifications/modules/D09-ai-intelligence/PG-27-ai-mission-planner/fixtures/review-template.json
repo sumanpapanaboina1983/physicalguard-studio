@@ -1,0 +1,49 @@
+{
+  "feature": "PG-27",
+  "revision": null,
+  "verifier": null,
+  "checks": [
+    {
+      "criterion": "AC-F073-01",
+      "test": "TS-F073-01",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F073-02",
+      "test": "TS-F073-02",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F073-03",
+      "test": "TS-F073-03",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F073-04",
+      "test": "TS-F073-04",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F073-05",
+      "test": "TS-F073-05",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    },
+    {
+      "criterion": "AC-F073-06",
+      "test": "TS-F073-06",
+      "status": "pending",
+      "observation": null,
+      "artifact": null
+    }
+  ]
+}

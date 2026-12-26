@@ -1,0 +1,8 @@
+{
+  "feature": "PG-05.2",
+  "setup": "Record three unsuccessful v1 attempts at RS-1. Add one linked v2 observation of opening under the same scenario.",
+  "expected": "Display the three bounded observations without generalizing inability. Show v2 contradiction, scope, source frame and the review task.",
+  "additionalFault": "Attach an eligible v2 latch counterexample to AS-04 and then remove the predicate version in a draft. Compare historic v1 status and candidate uncertainty",
+  "independentReview": "Check graph and list against the original test assertion and counterexample",
+  "status": "planned"
+}

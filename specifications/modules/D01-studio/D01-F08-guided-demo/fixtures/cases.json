@@ -1,0 +1,50 @@
+[
+  {
+    "id": "D01-F08-C01",
+    "input": {
+      "requested": "review",
+      "completedChecks": false,
+      "approved": false
+    },
+    "expected": {
+      "action": "explainBlockers",
+      "issuesPassport": false
+    }
+  },
+  {
+    "id": "D01-F08-C02",
+    "input": {
+      "requested": "review",
+      "completedChecks": true,
+      "approved": false
+    },
+    "expected": {
+      "action": "openReview",
+      "issuesPassport": false
+    }
+  },
+  {
+    "id": "D01-F08-C03",
+    "input": {
+      "requested": "review",
+      "completedChecks": true,
+      "approved": true
+    },
+    "expected": {
+      "action": "showHistory",
+      "issuesPassport": false
+    }
+  },
+  {
+    "id": "D01-F08-C04",
+    "input": {
+      "requested": "siteB",
+      "completedChecks": true,
+      "approved": true
+    },
+    "expected": {
+      "action": "checkScope",
+      "issuesPassport": false
+    }
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "PG-20-C01": {
+    "frames": 101,
+    "timeMs": 2000,
+    "contact": false
+  },
+  "PG-20-C02": {
+    "frames": 38,
+    "timeMs": 740,
+    "contact": false
+  },
+  "PG-20-C03": {
+    "frames": 101,
+    "timeMs": 2000,
+    "contact": true
+  },
+  "PG-20-C04": {
+    "frames": 1,
+    "timeMs": 0,
+    "contact": false
+  }
+}

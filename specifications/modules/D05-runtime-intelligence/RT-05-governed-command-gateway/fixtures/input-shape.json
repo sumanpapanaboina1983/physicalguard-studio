@@ -1,0 +1,6 @@
+{
+  "commandId": "sim-pause-17",
+  "robot": "R-104",
+  "expectedState": "expectedState-17",
+  "approvalRef": "approvalRef-17"
+}

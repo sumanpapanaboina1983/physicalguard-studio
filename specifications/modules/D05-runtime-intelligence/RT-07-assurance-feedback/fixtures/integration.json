@@ -1,0 +1,8 @@
+{
+  "feature": "RT-07",
+  "setup": "Attach an M-001 pass from before the incident, a newer pass from another robot, then a fresh matching pass.",
+  "expected": "Only the last resolves the follow-up. Timeline retains the adverse finding and references the verifying run, with no retroactive deletion.",
+  "additionalFault": "Submit valid evidence for another robot and a pre-incident pass. Neither can resolve this task. Confirm an independently rerun assessment after a valid follow-up",
+  "independentReview": "Compare claim status with independent evidence times and scope tuple",
+  "status": "planned"
+}

@@ -1,0 +1,18 @@
+{
+  "PG-02.2-C01": {
+    "accepted": true,
+    "reason": "clear"
+  },
+  "PG-02.2-C02": {
+    "accepted": false,
+    "reason": "version"
+  },
+  "PG-02.2-C03": {
+    "accepted": false,
+    "reason": "duplicate"
+  },
+  "PG-02.2-C04": {
+    "accepted": false,
+    "reason": "reference"
+  }
+}

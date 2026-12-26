@@ -1,0 +1,18 @@
+{
+  "D00-F06-C01": {
+    "verdict": "eligible",
+    "reason": "clear"
+  },
+  "D00-F06-C02": {
+    "verdict": "held",
+    "reason": "context"
+  },
+  "D00-F06-C03": {
+    "verdict": "held",
+    "reason": "missing"
+  },
+  "D00-F06-C04": {
+    "verdict": "held",
+    "reason": "expired"
+  }
+}

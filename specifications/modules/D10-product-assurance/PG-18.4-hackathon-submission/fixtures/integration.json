@@ -1,0 +1,8 @@
+{
+  "feature": "PG-18.4",
+  "setup": "Dry-run the release checklist against a 499-word article, a 180-second video and two category tags. Repair one item at a time.",
+  "expected": "All three block independently. Recheck final published text, real duration, disclosure and exactly one category. A clean checklist never submits the form.",
+  "additionalFault": "Run the three simultaneous boundary failures of 499 words, 180 seconds and two tags. Repair one at a time and verify the remaining blockers persist",
+  "independentReview": "Independently time the recording, count article words and verify receipt after owner submission",
+  "status": "planned"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "D00-F06",
+  "setup": "Freeze input with missing site. Run the identical JSON through the domain package under Node and the Studio adapter with different wall clocks.",
+  "expected": "Both return hold with the same missing-site reason and no side effects. Pass a valid site and compare the matched rule IDs too.",
+  "additionalFault": "Change the process timezone, wall clock and property order. Compare normalized verdicts and run a dependency scan that fails on a browser import",
+  "independentReview": "Replay a saved fixture from a clean process without network",
+  "status": "planned"
+}

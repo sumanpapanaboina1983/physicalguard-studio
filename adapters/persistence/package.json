@@ -1,0 +1,12 @@
+{
+  "name": "@physicalguard/adapter-persistence",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@physicalguard/contracts": "3.0.0",
+    "pg": "8.23.1",
+    "@electric-sql/pglite": "0.6.4"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "PG-02.4",
+  "setup": "Reverse the component list and change only manipulation controller 3.8.1 to 4.2.0. In a second copy remove its version.",
+  "expected": "One version change in the first diff. Missing metadata is unknown in the second. Verify no spurious added or removed components.",
+  "additionalFault": "Reorder all components, then change only the manipulation controller and remove a distinct dependency. Compare buckets with a hand-labeled union",
+  "independentReview": "Compare against a manually labeled two-version fixture",
+  "status": "planned"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PG-09.1-C01",
+    "input": {
+      "sameKey": false,
+      "samePayload": true,
+      "newRun": false
+    },
+    "expected": {
+      "outcome": "created",
+      "inserts": 1
+    }
+  },
+  {
+    "id": "PG-09.1-C02",
+    "input": {
+      "sameKey": true,
+      "samePayload": true,
+      "newRun": false
+    },
+    "expected": {
+      "outcome": "replay",
+      "inserts": 0
+    }
+  },
+  {
+    "id": "PG-09.1-C03",
+    "input": {
+      "sameKey": true,
+      "samePayload": false,
+      "newRun": false
+    },
+    "expected": {
+      "outcome": "conflict",
+      "inserts": 0
+    }
+  },
+  {
+    "id": "PG-09.1-C04",
+    "input": {
+      "sameKey": false,
+      "samePayload": true,
+      "newRun": true
+    },
+    "expected": {
+      "outcome": "created",
+      "inserts": 1
+    }
+  }
+]

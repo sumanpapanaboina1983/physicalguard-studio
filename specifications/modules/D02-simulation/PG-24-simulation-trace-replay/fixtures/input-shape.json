@@ -1,0 +1,13 @@
+{
+  "runId": "run-17",
+  "seq": 1,
+  "timeMs": 20,
+  "event": {
+    "id": "item-17",
+    "kind": "dependency",
+    "subject": "subject-17",
+    "seq": 1,
+    "timeMs": 20,
+    "sourceRef": "sourceRef-17"
+  }
+}

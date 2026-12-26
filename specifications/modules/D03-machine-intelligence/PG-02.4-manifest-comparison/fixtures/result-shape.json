@@ -1,0 +1,18 @@
+{
+  "added": [
+    "exampleRef-17"
+  ],
+  "removed": [
+    "exampleRef-17"
+  ],
+  "changed": [
+    {
+      "path": "path-17",
+      "before": "before-17",
+      "after": "after-17"
+    }
+  ],
+  "unknown": [
+    "exampleRef-17"
+  ]
+}

@@ -1,0 +1,9 @@
+# RT-03 · measurement protocol
+
+**Specific workload** — Stream offsets 1.49, 1.50, 1.51 and 1.60 m against a strict 1.50 m threshold, then omit the next sample. Compare against the same input, commit and environment on a fresh run.
+
+Replay 100 ordered observations, then interleave duplicates and delays. Compare the final checkpoint, dropped count and command count. Any duplicate simulated effect blocks acceptance.
+
+**Correctness check** — Check the first threshold crossing against an independent sample table. Drive 149, 150, 151 and 160 cm through the monitor in order and insert a telemetry gap after the first exceedance. Count incident and proposal creation separately. Do not count incorrect, incomplete or skipped outcomes as speedups.
+
+Record the environment, input scale, warmup, failures, initial reading and post-cleanup state. For human procedures use reproducibility, blocker count and time to complete. For performance-sensitive release checks follow the [shared protocol](../../../acceptance/performance-test-plan.md). Record real billing separately from estimates. Any unmeasured metric remains unknown.

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "PG-09.2-C01",
+    "input": {
+      "exists": true,
+      "verified": true,
+      "applicable": true,
+      "passed": true
+    },
+    "expected": {
+      "sufficient": true,
+      "reason": "clear"
+    }
+  },
+  {
+    "id": "PG-09.2-C02",
+    "input": {
+      "exists": false,
+      "verified": true,
+      "applicable": true,
+      "passed": true
+    },
+    "expected": {
+      "sufficient": false,
+      "reason": "missing"
+    }
+  },
+  {
+    "id": "PG-09.2-C03",
+    "input": {
+      "exists": true,
+      "verified": false,
+      "applicable": true,
+      "passed": true
+    },
+    "expected": {
+      "sufficient": false,
+      "reason": "trust"
+    }
+  },
+  {
+    "id": "PG-09.2-C04",
+    "input": {
+      "exists": true,
+      "verified": true,
+      "applicable": false,
+      "passed": true
+    },
+    "expected": {
+      "sufficient": false,
+      "reason": "scope"
+    }
+  },
+  {
+    "id": "PG-09.2-C05",
+    "input": {
+      "exists": true,
+      "verified": true,
+      "applicable": true,
+      "passed": false
+    },
+    "expected": {
+      "sufficient": false,
+      "reason": "outcome"
+    }
+  }
+]

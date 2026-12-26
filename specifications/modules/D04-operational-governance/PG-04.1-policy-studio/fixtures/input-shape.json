@@ -1,0 +1,10 @@
+{
+  "policyId": "policyId-17",
+  "actor": "demo-reviewer",
+  "action": "retrieve",
+  "asset": "RS-1",
+  "site": "Warehouse A",
+  "requirements": [
+    "exampleRef-17"
+  ]
+}

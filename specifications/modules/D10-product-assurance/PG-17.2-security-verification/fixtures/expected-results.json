@@ -1,0 +1,22 @@
+{
+  "PG-17.2-C01": {
+    "http": 201,
+    "approvals": 1
+  },
+  "PG-17.2-C02": {
+    "http": 401,
+    "approvals": 0
+  },
+  "PG-17.2-C03": {
+    "http": 404,
+    "approvals": 0
+  },
+  "PG-17.2-C04": {
+    "http": 403,
+    "approvals": 0
+  },
+  "PG-17.2-C05": {
+    "http": 409,
+    "approvals": 0
+  }
+}

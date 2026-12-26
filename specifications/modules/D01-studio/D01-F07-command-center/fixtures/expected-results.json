@@ -1,0 +1,18 @@
+{
+  "D01-F07-C01": {
+    "action": "render",
+    "fleet": 2
+  },
+  "D01-F07-C02": {
+    "action": "render",
+    "fleet": 2
+  },
+  "D01-F07-C03": {
+    "action": "discard",
+    "fleet": -1
+  },
+  "D01-F07-C04": {
+    "action": "render",
+    "fleet": 0
+  }
+}

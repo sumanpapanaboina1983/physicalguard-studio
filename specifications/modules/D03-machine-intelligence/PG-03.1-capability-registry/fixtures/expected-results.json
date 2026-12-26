@@ -1,0 +1,18 @@
+{
+  "PG-03.1-C01": {
+    "basis": "declared",
+    "mayAct": false
+  },
+  "PG-03.1-C02": {
+    "basis": "observed",
+    "mayAct": false
+  },
+  "PG-03.1-C03": {
+    "basis": "both",
+    "mayAct": false
+  },
+  "PG-03.1-C04": {
+    "basis": "both",
+    "mayAct": true
+  }
+}

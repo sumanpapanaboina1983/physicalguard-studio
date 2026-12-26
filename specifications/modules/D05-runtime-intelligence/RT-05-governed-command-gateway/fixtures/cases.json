@@ -1,0 +1,50 @@
+[
+  {
+    "id": "RT-05-C01",
+    "input": {
+      "approved": true,
+      "duplicate": false,
+      "ack": true
+    },
+    "expected": {
+      "status": "acknowledged",
+      "sends": 1
+    }
+  },
+  {
+    "id": "RT-05-C02",
+    "input": {
+      "approved": true,
+      "duplicate": false,
+      "ack": false
+    },
+    "expected": {
+      "status": "unconfirmed",
+      "sends": 1
+    }
+  },
+  {
+    "id": "RT-05-C03",
+    "input": {
+      "approved": true,
+      "duplicate": true,
+      "ack": true
+    },
+    "expected": {
+      "status": "duplicate",
+      "sends": 0
+    }
+  },
+  {
+    "id": "RT-05-C04",
+    "input": {
+      "approved": false,
+      "duplicate": false,
+      "ack": false
+    },
+    "expected": {
+      "status": "denied",
+      "sends": 0
+    }
+  }
+]

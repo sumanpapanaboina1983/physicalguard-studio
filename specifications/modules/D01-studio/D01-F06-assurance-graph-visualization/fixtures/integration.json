@@ -1,0 +1,8 @@
+{
+  "feature": "D01-F06",
+  "setup": "Focus AS-04 from the required-tests list, toggle to all nodes and return by keyboard. Hide the canvas.",
+  "expected": "The linked list still contains the same affected nodes, explanatory edges and link to RT-2. Focus returns to the source row.",
+  "additionalFault": "Compare AS-04 highlighted neighbors to the list, return from RT-2 and hide the canvas. Confirm focus and relationship direction remain intact",
+  "independentReview": "Compare keyboard traversal to the versioned edge list",
+  "status": "planned"
+}

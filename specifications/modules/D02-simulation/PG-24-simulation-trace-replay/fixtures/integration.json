@@ -1,0 +1,8 @@
+{
+  "feature": "PG-24",
+  "setup": "Cut an M-001 recording before delivery. Seek beyond its final frame five times, then return to frame zero.",
+  "expected": "Clamp to the cutoff. Show inconclusive in the timeline and result strip. Assert zero execution calls and unchanged evidence count throughout.",
+  "additionalFault": "Run the existing interrupted replay regression. Seek repeatedly past the stop and inspect controller spy, evidence count and latest displayed event",
+  "independentReview": "Read stored terminal sequence, count controller calls during replay and compare evidence counts",
+  "status": "planned"
+}

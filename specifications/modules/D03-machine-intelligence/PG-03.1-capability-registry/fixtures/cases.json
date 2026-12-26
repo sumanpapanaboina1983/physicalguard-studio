@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PG-03.1-C01",
+    "input": {
+      "declared": true,
+      "observed": false,
+      "permission": "deny"
+    },
+    "expected": {
+      "basis": "declared",
+      "mayAct": false
+    }
+  },
+  {
+    "id": "PG-03.1-C02",
+    "input": {
+      "declared": false,
+      "observed": true,
+      "permission": "deny"
+    },
+    "expected": {
+      "basis": "observed",
+      "mayAct": false
+    }
+  },
+  {
+    "id": "PG-03.1-C03",
+    "input": {
+      "declared": true,
+      "observed": true,
+      "permission": "unknown"
+    },
+    "expected": {
+      "basis": "both",
+      "mayAct": false
+    }
+  },
+  {
+    "id": "PG-03.1-C04",
+    "input": {
+      "declared": true,
+      "observed": true,
+      "permission": "allow"
+    },
+    "expected": {
+      "basis": "both",
+      "mayAct": true
+    }
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "PG-03.2-C01",
+    "input": {
+      "before": "closed",
+      "after": "open",
+      "framePresent": true
+    },
+    "expected": {
+      "finding": "opened"
+    }
+  },
+  {
+    "id": "PG-03.2-C02",
+    "input": {
+      "before": "closed",
+      "after": "closed",
+      "framePresent": true
+    },
+    "expected": {
+      "finding": "none"
+    }
+  },
+  {
+    "id": "PG-03.2-C03",
+    "input": {
+      "before": "open",
+      "after": "open",
+      "framePresent": true
+    },
+    "expected": {
+      "finding": "none"
+    }
+  },
+  {
+    "id": "PG-03.2-C04",
+    "input": {
+      "before": "closed",
+      "after": "open",
+      "framePresent": false
+    },
+    "expected": {
+      "finding": "unknown"
+    }
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "D02-F07-C01",
+    "input": {
+      "active": 2,
+      "limit": 2,
+      "event": "request"
+    },
+    "expected": {
+      "after": 2,
+      "queued": 1
+    }
+  },
+  {
+    "id": "D02-F07-C02",
+    "input": {
+      "active": 1,
+      "limit": 2,
+      "event": "request"
+    },
+    "expected": {
+      "after": 2,
+      "queued": 0
+    }
+  },
+  {
+    "id": "D02-F07-C03",
+    "input": {
+      "active": 2,
+      "limit": 2,
+      "event": "release"
+    },
+    "expected": {
+      "after": 1,
+      "queued": 0
+    }
+  },
+  {
+    "id": "D02-F07-C04",
+    "input": {
+      "active": 2,
+      "limit": 2,
+      "event": "duplicateRelease"
+    },
+    "expected": {
+      "after": 2,
+      "queued": 0
+    }
+  }
+]

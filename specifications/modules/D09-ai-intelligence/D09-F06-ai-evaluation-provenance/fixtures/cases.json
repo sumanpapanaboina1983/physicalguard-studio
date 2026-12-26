@@ -1,0 +1,62 @@
+[
+  {
+    "id": "D09-F06-C01",
+    "input": {
+      "source": "live",
+      "budget": true,
+      "traceable": true
+    },
+    "expected": {
+      "label": "live",
+      "newCalls": 1
+    }
+  },
+  {
+    "id": "D09-F06-C02",
+    "input": {
+      "source": "replay",
+      "budget": true,
+      "traceable": true
+    },
+    "expected": {
+      "label": "replay",
+      "newCalls": 0
+    }
+  },
+  {
+    "id": "D09-F06-C03",
+    "input": {
+      "source": "live",
+      "budget": false,
+      "traceable": true
+    },
+    "expected": {
+      "label": "disabled",
+      "newCalls": 0
+    }
+  },
+  {
+    "id": "D09-F06-C04",
+    "input": {
+      "source": "live",
+      "budget": true,
+      "traceable": false
+    },
+    "expected": {
+      "label": "blocked",
+      "newCalls": 0
+    }
+  },
+  {
+    "id": "D09-F06-C05",
+    "input": {
+      "source": "replay",
+      "budget": false,
+      "traceable": true
+    },
+    "expected": {
+      "label": "replay",
+      "newCalls": 0
+    }
+  }
+]

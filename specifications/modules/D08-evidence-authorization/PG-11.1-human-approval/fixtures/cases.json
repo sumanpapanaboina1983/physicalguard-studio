@@ -1,0 +1,67 @@
+[
+  {
+    "id": "PG-11.1-C01",
+    "input": {
+      "authorized": true,
+      "current": true,
+      "eligible": true,
+      "choice": "approve"
+    },
+    "expected": {
+      "http": 201,
+      "issued": true
+    }
+  },
+  {
+    "id": "PG-11.1-C02",
+    "input": {
+      "authorized": true,
+      "current": false,
+      "eligible": true,
+      "choice": "approve"
+    },
+    "expected": {
+      "http": 409,
+      "issued": false
+    }
+  },
+  {
+    "id": "PG-11.1-C03",
+    "input": {
+      "authorized": false,
+      "current": true,
+      "eligible": true,
+      "choice": "approve"
+    },
+    "expected": {
+      "http": 403,
+      "issued": false
+    }
+  },
+  {
+    "id": "PG-11.1-C04",
+    "input": {
+      "authorized": true,
+      "current": true,
+      "eligible": false,
+      "choice": "approve"
+    },
+    "expected": {
+      "http": 409,
+      "issued": false
+    }
+  },
+  {
+    "id": "PG-11.1-C05",
+    "input": {
+      "authorized": true,
+      "current": true,
+      "eligible": true,
+      "choice": "reject"
+    },
+    "expected": {
+      "http": 201,
+      "issued": false
+    }
+  }
+]

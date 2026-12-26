@@ -1,0 +1,22 @@
+{
+  "D00-F08-C01": {
+    "promote": true,
+    "reason": "clear"
+  },
+  "D00-F08-C02": {
+    "promote": false,
+    "reason": "lock"
+  },
+  "D00-F08-C03": {
+    "promote": false,
+    "reason": "empty"
+  },
+  "D00-F08-C04": {
+    "promote": false,
+    "reason": "failed"
+  },
+  "D00-F08-C05": {
+    "promote": false,
+    "reason": "skipped"
+  }
+}

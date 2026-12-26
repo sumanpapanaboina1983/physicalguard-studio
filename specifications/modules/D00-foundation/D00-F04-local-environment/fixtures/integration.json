@@ -1,0 +1,8 @@
+{
+  "feature": "D00-F04",
+  "setup": "Start guest A and guest B. Create a v2 run in A. Delay its last write, reset A, then deliver that write.",
+  "expected": "Reject the old generation, preserve B byte for byte and show A the two seed machines with no v2 approval.",
+  "additionalFault": "Force a reseed failure halfway through and inspect the old generation from a new client. Confirm a concurrent second namespace never changes",
+  "independentReview": "Read both scopes directly after restart and compare with seed manifest",
+  "status": "planned"
+}

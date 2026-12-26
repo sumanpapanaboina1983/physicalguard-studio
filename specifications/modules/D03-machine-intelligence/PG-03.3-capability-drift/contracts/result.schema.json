@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-03.3 successful operation output",
+  "type": "object",
+  "properties": {
+    "driftSet": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Change"
+      }
+    }
+  },
+  "required": [
+    "driftSet"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Change": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "before": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "before",
+        "after"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

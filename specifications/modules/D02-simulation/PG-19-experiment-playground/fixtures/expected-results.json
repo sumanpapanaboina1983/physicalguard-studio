@@ -1,0 +1,22 @@
+{
+  "PG-19-C01": {
+    "next": "running",
+    "newRuns": 1
+  },
+  "PG-19-C02": {
+    "next": "stopped",
+    "newRuns": 0
+  },
+  "PG-19-C03": {
+    "next": "stopped",
+    "newRuns": 0
+  },
+  "PG-19-C04": {
+    "next": "draft",
+    "newRuns": 0
+  },
+  "PG-19-C05": {
+    "next": "completed",
+    "newRuns": 0
+  }
+}

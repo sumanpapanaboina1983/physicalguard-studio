@@ -1,0 +1,22 @@
+{
+  "RT-02-C01": {
+    "offsetM": 2,
+    "state": "valid"
+  },
+  "RT-02-C02": {
+    "offsetM": 5,
+    "state": "valid"
+  },
+  "RT-02-C03": {
+    "offsetM": 5,
+    "state": "valid"
+  },
+  "RT-02-C04": {
+    "offsetM": -1,
+    "state": "unknown"
+  },
+  "RT-02-C05": {
+    "offsetM": 0,
+    "state": "valid"
+  }
+}

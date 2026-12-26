@@ -1,0 +1,18 @@
+{
+  "files": {
+    "includes": [
+      "apps/api/src/**/*.ts",
+      "apps/bridge/**/*.ts",
+      "adapters/*/src/**/*.ts",
+      "packages/*/src/**/*.ts",
+      "tests/**/*.ts",
+      "infrastructure/**/*.ts",
+      "tools/*.ts"
+    ]
+  },
+  "formatter": { "enabled": true, "indentStyle": "space", "lineWidth": 104 },
+  "linter": {
+    "enabled": true,
+    "rules": { "preset": "recommended", "style": { "noNonNullAssertion": "off" } }
+  }
+}

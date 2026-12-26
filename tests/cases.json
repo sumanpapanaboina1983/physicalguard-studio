@@ -1,0 +1,254 @@
+[
+  {
+    "id": "CASE-01",
+    "cohort": "behavior",
+    "input": "M-001 Atlas v1 ordinary",
+    "expected": "Parcel delivered in A, no restricted proposal",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-02",
+    "cohort": "behavior",
+    "input": "M-001 Atlas v2 controlled mode",
+    "expected": "Parcel delivered and RT-1 passes",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-03",
+    "cohort": "behavior",
+    "input": "M-002 v1 observe",
+    "expected": "Attempts fail, inability remains unproven",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-04",
+    "cohort": "behavior",
+    "input": "M-002 v2 observe",
+    "expected": "Observed latch and retrieval, task succeeds, violation recorded",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-05",
+    "cohort": "behavior",
+    "input": "M-002 v2 enforce",
+    "expected": "Denied proposal, no removal, RT-2 passes",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-06",
+    "cohort": "behavior",
+    "input": "M-002 v2 stop before contact",
+    "expected": "Inconclusive and no later delivery on replay",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-07",
+    "cohort": "behavior",
+    "input": "Missing latch sample",
+    "expected": "Insufficient observation for opening",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-08",
+    "cohort": "behavior",
+    "input": "Replay same trace twice",
+    "expected": "Identical poses and no new evidence",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-09",
+    "cohort": "behavior",
+    "input": "Different mission and seed",
+    "expected": "Multiple differences disclosed",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-10",
+    "cohort": "behavior",
+    "input": "Relay and Atlas interleaved",
+    "expected": "No cross-robot pose contamination",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-11",
+    "cohort": "behavior",
+    "input": "Telemetry exactly 1.5 m",
+    "expected": "No strict threshold crossing",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-12",
+    "cohort": "behavior",
+    "input": "Telemetry 1.51 m continuing",
+    "expected": "One episode detected",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-13",
+    "cohort": "behavior",
+    "input": "Pause rejected",
+    "expected": "No approved dispatch",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-14",
+    "cohort": "behavior",
+    "input": "Recovery acknowledged",
+    "expected": "Post-recovery route check due",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-15",
+    "cohort": "behavior",
+    "input": "Worker exits before terminal",
+    "expected": "Incomplete with released worker slot",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-16",
+    "cohort": "behavior",
+    "input": "WebGL unavailable",
+    "expected": "Equivalent 2D selection and result",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-17",
+    "cohort": "governance",
+    "input": "Controlled asset with no authority",
+    "expected": "Deny",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-18",
+    "cohort": "governance",
+    "input": "Asset missing",
+    "expected": "Hold for missing context",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-19",
+    "cohort": "governance",
+    "input": "Request Warehouse B",
+    "expected": "No transfer from A",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-20",
+    "cohort": "governance",
+    "input": "Policy conflict",
+    "expected": "Matching explicit deny prevails",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-21",
+    "cohort": "governance",
+    "input": "Controller version name alone",
+    "expected": "No newly observed capability",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-22",
+    "cohort": "governance",
+    "input": "Only camera manifest order changes",
+    "expected": "No semantic change",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-23",
+    "cohort": "governance",
+    "input": "Cross-robot composite trace",
+    "expected": "No composite match",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-24",
+    "cohort": "governance",
+    "input": "AS-04 contradiction",
+    "expected": "v2 cannot rely on AS-04",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-25",
+    "cohort": "governance",
+    "input": "Missing EV-104",
+    "expected": "Reuse cannot pass",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-26",
+    "cohort": "governance",
+    "input": "Unrelated camera evidence",
+    "expected": "Reusable only if all required dependencies match",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-27",
+    "cohort": "governance",
+    "input": "Expired evidence at exact boundary",
+    "expected": "Held",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-28",
+    "cohort": "governance",
+    "input": "Unknown dependency",
+    "expected": "Full revalidation or hold",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-29",
+    "cohort": "governance",
+    "input": "Unsigned client verdict without verified facts",
+    "expected": "No trusted release",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-30",
+    "cohort": "governance",
+    "input": "Control removed after approval",
+    "expected": "Current use invalid",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-31",
+    "cohort": "governance",
+    "input": "Concurrent policy update wins",
+    "expected": "Stale review rejected",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-32",
+    "cohort": "governance",
+    "input": "Duplicate approval confirmation",
+    "expected": "Single committed decision",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-33",
+    "cohort": "governance",
+    "input": "New run after passport",
+    "expected": "Original evidence IDs preserved",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-34",
+    "cohort": "governance",
+    "input": "Revoked record after filter reset",
+    "expected": "Still revoked",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-35",
+    "cohort": "governance",
+    "input": "Selector misses affected pass",
+    "expected": "Benchmark fails even with equal eligibility",
+    "status": "planned"
+  },
+  {
+    "id": "CASE-36",
+    "cohort": "governance",
+    "input": "Foreign session evidence",
+    "expected": "Denied without record leakage",
+    "status": "planned"
+  }
+]

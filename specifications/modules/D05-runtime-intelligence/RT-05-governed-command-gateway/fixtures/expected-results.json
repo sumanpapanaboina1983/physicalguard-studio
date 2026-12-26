@@ -1,0 +1,18 @@
+{
+  "RT-05-C01": {
+    "status": "acknowledged",
+    "sends": 1
+  },
+  "RT-05-C02": {
+    "status": "unconfirmed",
+    "sends": 1
+  },
+  "RT-05-C03": {
+    "status": "duplicate",
+    "sends": 0
+  },
+  "RT-05-C04": {
+    "status": "denied",
+    "sends": 0
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "observations": [
+    {
+      "id": "item-17",
+      "outcome": "outcome-17",
+      "sourceRefs": [
+        "exampleRef-17"
+      ]
+    }
+  ],
+  "verdict": "deny"
+}

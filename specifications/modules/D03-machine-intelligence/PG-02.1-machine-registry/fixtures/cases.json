@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PG-02.1-C01",
+    "input": {
+      "existingScope": "A",
+      "requestScope": "A",
+      "fork": false
+    },
+    "expected": {
+      "created": false,
+      "physicalCount": 1
+    }
+  },
+  {
+    "id": "PG-02.1-C02",
+    "input": {
+      "existingScope": "A",
+      "requestScope": "B",
+      "fork": false
+    },
+    "expected": {
+      "created": true,
+      "physicalCount": 1
+    }
+  },
+  {
+    "id": "PG-02.1-C03",
+    "input": {
+      "existingScope": "none",
+      "requestScope": "A",
+      "fork": false
+    },
+    "expected": {
+      "created": true,
+      "physicalCount": 1
+    }
+  },
+  {
+    "id": "PG-02.1-C04",
+    "input": {
+      "existingScope": "A",
+      "requestScope": "A",
+      "fork": true
+    },
+    "expected": {
+      "created": false,
+      "physicalCount": 1
+    }
+  }
+]

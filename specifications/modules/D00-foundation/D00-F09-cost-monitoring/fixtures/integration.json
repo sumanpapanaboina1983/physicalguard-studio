@@ -1,0 +1,8 @@
+{
+  "feature": "D00-F09",
+  "setup": "Set a synthetic monthly allowance of 10 units with 9 spent. Race two one-unit reservations with distinct IDs.",
+  "expected": "At most one reservation commits. Retrying the winner does not spend again. Confirm the local lab opens with the remote path disabled.",
+  "additionalFault": "Race two independent callers for the last unit, retry the winning key and reconcile a delayed provider receipt without double counting",
+  "independentReview": "Reconcile metered events with billing records, indicating lag and credits",
+  "status": "planned"
+}

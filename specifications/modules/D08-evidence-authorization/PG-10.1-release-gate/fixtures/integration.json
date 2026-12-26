@@ -1,0 +1,8 @@
+{
+  "feature": "PG-10.1",
+  "setup": "Prepare a complete scoped set with RT-1, RT-2, required reuse and CTRL-03. Remove each prerequisite independently and repeat the assessment.",
+  "expected": "Complete case returns eligible without issuing a passport. All single omissions hold with matching reason. Reordering records does not change verdict.",
+  "additionalFault": "Remove each requirement in isolation then two together and compare with a cold independent recomputation. A complete suite must still hold if a required assumption is missing",
+  "independentReview": "Independently remove each prerequisite and compare cold and incremental gate decisions",
+  "status": "planned"
+}

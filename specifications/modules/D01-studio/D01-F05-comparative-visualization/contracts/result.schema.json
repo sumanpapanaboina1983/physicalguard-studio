@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D01-F05 successful operation output",
+  "type": "object",
+  "properties": {
+    "leftSeq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rightSeq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Reason"
+      }
+    }
+  },
+  "required": [
+    "leftSeq",
+    "rightSeq",
+    "differences"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Reason": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "code",
+        "subject",
+        "message"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

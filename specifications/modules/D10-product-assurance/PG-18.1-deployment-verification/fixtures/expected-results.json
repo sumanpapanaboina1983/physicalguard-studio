@@ -1,0 +1,22 @@
+{
+  "PG-18.1-C01": {
+    "ship": true,
+    "reason": "clear"
+  },
+  "PG-18.1-C02": {
+    "ship": false,
+    "reason": "access"
+  },
+  "PG-18.1-C03": {
+    "ship": false,
+    "reason": "revision"
+  },
+  "PG-18.1-C04": {
+    "ship": false,
+    "reason": "asset"
+  },
+  "PG-18.1-C05": {
+    "ship": false,
+    "reason": "backend"
+  }
+}

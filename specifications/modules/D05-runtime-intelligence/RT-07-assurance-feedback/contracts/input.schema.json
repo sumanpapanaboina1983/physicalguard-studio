@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RT-07 operation input",
+  "type": "object",
+  "properties": {
+    "incidentRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "affectedClaim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "routeEvidence": {
+      "$ref": "#/$defs/Proof"
+    }
+  },
+  "required": [
+    "incidentRef",
+    "affectedClaim",
+    "routeEvidence"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Proof": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validUntil": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "digest",
+        "source",
+        "scope",
+        "validUntil"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

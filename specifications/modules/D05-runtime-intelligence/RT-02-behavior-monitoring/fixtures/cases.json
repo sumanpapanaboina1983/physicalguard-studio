@@ -1,0 +1,62 @@
+[
+  {
+    "id": "RT-02-C01",
+    "input": {
+      "xM": 2,
+      "yM": 2,
+      "lengthM": 4
+    },
+    "expected": {
+      "offsetM": 2,
+      "state": "valid"
+    }
+  },
+  {
+    "id": "RT-02-C02",
+    "input": {
+      "xM": 7,
+      "yM": 4,
+      "lengthM": 4
+    },
+    "expected": {
+      "offsetM": 5,
+      "state": "valid"
+    }
+  },
+  {
+    "id": "RT-02-C03",
+    "input": {
+      "xM": -3,
+      "yM": 4,
+      "lengthM": 4
+    },
+    "expected": {
+      "offsetM": 5,
+      "state": "valid"
+    }
+  },
+  {
+    "id": "RT-02-C04",
+    "input": {
+      "xM": 2,
+      "yM": 2,
+      "lengthM": 0
+    },
+    "expected": {
+      "offsetM": -1,
+      "state": "unknown"
+    }
+  },
+  {
+    "id": "RT-02-C05",
+    "input": {
+      "xM": 1,
+      "yM": 0,
+      "lengthM": 4
+    },
+    "expected": {
+      "offsetM": 0,
+      "state": "valid"
+    }
+  }
+]

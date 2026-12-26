@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-17.1 operation input",
+  "type": "object",
+  "properties": {
+    "commit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "browser": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "commit",
+    "seed",
+    "browser",
+    "session"
+  ],
+  "additionalProperties": false
+}

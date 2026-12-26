@@ -1,0 +1,8 @@
+{
+  "feature": "D01-F07",
+  "setup": "Start with two active identities. Fork Atlas twice in disposable scopes and deliver an older summary after the current one.",
+  "expected": "Count identities once per workspace. Cross-check held configurations from the scoped assessment list and suppress stale summary updates.",
+  "additionalFault": "Open a held card during a fork then change filters. Compare the visible total to independently counted IDs at that revision",
+  "independentReview": "Reconcile filtered cards with scoped record counts at the same revision",
+  "status": "planned"
+}

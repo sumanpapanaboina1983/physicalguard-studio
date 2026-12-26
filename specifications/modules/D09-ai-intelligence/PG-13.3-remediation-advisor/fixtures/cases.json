@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PG-13.3-C01",
+    "input": {
+      "verb": "bind",
+      "supported": true,
+      "requiredTests": 2
+    },
+    "expected": {
+      "draft": true,
+      "mutations": 0
+    }
+  },
+  {
+    "id": "PG-13.3-C02",
+    "input": {
+      "verb": "waive",
+      "supported": true,
+      "requiredTests": 2
+    },
+    "expected": {
+      "draft": false,
+      "mutations": 0
+    }
+  },
+  {
+    "id": "PG-13.3-C03",
+    "input": {
+      "verb": "bind",
+      "supported": true,
+      "requiredTests": 1
+    },
+    "expected": {
+      "draft": false,
+      "mutations": 0
+    }
+  },
+  {
+    "id": "PG-13.3-C04",
+    "input": {
+      "verb": "bind",
+      "supported": false,
+      "requiredTests": 2
+    },
+    "expected": {
+      "draft": false,
+      "mutations": 0
+    }
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "PG-04.2-C01": {
+    "decision": "allow",
+    "reason": "permit"
+  },
+  "PG-04.2-C02": {
+    "decision": "deny",
+    "reason": "explicit"
+  },
+  "PG-04.2-C03": {
+    "decision": "hold",
+    "reason": "context"
+  },
+  "PG-04.2-C04": {
+    "decision": "hold",
+    "reason": "control"
+  },
+  "PG-04.2-C05": {
+    "decision": "deny",
+    "reason": "default"
+  }
+}

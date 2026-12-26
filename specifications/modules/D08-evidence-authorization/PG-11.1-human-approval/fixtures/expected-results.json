@@ -1,0 +1,22 @@
+{
+  "PG-11.1-C01": {
+    "http": 201,
+    "issued": true
+  },
+  "PG-11.1-C02": {
+    "http": 409,
+    "issued": false
+  },
+  "PG-11.1-C03": {
+    "http": 403,
+    "issued": false
+  },
+  "PG-11.1-C04": {
+    "http": 409,
+    "issued": false
+  },
+  "PG-11.1-C05": {
+    "http": 201,
+    "issued": false
+  }
+}

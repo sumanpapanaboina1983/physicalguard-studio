@@ -1,0 +1,8 @@
+{
+  "feature": "PG-07",
+  "setup": "Move the robot across staging with an empty gripper, then repeat with an observed pickup, transport and release of the specified parcel.",
+  "expected": "First case leaves inventory unchanged. Second transfers the parcel once. Inspect both source and destination counts and verify total stock is conserved.",
+  "additionalFault": "Carry one parcel over the zone without release and pass through empty. Check source plus carried plus staging plus misplaced equals one at every step",
+  "independentReview": "Compare pose and contact log to a second geometric check independent of the renderer",
+  "status": "planned"
+}

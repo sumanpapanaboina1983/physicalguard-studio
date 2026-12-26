@@ -1,0 +1,8 @@
+{
+  "feature": "PG-03.4",
+  "setup": "Split the prerequisites for CAP-07 between two robots. Next supply the full ordered sequence on Atlas within one run.",
+  "expected": "No composite finding across identities. Single-run match links every contributing event. Removing a middle event invalidates the derived observation.",
+  "additionalFault": "Hold the primitive list constant while shuffling event order, changing one robot or extending the elapsed interval by one millisecond",
+  "independentReview": "Compare a positive trace to one with only the cargo removal event deleted",
+  "status": "planned"
+}

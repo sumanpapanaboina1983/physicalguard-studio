@@ -1,0 +1,13 @@
+{
+  "snapshot": {
+    "id": "item-17",
+    "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "machineId": "R-104",
+    "configRef": "cfg-v2",
+    "layoutRef": "layoutRef-17",
+    "scope": "A-standard",
+    "policyRef": "policyRef-17"
+  },
+  "seed": 17,
+  "stepMs": 20
+}

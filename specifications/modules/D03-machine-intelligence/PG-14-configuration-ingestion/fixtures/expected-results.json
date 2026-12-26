@@ -1,0 +1,18 @@
+{
+  "PG-14-C01": {
+    "action": "create",
+    "newCandidates": 1
+  },
+  "PG-14-C02": {
+    "action": "replay",
+    "newCandidates": 0
+  },
+  "PG-14-C03": {
+    "action": "quarantine",
+    "newCandidates": 0
+  },
+  "PG-14-C04": {
+    "action": "stale",
+    "newCandidates": 0
+  }
+}

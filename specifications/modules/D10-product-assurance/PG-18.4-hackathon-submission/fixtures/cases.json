@@ -1,0 +1,86 @@
+[
+  {
+    "id": "PG-18.4-C01",
+    "input": {
+      "tags": 1,
+      "words": 500,
+      "seconds": 179,
+      "disclosure": true,
+      "rights": true
+    },
+    "expected": {
+      "ready": true,
+      "reason": "clear"
+    }
+  },
+  {
+    "id": "PG-18.4-C02",
+    "input": {
+      "tags": 1,
+      "words": 499,
+      "seconds": 179,
+      "disclosure": true,
+      "rights": true
+    },
+    "expected": {
+      "ready": false,
+      "reason": "article"
+    }
+  },
+  {
+    "id": "PG-18.4-C03",
+    "input": {
+      "tags": 1,
+      "words": 500,
+      "seconds": 180,
+      "disclosure": true,
+      "rights": true
+    },
+    "expected": {
+      "ready": false,
+      "reason": "duration"
+    }
+  },
+  {
+    "id": "PG-18.4-C04",
+    "input": {
+      "tags": 2,
+      "words": 500,
+      "seconds": 179,
+      "disclosure": true,
+      "rights": true
+    },
+    "expected": {
+      "ready": false,
+      "reason": "category"
+    }
+  },
+  {
+    "id": "PG-18.4-C05",
+    "input": {
+      "tags": 1,
+      "words": 500,
+      "seconds": 179,
+      "disclosure": false,
+      "rights": true
+    },
+    "expected": {
+      "ready": false,
+      "reason": "disclosure"
+    }
+  },
+  {
+    "id": "PG-18.4-C06",
+    "input": {
+      "tags": 1,
+      "words": 500,
+      "seconds": 179,
+      "disclosure": true,
+      "rights": false
+    },
+    "expected": {
+      "ready": false,
+      "reason": "rights"
+    }
+  }
+]

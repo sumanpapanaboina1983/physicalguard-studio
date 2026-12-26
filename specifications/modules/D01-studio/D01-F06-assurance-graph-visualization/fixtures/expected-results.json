@@ -1,0 +1,18 @@
+{
+  "D01-F06-C01": {
+    "view": "graph",
+    "selected": "AS-04"
+  },
+  "D01-F06-C02": {
+    "view": "list",
+    "selected": "AS-04"
+  },
+  "D01-F06-C03": {
+    "view": "list",
+    "selected": "CTRL-03"
+  },
+  "D01-F06-C04": {
+    "view": "unresolved",
+    "selected": "none"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RT-06 successful operation output",
+  "type": "object",
+  "properties": {
+    "stage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "followup": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "stage",
+    "followup"
+  ],
+  "additionalProperties": false
+}

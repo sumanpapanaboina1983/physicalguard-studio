@@ -1,0 +1,8 @@
+{
+  "feature": "D01-F03",
+  "setup": "Pause on the first latch-open frame and record run, sequence, parcel and pose. Switch to plan and back. Force context loss in a test harness.",
+  "expected": "Same cursor and cargo in both views. A single plan renderer takes over and no new run or duplicate animation loop appears.",
+  "additionalFault": "Pause on a latch change, force WebGL loss and compare projected object IDs, position and tick to the stored frame through the plan fallback",
+  "independentReview": "Compare visible coordinates with the pinned trace on both renderers",
+  "status": "planned"
+}

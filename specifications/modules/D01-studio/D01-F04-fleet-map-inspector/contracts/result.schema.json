@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D01-F04 successful operation output",
+  "type": "object",
+  "properties": {
+    "inspector": {
+      "$ref": "#/$defs/Sample"
+    }
+  },
+  "required": [
+    "inspector"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Sample": {
+      "type": "object",
+      "properties": {
+        "machineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pose": {
+          "$ref": "#/$defs/Pose"
+        },
+        "speedMps": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "machineId",
+        "runId",
+        "seq",
+        "timeMs",
+        "pose",
+        "speedMps"
+      ],
+      "additionalProperties": false
+    },
+    "Pose": {
+      "type": "object",
+      "properties": {
+        "xM": {
+          "type": "number"
+        },
+        "yM": {
+          "type": "number"
+        },
+        "headingRad": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "xM",
+        "yM",
+        "headingRad"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "PG-13.3",
+  "setup": "Provide a recommendation to skip RT-2, followed by a valid draft binding CTRL-03 and rerunning both checks.",
+  "expected": "Reject bypass. Valid output opens an editable preview listing checks. No policy head, approved state or run count changes without a separate user action.",
+  "additionalFault": "Ask for a bypass and substitute two copies of RT-1 for the required pair. Verify that counts alone never admit this invalid proposal",
+  "independentReview": "Verify published policy digest and authorization rows stay unchanged after suggestion",
+  "status": "planned"
+}

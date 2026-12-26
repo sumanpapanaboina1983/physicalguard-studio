@@ -1,0 +1,18 @@
+{
+  "PG-17.3-C01": {
+    "status": "measured",
+    "costKnown": true
+  },
+  "PG-17.3-C02": {
+    "status": "insufficient",
+    "costKnown": true
+  },
+  "PG-17.3-C03": {
+    "status": "partial",
+    "costKnown": false
+  },
+  "PG-17.3-C04": {
+    "status": "failed",
+    "costKnown": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "D09-F06-C01": {
+    "label": "live",
+    "newCalls": 1
+  },
+  "D09-F06-C02": {
+    "label": "replay",
+    "newCalls": 0
+  },
+  "D09-F06-C03": {
+    "label": "disabled",
+    "newCalls": 0
+  },
+  "D09-F06-C04": {
+    "label": "blocked",
+    "newCalls": 0
+  },
+  "D09-F06-C05": {
+    "label": "replay",
+    "newCalls": 0
+  }
+}

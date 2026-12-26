@@ -1,0 +1,18 @@
+{
+  "PG-28-C01": {
+    "load": true,
+    "proposal": true
+  },
+  "PG-28-C02": {
+    "load": false,
+    "proposal": false
+  },
+  "PG-28-C03": {
+    "load": false,
+    "proposal": false
+  },
+  "PG-28-C04": {
+    "load": true,
+    "proposal": false
+  }
+}

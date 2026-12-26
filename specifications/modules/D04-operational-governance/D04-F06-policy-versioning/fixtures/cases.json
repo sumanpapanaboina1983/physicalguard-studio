@@ -1,0 +1,50 @@
+[
+  {
+    "id": "D04-F06-C01",
+    "input": {
+      "base": 7,
+      "head": 7,
+      "valid": true
+    },
+    "expected": {
+      "outcome": "published",
+      "nextHead": 8
+    }
+  },
+  {
+    "id": "D04-F06-C02",
+    "input": {
+      "base": 7,
+      "head": 8,
+      "valid": true
+    },
+    "expected": {
+      "outcome": "conflict",
+      "nextHead": 8
+    }
+  },
+  {
+    "id": "D04-F06-C03",
+    "input": {
+      "base": 7,
+      "head": 7,
+      "valid": false
+    },
+    "expected": {
+      "outcome": "invalid",
+      "nextHead": 7
+    }
+  },
+  {
+    "id": "D04-F06-C04",
+    "input": {
+      "base": 8,
+      "head": 8,
+      "valid": true
+    },
+    "expected": {
+      "outcome": "published",
+      "nextHead": 9
+    }
+  }
+]

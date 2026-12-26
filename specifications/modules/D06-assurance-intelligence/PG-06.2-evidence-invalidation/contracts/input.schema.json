@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-06.2 operation input",
+  "type": "object",
+  "properties": {
+    "evidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "oldScope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "newScope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "impact": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "evidenceIds",
+    "oldScope",
+    "newScope",
+    "impact"
+  ],
+  "additionalProperties": false
+}

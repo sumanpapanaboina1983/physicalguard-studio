@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-08.3 successful operation output",
+  "type": "object",
+  "properties": {
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Finding"
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "observations",
+    "verdict"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Finding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "outcome",
+        "sourceRefs"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

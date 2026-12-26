@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RT-04 conformance case",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "choice": {
+          "type": "string"
+        },
+        "nowMs": {
+          "type": "integer"
+        },
+        "expiresMs": {
+          "type": "integer"
+        },
+        "reviewer": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "choice",
+        "nowMs",
+        "expiresMs",
+        "reviewer"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "type": "string"
+        },
+        "dispatchable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "decision",
+        "dispatchable"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "input",
+    "expected"
+  ],
+  "additionalProperties": false
+}

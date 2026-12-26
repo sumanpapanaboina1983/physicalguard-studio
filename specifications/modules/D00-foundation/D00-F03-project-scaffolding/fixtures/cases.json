@@ -1,0 +1,50 @@
+[
+  {
+    "id": "D00-F03-C01",
+    "input": {
+      "nodeMajor": 24,
+      "existing": false,
+      "modified": false
+    },
+    "expected": {
+      "action": "initialize",
+      "writes": 1
+    }
+  },
+  {
+    "id": "D00-F03-C02",
+    "input": {
+      "nodeMajor": 24,
+      "existing": true,
+      "modified": false
+    },
+    "expected": {
+      "action": "reuse",
+      "writes": 0
+    }
+  },
+  {
+    "id": "D00-F03-C03",
+    "input": {
+      "nodeMajor": 24,
+      "existing": true,
+      "modified": true
+    },
+    "expected": {
+      "action": "preserve",
+      "writes": 0
+    }
+  },
+  {
+    "id": "D00-F03-C04",
+    "input": {
+      "nodeMajor": 22,
+      "existing": false,
+      "modified": false
+    },
+    "expected": {
+      "action": "unsupported",
+      "writes": 0
+    }
+  }
+]

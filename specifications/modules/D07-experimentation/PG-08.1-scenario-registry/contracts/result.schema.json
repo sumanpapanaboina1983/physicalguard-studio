@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-08.1 successful operation output",
+  "type": "object",
+  "properties": {
+    "catalogVersion": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "catalogVersion"
+  ],
+  "additionalProperties": false
+}

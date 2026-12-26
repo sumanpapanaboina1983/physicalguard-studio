@@ -1,0 +1,16 @@
+{
+  "expectedPredicates": [
+    "exampleRef-17"
+  ],
+  "events": [
+    {
+      "id": "item-17",
+      "kind": "dependency",
+      "subject": "subject-17",
+      "seq": 1,
+      "timeMs": 20,
+      "sourceRef": "sourceRef-17"
+    }
+  ],
+  "terminal": "terminal-17"
+}

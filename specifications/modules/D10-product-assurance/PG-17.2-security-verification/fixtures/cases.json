@@ -1,0 +1,67 @@
+[
+  {
+    "id": "PG-17.2-C01",
+    "input": {
+      "validSession": true,
+      "owner": true,
+      "reviewer": true,
+      "fresh": true
+    },
+    "expected": {
+      "http": 201,
+      "approvals": 1
+    }
+  },
+  {
+    "id": "PG-17.2-C02",
+    "input": {
+      "validSession": false,
+      "owner": true,
+      "reviewer": true,
+      "fresh": true
+    },
+    "expected": {
+      "http": 401,
+      "approvals": 0
+    }
+  },
+  {
+    "id": "PG-17.2-C03",
+    "input": {
+      "validSession": true,
+      "owner": false,
+      "reviewer": true,
+      "fresh": true
+    },
+    "expected": {
+      "http": 404,
+      "approvals": 0
+    }
+  },
+  {
+    "id": "PG-17.2-C04",
+    "input": {
+      "validSession": true,
+      "owner": true,
+      "reviewer": false,
+      "fresh": true
+    },
+    "expected": {
+      "http": 403,
+      "approvals": 0
+    }
+  },
+  {
+    "id": "PG-17.2-C05",
+    "input": {
+      "validSession": true,
+      "owner": true,
+      "reviewer": true,
+      "fresh": false
+    },
+    "expected": {
+      "http": 409,
+      "approvals": 0
+    }
+  }
+]

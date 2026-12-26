@@ -1,0 +1,54 @@
+[
+  {
+    "id": "PG-20-C01",
+    "input": {
+      "scene": "free-slide",
+      "ticks": 100,
+      "stepMs": 20
+    },
+    "expected": {
+      "frames": 101,
+      "timeMs": 2000,
+      "contact": false
+    }
+  },
+  {
+    "id": "PG-20-C02",
+    "input": {
+      "scene": "free-slide",
+      "ticks": 37,
+      "stepMs": 20
+    },
+    "expected": {
+      "frames": 38,
+      "timeMs": 740,
+      "contact": false
+    }
+  },
+  {
+    "id": "PG-20-C03",
+    "input": {
+      "scene": "stop-contact",
+      "ticks": 100,
+      "stepMs": 20
+    },
+    "expected": {
+      "frames": 101,
+      "timeMs": 2000,
+      "contact": true
+    }
+  },
+  {
+    "id": "PG-20-C04",
+    "input": {
+      "scene": "free-slide",
+      "ticks": 0,
+      "stepMs": 20
+    },
+    "expected": {
+      "frames": 1,
+      "timeMs": 0,
+      "contact": false
+    }
+  }
+]

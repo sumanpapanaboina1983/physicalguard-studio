@@ -1,0 +1,12 @@
+{
+  "name": "@physicalguard/adapter-simulation",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@physicalguard/contracts": "3.0.0",
+    "@mujoco/mujoco": "4.2.0",
+    "@physicalguard/simulation": "3.0.0"
+  }
+}

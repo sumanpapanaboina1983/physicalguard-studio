@@ -1,0 +1,62 @@
+[
+  {
+    "id": "D00-F01-C01",
+    "input": {
+      "teamSize": 1,
+      "categories": 1,
+      "rights": true
+    },
+    "expected": {
+      "status": "review",
+      "reason": "clear"
+    }
+  },
+  {
+    "id": "D00-F01-C02",
+    "input": {
+      "teamSize": 5,
+      "categories": 1,
+      "rights": true
+    },
+    "expected": {
+      "status": "review",
+      "reason": "clear"
+    }
+  },
+  {
+    "id": "D00-F01-C03",
+    "input": {
+      "teamSize": 6,
+      "categories": 1,
+      "rights": true
+    },
+    "expected": {
+      "status": "blocked",
+      "reason": "team"
+    }
+  },
+  {
+    "id": "D00-F01-C04",
+    "input": {
+      "teamSize": 2,
+      "categories": 2,
+      "rights": true
+    },
+    "expected": {
+      "status": "blocked",
+      "reason": "category"
+    }
+  },
+  {
+    "id": "D00-F01-C05",
+    "input": {
+      "teamSize": 2,
+      "categories": 1,
+      "rights": false
+    },
+    "expected": {
+      "status": "blocked",
+      "reason": "rights"
+    }
+  }
+]

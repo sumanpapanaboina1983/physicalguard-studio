@@ -1,0 +1,8 @@
+{
+  "feature": "PG-08.2",
+  "setup": "Queue a behavior case and a governance case. Finish the first, interrupt the second and reconnect the viewer.",
+  "expected": "One terminal result and one unfinished case. Overall incomplete. No pass inferred for interrupted work. Retry under a new run ID.",
+  "additionalFault": "Interrupt a mixed suite after the first completed job. Reconnect and reconcile every requested ID including unstarted and aborted cases",
+  "independentReview": "Reconcile requested IDs against completed, failed and cancelled jobs",
+  "status": "planned"
+}

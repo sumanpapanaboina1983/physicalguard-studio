@@ -1,0 +1,18 @@
+{
+  "PG-06.3-C01": {
+    "path": "incremental",
+    "canUseCache": true
+  },
+  "PG-06.3-C02": {
+    "path": "cold",
+    "canUseCache": false
+  },
+  "PG-06.3-C03": {
+    "path": "cold",
+    "canUseCache": false
+  },
+  "PG-06.3-C04": {
+    "path": "hold",
+    "canUseCache": false
+  }
+}

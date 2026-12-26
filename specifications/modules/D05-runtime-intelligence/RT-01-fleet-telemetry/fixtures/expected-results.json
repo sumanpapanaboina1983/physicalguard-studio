@@ -1,0 +1,22 @@
+{
+  "RT-01-C01": {
+    "state": "current",
+    "projectedSeq": 11
+  },
+  "RT-01-C02": {
+    "state": "duplicate",
+    "projectedSeq": 10
+  },
+  "RT-01-C03": {
+    "state": "old",
+    "projectedSeq": 10
+  },
+  "RT-01-C04": {
+    "state": "gap",
+    "projectedSeq": 12
+  },
+  "RT-01-C05": {
+    "state": "resync",
+    "projectedSeq": 10
+  }
+}

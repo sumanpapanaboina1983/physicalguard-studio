@@ -1,0 +1,25 @@
+{
+  "snapshot": {
+    "id": "item-17",
+    "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "machineId": "R-104",
+    "configRef": "cfg-v2",
+    "layoutRef": "layoutRef-17",
+    "scope": "A-standard",
+    "policyRef": "policyRef-17"
+  },
+  "requirements": [
+    "exampleRef-17"
+  ],
+  "evidence": [
+    {
+      "id": "item-17",
+      "revision": "rev-17",
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "synthetic",
+      "scope": "A-standard",
+      "validUntil": "2026-12-25T12:00:00Z"
+    }
+  ],
+  "clock": "2026-12-25T12:00:00Z"
+}

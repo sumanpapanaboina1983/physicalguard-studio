@@ -1,0 +1,54 @@
+[
+  {
+    "id": "D00-F06-C01",
+    "input": {
+      "siteKnown": true,
+      "proofExists": true,
+      "nowMs": 9,
+      "expiresMs": 10
+    },
+    "expected": {
+      "verdict": "eligible",
+      "reason": "clear"
+    }
+  },
+  {
+    "id": "D00-F06-C02",
+    "input": {
+      "siteKnown": false,
+      "proofExists": true,
+      "nowMs": 9,
+      "expiresMs": 10
+    },
+    "expected": {
+      "verdict": "held",
+      "reason": "context"
+    }
+  },
+  {
+    "id": "D00-F06-C03",
+    "input": {
+      "siteKnown": true,
+      "proofExists": false,
+      "nowMs": 9,
+      "expiresMs": 10
+    },
+    "expected": {
+      "verdict": "held",
+      "reason": "missing"
+    }
+  },
+  {
+    "id": "D00-F06-C04",
+    "input": {
+      "siteKnown": true,
+      "proofExists": true,
+      "nowMs": 10,
+      "expiresMs": 10
+    },
+    "expected": {
+      "verdict": "held",
+      "reason": "expired"
+    }
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "D01-F01-C01",
+    "input": {
+      "status": "held",
+      "missingFont": false
+    },
+    "expected": {
+      "label": "Held",
+      "icon": "lock"
+    }
+  },
+  {
+    "id": "D01-F01-C02",
+    "input": {
+      "status": "eligible",
+      "missingFont": false
+    },
+    "expected": {
+      "label": "Eligible",
+      "icon": "check"
+    }
+  },
+  {
+    "id": "D01-F01-C03",
+    "input": {
+      "status": "approved",
+      "missingFont": false
+    },
+    "expected": {
+      "label": "Approved",
+      "icon": "seal"
+    }
+  },
+  {
+    "id": "D01-F01-C04",
+    "input": {
+      "status": "expired",
+      "missingFont": true
+    },
+    "expected": {
+      "label": "Expired",
+      "icon": "clock"
+    }
+  },
+  {
+    "id": "D01-F01-C05",
+    "input": {
+      "status": "held",
+      "missingFont": true
+    },
+    "expected": {
+      "label": "Held",
+      "icon": "lock"
+    }
+  }
+]

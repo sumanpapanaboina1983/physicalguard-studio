@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PG-13.1-C01",
+    "input": {
+      "authorized": true,
+      "grounded": true,
+      "modelAvailable": true
+    },
+    "expected": {
+      "mode": "explained",
+      "citations": 1
+    }
+  },
+  {
+    "id": "PG-13.1-C02",
+    "input": {
+      "authorized": true,
+      "grounded": false,
+      "modelAvailable": true
+    },
+    "expected": {
+      "mode": "abstain",
+      "citations": 0
+    }
+  },
+  {
+    "id": "PG-13.1-C03",
+    "input": {
+      "authorized": false,
+      "grounded": true,
+      "modelAvailable": true
+    },
+    "expected": {
+      "mode": "denied",
+      "citations": 0
+    }
+  },
+  {
+    "id": "PG-13.1-C04",
+    "input": {
+      "authorized": true,
+      "grounded": true,
+      "modelAvailable": false
+    },
+    "expected": {
+      "mode": "fallback",
+      "citations": 1
+    }
+  }
+]

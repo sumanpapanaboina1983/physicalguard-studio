@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D00-F04 operation input",
+  "type": "object",
+  "properties": {
+    "namespace": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fixtureVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "clock": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "namespace",
+    "fixtureVersion",
+    "clock"
+  ],
+  "additionalProperties": false
+}

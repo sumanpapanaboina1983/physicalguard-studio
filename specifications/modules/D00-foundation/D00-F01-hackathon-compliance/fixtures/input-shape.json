@@ -1,0 +1,15 @@
+{
+  "ruleVersion": "ruleVersion-17",
+  "teamSize": 1,
+  "category": "#commercial-potential",
+  "requirements": [
+    {
+      "id": "item-17",
+      "revision": "rev-17",
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "synthetic",
+      "scope": "A-standard",
+      "validUntil": "2026-12-25T12:00:00Z"
+    }
+  ]
+}

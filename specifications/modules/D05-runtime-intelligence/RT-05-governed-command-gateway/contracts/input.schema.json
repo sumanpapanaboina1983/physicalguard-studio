@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RT-05 operation input",
+  "type": "object",
+  "properties": {
+    "commandId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "robot": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expectedState": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approvalRef": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "commandId",
+    "robot",
+    "expectedState",
+    "approvalRef"
+  ],
+  "additionalProperties": false
+}

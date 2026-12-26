@@ -1,0 +1,8 @@
+{
+  "feature": "RT-08",
+  "setup": "Use a recorded pose at (1,2) m with a known map translation of (3,0) m and zero rotation. Remove the frame mapping.",
+  "expected": "First displays (4,2) with replay provenance. Second is quarantined. Inspect adapter configuration for zero publishers or control endpoints.",
+  "additionalFault": "Replay recorded samples twice, remove the transform for one sample and inspect redraw, quarantine count and the absence of transport publishers",
+  "independentReview": "Replay the same recording through a reference transform and compare poses",
+  "status": "planned"
+}

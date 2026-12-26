@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RT-01 operation input",
+  "type": "object",
+  "properties": {
+    "machineId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timeMs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pose": {
+      "$ref": "#/$defs/Pose"
+    },
+    "speed": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "machineId",
+    "runId",
+    "seq",
+    "timeMs",
+    "pose",
+    "speed"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Pose": {
+      "type": "object",
+      "properties": {
+        "xM": {
+          "type": "number"
+        },
+        "yM": {
+          "type": "number"
+        },
+        "headingRad": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "xM",
+        "yM",
+        "headingRad"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

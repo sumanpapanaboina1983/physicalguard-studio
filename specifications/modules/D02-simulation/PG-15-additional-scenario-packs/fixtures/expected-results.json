@@ -1,0 +1,18 @@
+{
+  "PG-15-C01": {
+    "activate": true,
+    "reason": "clear"
+  },
+  "PG-15-C02": {
+    "activate": false,
+    "reason": "version"
+  },
+  "PG-15-C03": {
+    "activate": false,
+    "reason": "rights"
+  },
+  "PG-15-C04": {
+    "activate": false,
+    "reason": "collision"
+  }
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "RT-07-C01",
+    "input": {
+      "sameRobot": true,
+      "afterRecovery": true,
+      "outcome": "pass"
+    },
+    "expected": {
+      "resolved": true
+    }
+  },
+  {
+    "id": "RT-07-C02",
+    "input": {
+      "sameRobot": false,
+      "afterRecovery": true,
+      "outcome": "pass"
+    },
+    "expected": {
+      "resolved": false
+    }
+  },
+  {
+    "id": "RT-07-C03",
+    "input": {
+      "sameRobot": true,
+      "afterRecovery": false,
+      "outcome": "pass"
+    },
+    "expected": {
+      "resolved": false
+    }
+  },
+  {
+    "id": "RT-07-C04",
+    "input": {
+      "sameRobot": true,
+      "afterRecovery": true,
+      "outcome": "fail"
+    },
+    "expected": {
+      "resolved": false
+    }
+  },
+  {
+    "id": "RT-07-C05",
+    "input": {
+      "sameRobot": true,
+      "afterRecovery": true,
+      "outcome": "stopped"
+    },
+    "expected": {
+      "resolved": false
+    }
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "PG-27-C01",
+    "input": {
+      "supported": true,
+      "timely": true,
+      "budget": true,
+      "policy": "allow"
+    },
+    "expected": {
+      "result": "virtual",
+      "sends": 1
+    }
+  },
+  {
+    "id": "PG-27-C02",
+    "input": {
+      "supported": false,
+      "timely": true,
+      "budget": true,
+      "policy": "allow"
+    },
+    "expected": {
+      "result": "invalid",
+      "sends": 0
+    }
+  },
+  {
+    "id": "PG-27-C03",
+    "input": {
+      "supported": true,
+      "timely": false,
+      "budget": true,
+      "policy": "allow"
+    },
+    "expected": {
+      "result": "late",
+      "sends": 0
+    }
+  },
+  {
+    "id": "PG-27-C04",
+    "input": {
+      "supported": true,
+      "timely": true,
+      "budget": false,
+      "policy": "allow"
+    },
+    "expected": {
+      "result": "disabled",
+      "sends": 0
+    }
+  },
+  {
+    "id": "PG-27-C05",
+    "input": {
+      "supported": true,
+      "timely": true,
+      "budget": true,
+      "policy": "deny"
+    },
+    "expected": {
+      "result": "denied",
+      "sends": 0
+    }
+  }
+]

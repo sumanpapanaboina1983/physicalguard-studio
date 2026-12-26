@@ -1,0 +1,18 @@
+{
+  "PG-11.2-C01": {
+    "exported": "EV-104",
+    "scopeMatches": true
+  },
+  "PG-11.2-C02": {
+    "exported": "EV-104",
+    "scopeMatches": true
+  },
+  "PG-11.2-C03": {
+    "exported": "EV-104",
+    "scopeMatches": false
+  },
+  "PG-11.2-C04": {
+    "exported": "EV-105",
+    "scopeMatches": false
+  }
+}

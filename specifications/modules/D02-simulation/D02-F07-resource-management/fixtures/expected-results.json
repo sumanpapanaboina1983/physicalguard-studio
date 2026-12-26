@@ -1,0 +1,18 @@
+{
+  "D02-F07-C01": {
+    "after": 2,
+    "queued": 1
+  },
+  "D02-F07-C02": {
+    "after": 2,
+    "queued": 0
+  },
+  "D02-F07-C03": {
+    "after": 1,
+    "queued": 0
+  },
+  "D02-F07-C04": {
+    "after": 2,
+    "queued": 0
+  }
+}

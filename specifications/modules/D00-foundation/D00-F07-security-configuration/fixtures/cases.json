@@ -1,0 +1,50 @@
+[
+  {
+    "id": "D00-F07-C01",
+    "input": {
+      "session": "valid",
+      "owner": "same",
+      "reviewerClaim": false
+    },
+    "expected": {
+      "http": 200,
+      "writes": 1
+    }
+  },
+  {
+    "id": "D00-F07-C02",
+    "input": {
+      "session": "expired",
+      "owner": "same",
+      "reviewerClaim": false
+    },
+    "expected": {
+      "http": 401,
+      "writes": 0
+    }
+  },
+  {
+    "id": "D00-F07-C03",
+    "input": {
+      "session": "valid",
+      "owner": "foreign",
+      "reviewerClaim": false
+    },
+    "expected": {
+      "http": 404,
+      "writes": 0
+    }
+  },
+  {
+    "id": "D00-F07-C04",
+    "input": {
+      "session": "valid",
+      "owner": "same",
+      "reviewerClaim": true
+    },
+    "expected": {
+      "http": 403,
+      "writes": 0
+    }
+  }
+]

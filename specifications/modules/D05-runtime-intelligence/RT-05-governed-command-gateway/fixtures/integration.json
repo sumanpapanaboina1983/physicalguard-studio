@@ -1,0 +1,8 @@
+{
+  "feature": "RT-05",
+  "setup": "Stub one successful simulated send, lose the acknowledgment and repeat the identical command ID. Later deliver the matching acknowledgment twice.",
+  "expected": "One outbound send. State remains unconfirmed until acknowledgment. Confirmation of physical effect still requires a separate observed event.",
+  "additionalFault": "Interrupt the acknowledgment after the simulated receiver commits. Retry the same request and confirm the receiver sees one command only",
+  "independentReview": "Compare transport spy and observed robot motion with the command log",
+  "status": "planned"
+}

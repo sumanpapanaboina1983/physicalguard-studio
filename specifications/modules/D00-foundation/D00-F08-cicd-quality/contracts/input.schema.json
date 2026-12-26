@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D00-F08 operation input",
+  "type": "object",
+  "properties": {
+    "commit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lockHash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "suites": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Suite"
+      }
+    }
+  },
+  "required": [
+    "commit",
+    "lockHash",
+    "suites"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Suite": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Finding"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "snapshot",
+        "complete",
+        "results"
+      ],
+      "additionalProperties": false
+    },
+    "Finding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "outcome",
+        "sourceRefs"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

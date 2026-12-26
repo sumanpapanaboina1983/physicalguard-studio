@@ -1,0 +1,8 @@
+{
+  "feature": "PG-26",
+  "setup": "Run branches X and Y with seed 17 and separate stores. Terminate X after tick 30, leaving Y active.",
+  "expected": "Compare Y to an isolated reference run. X remains incomplete and cannot release Y’s lease. Cleanup leaves zero workers.",
+  "additionalFault": "Run the same inputs serially and with concurrent workers, force reverse completion order and terminate one branch midway",
+  "independentReview": "Compare categorical outcomes and peak worker counts with serial control",
+  "status": "planned"
+}

@@ -1,0 +1,18 @@
+{
+  "PG-02.3-C01": {
+    "outcome": "forked",
+    "created": 1
+  },
+  "PG-02.3-C02": {
+    "outcome": "conflict",
+    "created": 0
+  },
+  "PG-02.3-C03": {
+    "outcome": "replay",
+    "created": 0
+  },
+  "PG-02.3-C04": {
+    "outcome": "forked",
+    "created": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RT-02 successful operation output",
+  "type": "object",
+  "properties": {
+    "offsetM": {
+      "type": "number"
+    },
+    "closestSegment": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "offsetM",
+    "closestSegment"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,14 @@
+{
+  "PG-05.2-C01": {
+    "state": "bounded"
+  },
+  "PG-05.2-C02": {
+    "state": "untested"
+  },
+  "PG-05.2-C03": {
+    "state": "contradicted"
+  },
+  "PG-05.2-C04": {
+    "state": "unusable"
+  }
+}

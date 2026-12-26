@@ -1,0 +1,5 @@
+/* The 2D fallback labels collided with the welcome copy on larger viewports. */
+@media (min-width: 901px) {
+  .wel .stage:has(.plan2d) { left: 47%; }
+  .wel .stage:has(.plan2d) + .shade { background: none; }
+}

@@ -1,0 +1,22 @@
+{
+  "PG-22-C01": {
+    "saved": true,
+    "reason": "clear"
+  },
+  "PG-22-C02": {
+    "saved": false,
+    "reason": "width"
+  },
+  "PG-22-C03": {
+    "saved": false,
+    "reason": "width"
+  },
+  "PG-22-C04": {
+    "saved": false,
+    "reason": "bounds"
+  },
+  "PG-22-C05": {
+    "saved": false,
+    "reason": "asset"
+  }
+}

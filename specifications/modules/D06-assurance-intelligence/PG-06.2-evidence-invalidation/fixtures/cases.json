@@ -1,0 +1,46 @@
+[
+  {
+    "id": "PG-06.2-C01",
+    "input": {
+      "exists": true,
+      "impacted": false,
+      "compatible": true
+    },
+    "expected": {
+      "disposition": "reusable"
+    }
+  },
+  {
+    "id": "PG-06.2-C02",
+    "input": {
+      "exists": true,
+      "impacted": true,
+      "compatible": true
+    },
+    "expected": {
+      "disposition": "stale"
+    }
+  },
+  {
+    "id": "PG-06.2-C03",
+    "input": {
+      "exists": false,
+      "impacted": false,
+      "compatible": true
+    },
+    "expected": {
+      "disposition": "missing"
+    }
+  },
+  {
+    "id": "PG-06.2-C04",
+    "input": {
+      "exists": true,
+      "impacted": false,
+      "compatible": false
+    },
+    "expected": {
+      "disposition": "incompatible"
+    }
+  }
+]

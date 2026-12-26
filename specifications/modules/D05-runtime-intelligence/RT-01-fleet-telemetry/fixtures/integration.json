@@ -1,0 +1,8 @@
+{
+  "feature": "RT-01",
+  "setup": "Deliver Atlas samples 10, 12, 11, 12 with interleaved Relay sample 3. Reconnect with a new stream epoch.",
+  "expected": "Latest Atlas stays 12 before reconnection. Gap requires reconciliation. Relay remains 3. Require a fresh snapshot before trusting the new epoch.",
+  "additionalFault": "Shuffle two robot streams with duplicate packets, a missing index and a fresh epoch. Compare active marker sequence to the per-stream reference",
+  "independentReview": "Compare reduced positions with per-robot source streams including duplicates",
+  "status": "planned"
+}

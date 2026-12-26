@@ -1,0 +1,9 @@
+{
+  "compilerOptions":{
+    "target":"ES2023","module":"NodeNext","moduleResolution":"NodeNext","lib":["ES2023","DOM","DOM.Iterable"],
+    "strict":true,"noUncheckedIndexedAccess":true,"exactOptionalPropertyTypes":true,"allowImportingTsExtensions":true,
+    "verbatimModuleSyntax":true,"erasableSyntaxOnly":true,"isolatedModules":true,"noEmit":true,"skipLibCheck":true,
+    "types":["node"],"forceConsistentCasingInFileNames":true
+  },
+  "include":["apps/api/src/**/*.ts","apps/bridge/**/*.ts","packages/*/src/**/*.ts","adapters/*/src/**/*.ts","tests/**/*.ts","infrastructure/**/*.ts"]
+}

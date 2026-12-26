@@ -1,0 +1,54 @@
+{
+  "source": "Independent analytic free motion and proposed contact tolerances. No engine measurements.",
+  "seedSet": [
+    17,
+    42,
+    73
+  ],
+  "repeats": 3,
+  "stepMs": 20,
+  "scenes": [
+    {
+      "name": "free-slide",
+      "initialVelocityMps": 0.5,
+      "expected": [
+        {
+          "tick": 0,
+          "xM": 0.0
+        },
+        {
+          "tick": 25,
+          "xM": 0.25
+        },
+        {
+          "tick": 50,
+          "xM": 0.5
+        },
+        {
+          "tick": 75,
+          "xM": 0.75
+        },
+        {
+          "tick": 100,
+          "xM": 1.0
+        }
+      ],
+      "absoluteToleranceM": 0.001
+    },
+    {
+      "name": "stop-contact",
+      "nearFaceM": 0.55,
+      "halfWidthM": 0.05,
+      "initialVelocityMps": 0.5,
+      "expectedFirstContactMs": 1000,
+      "timeToleranceMs": 40,
+      "expectedFinalCenterM": 0.5,
+      "absoluteToleranceM": 0.01
+    }
+  ],
+  "cancel": {
+    "tick": 37,
+    "timeMs": 740,
+    "verdict": "inconclusive"
+  }
+}

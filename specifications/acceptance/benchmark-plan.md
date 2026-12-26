@@ -1,0 +1,3 @@
+# Benchmark Plan
+
+Freeze scope, graph, scenario definitions, policy, engine, evaluator, inputs and seed. Label affected IDs independently. Run every catalog entry without selector filtering, then the selected subset. Separate simulator and rule-only cases. Record F full and S selected, missed labeled IDs, missed full failures, mismatched common results, decision agreement, reusable evidence correctness and mandatory invariants. Reduction is (F−S)/F when F is positive. Missing reference, missed affected case, mismatch or unknown coverage blocks a claim of savings. Inject one omission to test the harness. Record median/range of repeated wall time and keep raw IDs. See packages/experiments/compare.mjs for a small comparison utility, not a real benchmark.

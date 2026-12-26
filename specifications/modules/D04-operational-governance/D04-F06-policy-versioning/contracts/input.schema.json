@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D04-F06 operation input",
+  "type": "object",
+  "properties": {
+    "draftId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expectedHead": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "draftId",
+    "expectedHead",
+    "reason"
+  ],
+  "additionalProperties": false
+}

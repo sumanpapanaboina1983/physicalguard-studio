@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D00-F09 operation input",
+  "type": "object",
+  "properties": {
+    "service": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "consumed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "period": {
+      "type": "string",
+      "minLength": 1
+    },
+    "units": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "service",
+    "plan",
+    "limit",
+    "consumed",
+    "period",
+    "units",
+    "requestId"
+  ],
+  "additionalProperties": false
+}

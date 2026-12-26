@@ -1,0 +1,8 @@
+{
+  "feature": "PG-06.4",
+  "setup": "Use identical camera fingerprints at expiry minus 1 ms and at expiry. Repeat with missing fingerprint and a valid earlier timestamp.",
+  "expected": "Only the first is applicable. Provide independent expiry and identity reasons and keep the original passed result visible in all three cases.",
+  "additionalFault": "Change a controller irrelevant to the camera test and then change the camera itself. Compare both answers to a manually enumerated dependency set",
+  "independentReview": "Hand-label a cross-product of same, changed, missing and expired dimensions",
+  "status": "planned"
+}

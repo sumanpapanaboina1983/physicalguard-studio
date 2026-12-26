@@ -1,0 +1,18 @@
+{
+  "PG-18.2-C01": {
+    "publish": true,
+    "reason": "clear"
+  },
+  "PG-18.2-C02": {
+    "publish": false,
+    "reason": "startup"
+  },
+  "PG-18.2-C03": {
+    "publish": false,
+    "reason": "licenses"
+  },
+  "PG-18.2-C04": {
+    "publish": false,
+    "reason": "private"
+  }
+}

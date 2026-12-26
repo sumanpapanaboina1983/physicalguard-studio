@@ -1,0 +1,7 @@
+# Contest requirements and local proof
+
+Reviewed 2026-12-25 against the [official competition overview and rules](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas?tab=rules) and [AWS agent setup guide](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.html). Recheck the live terms and form before publishing. The organizer decides eligibility. Billing country, card location and successful console access alone cannot confirm eligibility.
+
+The overview calls for actual Amplify skill installation and use, a public working application built under the Amplify free tier, GitHub source and README, an original entry, a video shorter than three minutes, an article of at least 500 words and a single category. The article should explain the user problem, build, insight, tip, lessons, potential improvements and measured cost. The original [rules summary](official-rules-reference.md) records additional terms. Review those details on the live rules tab, including publication, disclosures, team, rights and judging access.
+
+D00-F01 records conditions, D00-F02 preserves tool proof and D00-F05 verifies the actual hosted architecture. PG-17.3 measures cost. PG-18.1–PG-18.4 close deployment, reproduction, proof and submission. Human review stays separate from local structural checks. No event registration, proof, skill invocation, account verification, deployment or submission is attested here.

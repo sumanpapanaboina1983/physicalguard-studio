@@ -1,0 +1,24 @@
+{
+  "changeId": "changeId-17",
+  "reverseIndex": [
+    {
+      "from": "AS-04",
+      "to": "RT-2",
+      "kind": "dependency"
+    }
+  ],
+  "priorAssessment": {
+    "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "status": "held",
+    "reasons": [
+      {
+        "code": "PROOF_MISSING",
+        "subject": "subject-17",
+        "message": "A referenced observation is missing"
+      }
+    ],
+    "evidenceRefs": [
+      "exampleRef-17"
+    ]
+  }
+}

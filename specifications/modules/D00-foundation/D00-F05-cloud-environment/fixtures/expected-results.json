@@ -1,0 +1,17 @@
+{
+  "D00-F05-C01": {
+    "state": "previewReady"
+  },
+  "D00-F05-C02": {
+    "state": "quotaBlocked"
+  },
+  "D00-F05-C03": {
+    "state": "unreachable"
+  },
+  "D00-F05-C04": {
+    "state": "staticOnly"
+  },
+  "D00-F05-C05": {
+    "state": "wrongBuild"
+  }
+}

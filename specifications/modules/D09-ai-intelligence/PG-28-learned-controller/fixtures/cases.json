@@ -1,0 +1,54 @@
+[
+  {
+    "id": "PG-28-C01",
+    "input": {
+      "licensed": true,
+      "expectedWidth": 4,
+      "actualWidth": 4,
+      "finite": true
+    },
+    "expected": {
+      "load": true,
+      "proposal": true
+    }
+  },
+  {
+    "id": "PG-28-C02",
+    "input": {
+      "licensed": false,
+      "expectedWidth": 4,
+      "actualWidth": 4,
+      "finite": true
+    },
+    "expected": {
+      "load": false,
+      "proposal": false
+    }
+  },
+  {
+    "id": "PG-28-C03",
+    "input": {
+      "licensed": true,
+      "expectedWidth": 4,
+      "actualWidth": 3,
+      "finite": true
+    },
+    "expected": {
+      "load": false,
+      "proposal": false
+    }
+  },
+  {
+    "id": "PG-28-C04",
+    "input": {
+      "licensed": true,
+      "expectedWidth": 4,
+      "actualWidth": 4,
+      "finite": false
+    },
+    "expected": {
+      "load": true,
+      "proposal": false
+    }
+  }
+]

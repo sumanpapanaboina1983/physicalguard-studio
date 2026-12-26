@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-03.1 conformance case",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "declared": {
+          "type": "boolean"
+        },
+        "observed": {
+          "type": "boolean"
+        },
+        "permission": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "declared",
+        "observed",
+        "permission"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "basis": {
+          "type": "string"
+        },
+        "mayAct": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "basis",
+        "mayAct"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "input",
+    "expected"
+  ],
+  "additionalProperties": false
+}

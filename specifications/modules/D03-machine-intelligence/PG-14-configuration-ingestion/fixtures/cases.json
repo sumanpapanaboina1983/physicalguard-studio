@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PG-14-C01",
+    "input": {
+      "seen": false,
+      "sameDigest": true,
+      "currentBase": true
+    },
+    "expected": {
+      "action": "create",
+      "newCandidates": 1
+    }
+  },
+  {
+    "id": "PG-14-C02",
+    "input": {
+      "seen": true,
+      "sameDigest": true,
+      "currentBase": false
+    },
+    "expected": {
+      "action": "replay",
+      "newCandidates": 0
+    }
+  },
+  {
+    "id": "PG-14-C03",
+    "input": {
+      "seen": true,
+      "sameDigest": false,
+      "currentBase": true
+    },
+    "expected": {
+      "action": "quarantine",
+      "newCandidates": 0
+    }
+  },
+  {
+    "id": "PG-14-C04",
+    "input": {
+      "seen": false,
+      "sameDigest": true,
+      "currentBase": false
+    },
+    "expected": {
+      "action": "stale",
+      "newCandidates": 0
+    }
+  }
+]

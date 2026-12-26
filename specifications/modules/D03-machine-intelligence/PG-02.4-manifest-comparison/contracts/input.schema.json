@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PG-02.4 operation input",
+  "type": "object",
+  "properties": {
+    "baseRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidateRef": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "baseRef",
+    "candidateRef"
+  ],
+  "additionalProperties": false
+}

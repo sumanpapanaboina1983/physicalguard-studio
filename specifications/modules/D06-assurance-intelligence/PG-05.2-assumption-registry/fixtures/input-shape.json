@@ -1,0 +1,11 @@
+{
+  "id": "item-17",
+  "version": "1",
+  "kind": "dependency",
+  "owner": "owner-17",
+  "scope": "A-standard",
+  "predicate": "predicate-17",
+  "refs": [
+    "exampleRef-17"
+  ]
+}

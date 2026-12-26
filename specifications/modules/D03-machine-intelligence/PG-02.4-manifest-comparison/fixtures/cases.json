@@ -1,0 +1,57 @@
+[
+  {
+    "id": "PG-02.4-C01",
+    "input": {
+      "oldVersion": "3.8.1",
+      "newVersion": "4.2.0"
+    },
+    "expected": {
+      "category": "changed",
+      "count": 1
+    }
+  },
+  {
+    "id": "PG-02.4-C02",
+    "input": {
+      "oldVersion": "3.8.1",
+      "newVersion": "3.8.1"
+    },
+    "expected": {
+      "category": "unchanged",
+      "count": 0
+    }
+  },
+  {
+    "id": "PG-02.4-C03",
+    "input": {
+      "oldVersion": "absent",
+      "newVersion": "4.2.0"
+    },
+    "expected": {
+      "category": "added",
+      "count": 1
+    }
+  },
+  {
+    "id": "PG-02.4-C04",
+    "input": {
+      "oldVersion": "3.8.1",
+      "newVersion": "absent"
+    },
+    "expected": {
+      "category": "removed",
+      "count": 1
+    }
+  },
+  {
+    "id": "PG-02.4-C05",
+    "input": {
+      "oldVersion": "unknown",
+      "newVersion": "4.2.0"
+    },
+    "expected": {
+      "category": "unknown",
+      "count": 1
+    }
+  }
+]

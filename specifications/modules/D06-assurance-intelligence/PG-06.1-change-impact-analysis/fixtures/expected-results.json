@@ -1,0 +1,22 @@
+{
+  "PG-06.1-C01": {
+    "includeRT2": true,
+    "broad": false,
+    "cameraImpacted": false
+  },
+  "PG-06.1-C02": {
+    "includeRT2": false,
+    "broad": false,
+    "cameraImpacted": false
+  },
+  "PG-06.1-C03": {
+    "includeRT2": true,
+    "broad": true,
+    "cameraImpacted": false
+  },
+  "PG-06.1-C04": {
+    "includeRT2": true,
+    "broad": false,
+    "cameraImpacted": true
+  }
+}

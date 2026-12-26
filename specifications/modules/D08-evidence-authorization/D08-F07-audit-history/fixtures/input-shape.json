@@ -1,0 +1,8 @@
+{
+  "transaction": "transaction-17",
+  "actor": "demo-reviewer",
+  "subject": "subject-17",
+  "kind": "dependency",
+  "reason": "review requested",
+  "correlationId": "correlationId-17"
+}

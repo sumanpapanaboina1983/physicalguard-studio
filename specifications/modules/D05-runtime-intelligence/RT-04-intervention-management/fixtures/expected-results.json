@@ -1,0 +1,18 @@
+{
+  "RT-04-C01": {
+    "decision": "approved",
+    "dispatchable": true
+  },
+  "RT-04-C02": {
+    "decision": "expired",
+    "dispatchable": false
+  },
+  "RT-04-C03": {
+    "decision": "rejected",
+    "dispatchable": false
+  },
+  "RT-04-C04": {
+    "decision": "forbidden",
+    "dispatchable": false
+  }
+}

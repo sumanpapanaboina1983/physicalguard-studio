@@ -1,0 +1,18 @@
+{
+  "PG-08.2-C01": {
+    "status": "passed",
+    "incomplete": 0
+  },
+  "PG-08.2-C02": {
+    "status": "failed",
+    "incomplete": 0
+  },
+  "PG-08.2-C03": {
+    "status": "incomplete",
+    "incomplete": 1
+  },
+  "PG-08.2-C04": {
+    "status": "incomplete",
+    "incomplete": 2
+  }
+}

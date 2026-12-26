@@ -1,0 +1,15 @@
+{
+  "affected": [
+    "exampleRef-17"
+  ],
+  "unknown": [
+    "exampleRef-17"
+  ],
+  "paths": [
+    {
+      "from": "AS-04",
+      "to": "RT-2",
+      "kind": "dependency"
+    }
+  ]
+}

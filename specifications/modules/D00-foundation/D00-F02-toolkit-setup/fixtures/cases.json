@@ -1,0 +1,67 @@
+[
+  {
+    "id": "D00-F02-C01",
+    "input": {
+      "installed": true,
+      "invoked": true,
+      "sameCommit": true,
+      "redacted": true
+    },
+    "expected": {
+      "proof": "linked",
+      "reason": "clear"
+    }
+  },
+  {
+    "id": "D00-F02-C02",
+    "input": {
+      "installed": true,
+      "invoked": false,
+      "sameCommit": true,
+      "redacted": true
+    },
+    "expected": {
+      "proof": "incomplete",
+      "reason": "unused"
+    }
+  },
+  {
+    "id": "D00-F02-C03",
+    "input": {
+      "installed": false,
+      "invoked": true,
+      "sameCommit": true,
+      "redacted": true
+    },
+    "expected": {
+      "proof": "incomplete",
+      "reason": "install"
+    }
+  },
+  {
+    "id": "D00-F02-C04",
+    "input": {
+      "installed": true,
+      "invoked": true,
+      "sameCommit": false,
+      "redacted": true
+    },
+    "expected": {
+      "proof": "incomplete",
+      "reason": "revision"
+    }
+  },
+  {
+    "id": "D00-F02-C05",
+    "input": {
+      "installed": true,
+      "invoked": true,
+      "sameCommit": true,
+      "redacted": false
+    },
+    "expected": {
+      "proof": "rejected",
+      "reason": "sensitive"
+    }
+  }
+]

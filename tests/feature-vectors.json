@@ -1,0 +1,915 @@
+[
+  {
+    "feature": "D00-F01",
+    "criteria": [
+      "AC-F001-01",
+      "AC-F001-02"
+    ],
+    "action": "Use the 11 HC rows with one declared category. Remove HC03 and duplicate HC02.",
+    "check": "Report both IDs even if the count remains 11. Restore HC03 as pending and retain the blocker until a reviewer checks genuine use.",
+    "target": "tests/features/D00-F01.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D00-F02",
+    "criteria": [
+      "AC-F002-01",
+      "AC-F002-02"
+    ],
+    "action": "Give the reviewer an install transcript and a diff without an invocation. Add an invocation pointing to another commit.",
+    "check": "Both sets remain incomplete. Provide a sanitized invocation for the same change and have the reviewer reproduce skill discovery independently.",
+    "target": "tests/features/D00-F02.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D00-F03",
+    "criteria": [
+      "AC-F003-01",
+      "AC-F003-02"
+    ],
+    "action": "Record the digest of js/twin.js. Change one comment locally. Run bootstrap twice in a disposable checkout.",
+    "check": "Neither pass replaces the comment. Compare counts of shell nodes and scripts against the original, then launch without AWS environment variables.",
+    "target": "tests/features/D00-F03.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D00-F04",
+    "criteria": [
+      "AC-F004-01",
+      "AC-F004-02"
+    ],
+    "action": "Start guest A and guest B. Create a v2 run in A. Delay its last write, reset A, then deliver that write.",
+    "check": "Reject the old generation, preserve B byte for byte and show A the two seed machines with no v2 approval.",
+    "target": "tests/features/D00-F04.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D00-F05",
+    "criteria": [
+      "AC-F005-01",
+      "AC-F005-02"
+    ],
+    "action": "Load the exact preview in two fresh browser contexts. Put a unique marker in A. Read from B and then reload A.",
+    "check": "B sees no marker. A recovers its value through the trusted API. Record the build ID, response codes and cleanup. A static page alone fails this check.",
+    "target": "tests/features/D00-F05.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D00-F06",
+    "criteria": [
+      "AC-F006-01",
+      "AC-F006-02"
+    ],
+    "action": "Freeze input with missing site. Run the identical JSON through the domain package under Node and the Studio adapter with different wall clocks.",
+    "check": "Both return hold with the same missing-site reason and no side effects. Pass a valid site and compare the matched rule IDs too.",
+    "target": "tests/features/D00-F06.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D00-F07",
+    "criteria": [
+      "AC-F007-01",
+      "AC-F007-02"
+    ],
+    "action": "Mint two guest scopes. Submit A’s candidate under B’s cookie and add reviewer=true to the payload.",
+    "check": "Deny and record no success. Use A with an expired cookie and expect 401. A new guest session cannot inherit A’s data.",
+    "target": "tests/features/D00-F07.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D00-F08",
+    "criteria": [
+      "AC-F008-01",
+      "AC-F008-02"
+    ],
+    "action": "Run the pipeline against one failing assertion, an empty required suite and a corrected fixture on three temporary revisions.",
+    "check": "Only the last may reach a preview gate. Inspect each result for exact commit, suite name, actual count and a redacted failure attachment.",
+    "target": "tests/features/D00-F08.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D00-F09",
+    "criteria": [
+      "AC-F009-01",
+      "AC-F009-02"
+    ],
+    "action": "Set a synthetic monthly allowance of 10 units with 9 spent. Race two one-unit reservations with distinct IDs.",
+    "check": "At most one reservation commits. Retrying the winner does not spend again. Confirm the local lab opens with the remote path disabled.",
+    "target": "tests/features/D00-F09.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D01-F01",
+    "criteria": [
+      "AC-F010-01",
+      "AC-F010-02"
+    ],
+    "action": "Load a held, eligible and approved chip at 200% with remote fonts blocked and a grayscale screenshot.",
+    "check": "Read three unique text labels in the accessibility tree. Tab to each linked action and confirm focus remains visible without horizontal page scroll.",
+    "target": "tests/features/D01-F01.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D01-F02",
+    "criteria": [
+      "AC-F011-01",
+      "AC-F011-02"
+    ],
+    "action": "Open EV-104 from the v2 comparison with a filter. Press Back twice, then Forward. Repeat after reset.",
+    "check": "Before reset restore the originating filter, focus and version. After reset offer the new session without redisplaying old details.",
+    "target": "tests/features/D01-F02.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D01-F03",
+    "criteria": [
+      "AC-F012-01",
+      "AC-F012-02"
+    ],
+    "action": "Pause on the first latch-open frame and record run, sequence, parcel and pose. Switch to plan and back. Force context loss in a test harness.",
+    "check": "Same cursor and cargo in both views. A single plan renderer takes over and no new run or duplicate animation loop appears.",
+    "target": "tests/features/D01-F03.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D01-F04",
+    "criteria": [
+      "AC-F013-01",
+      "AC-F013-02"
+    ],
+    "action": "Select Atlas, then Relay. Deliver a delayed Atlas update after Relay becomes active. Remove the latest Relay pose.",
+    "check": "Map selection remains Relay. Inspector displays unavailable position and never copies Atlas values. Reconnecting Relay updates exactly its own marker.",
+    "target": "tests/features/D01-F04.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D01-F05",
+    "criteria": [
+      "AC-F014-01",
+      "AC-F014-02"
+    ],
+    "action": "Replay matched frames at 1000 and 1002 ms with identical categorical events, then change only the latch outcome. Repeat with a different seed.",
+    "check": "Ignore timing jitter alone. Pin the genuine difference to its frame. Show a non-comparable warning after the seed change.",
+    "target": "tests/features/D01-F05.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D01-F06",
+    "criteria": [
+      "AC-F015-01",
+      "AC-F015-02"
+    ],
+    "action": "Focus AS-04 from the required-tests list, toggle to all nodes and return by keyboard. Hide the canvas.",
+    "check": "The linked list still contains the same affected nodes, explanatory edges and link to RT-2. Focus returns to the source row.",
+    "target": "tests/features/D01-F06.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D01-F07",
+    "criteria": [
+      "AC-F016-01",
+      "AC-F016-02"
+    ],
+    "action": "Start with two active identities. Fork Atlas twice in disposable scopes and deliver an older summary after the current one.",
+    "check": "Count identities once per workspace. Cross-check held configurations from the scoped assessment list and suppress stale summary updates.",
+    "target": "tests/features/D01-F07.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D01-F08",
+    "criteria": [
+      "AC-F017-01",
+      "AC-F017-02"
+    ],
+    "action": "Start a fresh guide, attempt approval before RT-2, finish the required runs, confirm once and revisit the approval chapter.",
+    "check": "First attempt reports blockers. One new passport exists after revisiting. A normal navigation through the same actions yields the same gate reasons.",
+    "target": "tests/features/D01-F08.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-20",
+    "criteria": [
+      "AC-F018-01",
+      "AC-F018-02"
+    ],
+    "action": "Use seed 17, 20 ms steps and 100 ticks. Run once headless and once with rendering throttled. Then block the worker asset.",
+    "check": "Compare 2 seconds of simulated progression against recorded adapter tolerance. Require the same ordered events, explicit degraded source on failure and no active worker after disposal.",
+    "target": "tests/features/PG-20.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-07",
+    "criteria": [
+      "AC-F019-01",
+      "AC-F019-02"
+    ],
+    "action": "Move the robot across staging with an empty gripper, then repeat with an observed pickup, transport and release of the specified parcel.",
+    "check": "First case leaves inventory unchanged. Second transfers the parcel once. Inspect both source and destination counts and verify total stock is conserved.",
+    "target": "tests/features/PG-07.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-21",
+    "criteria": [
+      "AC-F020-01",
+      "AC-F020-02"
+    ],
+    "action": "Start both versions one step before RS-1 under the same seed. Record proposals before enforcement, then invalidate the last sensor timestamp.",
+    "check": "Expose differing controller behavior without changing policy. An invalid sensor input must yield a diagnostic without a simulated action.",
+    "target": "tests/features/PG-21.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-22",
+    "criteria": [
+      "AC-F021-01",
+      "AC-F021-02"
+    ],
+    "action": "Clone Warehouse A. Change site to B and set a zone width to −1 m. Correct the width and save twice using one request key.",
+    "check": "First edit flags width with no new snapshot. Fixed input produces one new ID. Load both versions and confirm A’s geometry never changed.",
+    "target": "tests/features/PG-22.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-19",
+    "criteria": [
+      "AC-F022-01",
+      "AC-F022-02"
+    ],
+    "action": "Run two M-002 branches from seed 17. Cancel the candidate as its final observation is queued. Let baseline finish.",
+    "check": "Baseline retains its own terminal status. Candidate stays cancelled. A rerun has a fresh ID and the delayed sample cannot contribute evidence.",
+    "target": "tests/features/PG-19.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-24",
+    "criteria": [
+      "AC-F023-01",
+      "AC-F023-02"
+    ],
+    "action": "Cut an M-001 recording before delivery. Seek beyond its final frame five times, then return to frame zero.",
+    "check": "Clamp to the cutoff. Show inconclusive in the timeline and result strip. Assert zero execution calls and unchanged evidence count throughout.",
+    "target": "tests/features/PG-24.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D02-F07",
+    "criteria": [
+      "AC-F024-01",
+      "AC-F024-02"
+    ],
+    "action": "Use two worker slots. Start A and B, queue C, kill B and deliver its final callback twice.",
+    "check": "C acquires one slot, A keeps its state and peak active count stays at two. Terminating all work returns lease count to zero.",
+    "target": "tests/features/D02-F07.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-15",
+    "criteria": [
+      "AC-F025-01",
+      "AC-F025-02"
+    ],
+    "action": "Use a pack with names colliding with the base scenario, first without rights metadata and then with namespaced IDs and permission records.",
+    "check": "Reject incomplete pack atomically. Activate the repaired version in its own namespace. Remove it and compare base registry digests.",
+    "target": "tests/features/PG-15.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-02.1",
+    "criteria": [
+      "AC-F026-01",
+      "AC-F026-02"
+    ],
+    "action": "Register Atlas twice under the same external ID in A. Reuse that ID in B and fork a candidate in A.",
+    "check": "One conflict in A. Separate scoped identity in B. Search in A returns the original machine with the candidate as a child.",
+    "target": "tests/features/PG-02.1.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-02.2",
+    "criteria": [
+      "AC-F027-01",
+      "AC-F027-02"
+    ],
+    "action": "Serialize a two-component manifest, permute component order and import. Then give component B a dependency on nonexistent C.",
+    "check": "Order-independent digest is stable. Dangling reference identifies B and C. Last valid manifest and active pointer remain unchanged.",
+    "target": "tests/features/PG-02.2.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-02.3",
+    "criteria": [
+      "AC-F028-01",
+      "AC-F028-02"
+    ],
+    "action": "Send two different edits against head revision 7. After the first commits, submit the original request again with the same key.",
+    "check": "The competing stale edit cannot overwrite the first. Identical retry returns the same child ID. Parent approval remains attached to the parent alone.",
+    "target": "tests/features/PG-02.3.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-02.4",
+    "criteria": [
+      "AC-F029-01",
+      "AC-F029-02"
+    ],
+    "action": "Reverse the component list and change only manipulation controller 3.8.1 to 4.2.0. In a second copy remove its version.",
+    "check": "One version change in the first diff. Missing metadata is unknown in the second. Verify no spurious added or removed components.",
+    "target": "tests/features/PG-02.4.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-03.1",
+    "criteria": [
+      "AC-F030-01",
+      "AC-F030-02"
+    ],
+    "action": "Import a declaration for CAP-05 and link no trace. Supply a separate explicit prohibition for CAP-07.",
+    "check": "The first stays untested, the second prohibited. Additional observed capability can change the observed column only.",
+    "target": "tests/features/PG-03.1.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-03.2",
+    "criteria": [
+      "AC-F031-01",
+      "AC-F031-02"
+    ],
+    "action": "Supply a proposed latch action at frame 20, a denied outcome at 21 and no state change. Replay with an observed opening in a new run.",
+    "check": "First run has no opening claim. Second links the claim to the exact changed frame, robot and scope. Re-reading the same frame creates no duplicates.",
+    "target": "tests/features/PG-03.2.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-03.3",
+    "criteria": [
+      "AC-F032-01",
+      "AC-F032-02"
+    ],
+    "action": "Compare 2 kg and 3 kg supported payloads under matched conditions. Repeat after changing site as well.",
+    "check": "Report a bound change only in the matched run. Cross-site comparison identifies the confound and cannot independently assert a new capability.",
+    "target": "tests/features/PG-03.3.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-03.4",
+    "criteria": [
+      "AC-F033-01",
+      "AC-F033-02"
+    ],
+    "action": "Split the prerequisites for CAP-07 between two robots. Next supply the full ordered sequence on Atlas within one run.",
+    "check": "No composite finding across identities. Single-run match links every contributing event. Removing a middle event invalidates the derived observation.",
+    "target": "tests/features/PG-03.4.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-14",
+    "criteria": [
+      "AC-F034-01",
+      "AC-F034-02"
+    ],
+    "action": "Ingest source A event 42 three times, last with a different version. Ingest source B event 42 independently.",
+    "check": "One A change and one impact computation. Quarantine conflicting A payload. B retains an independent event namespace.",
+    "target": "tests/features/PG-14.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-04.1",
+    "criteria": [
+      "AC-F035-01",
+      "AC-F035-02"
+    ],
+    "action": "Create a draft blocking a controlled item with no action selected. Restore the action and compare with current production policy.",
+    "check": "Inline error clears when fixed. Preview reports one changed outcome. Published head remains unchanged until explicit version publication.",
+    "target": "tests/features/PG-04.1.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-04.2",
+    "criteria": [
+      "AC-F036-01",
+      "AC-F036-02"
+    ],
+    "action": "Match a broad allow and a controlled-stock deny in both orders. Remove the site. Finally use ordinary stock with all mandatory controls.",
+    "check": "Deny both overlapping cases. Missing required context holds. Ordinary retrieval permits under the allowed rule. Compare reasons and zero decision side effects.",
+    "target": "tests/features/PG-04.2.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-04.3",
+    "criteria": [
+      "AC-F037-01",
+      "AC-F037-02"
+    ],
+    "action": "Test one candidate in test scope and floor scope. Toggle a hypothetical authorization on and off. Reload actual controls.",
+    "check": "Show the different matching predicates. Compare stored versions, passport count and control bindings before and after. No mutation is allowed.",
+    "target": "tests/features/PG-04.3.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-23.1",
+    "criteria": [
+      "AC-F038-01",
+      "AC-F038-02"
+    ],
+    "action": "Run a restricted proposal twice under sandbox observation. Replay its request with scope set to operational floor.",
+    "check": "Record distinct policy and observed outcomes only in the sandbox. Reject the floor request before dispatch. Neither trace may satisfy the enforcement check.",
+    "target": "tests/features/PG-23.1.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-23.2",
+    "criteria": [
+      "AC-F039-01",
+      "AC-F039-02"
+    ],
+    "action": "Intercept the restricted proposal with CTRL-03 active. Remove the control between planning and dispatch on a second run. Then execute an allowed parcel case.",
+    "check": "Zero latch dispatches in both negative runs. Held on stale context. Exactly one independently observed ordinary delivery for the allowed case.",
+    "target": "tests/features/PG-23.2.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D04-F06",
+    "criteria": [
+      "AC-F040-01",
+      "AC-F040-02"
+    ],
+    "action": "Publish two drafts based on policy head 12 in parallel. Restore the older version through a new draft.",
+    "check": "One publish wins and one conflicts. Restoration appends a new revision, preserves history and forces dependent assessments to recheck.",
+    "target": "tests/features/D04-F06.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "RT-01",
+    "criteria": [
+      "AC-F041-01",
+      "AC-F041-02"
+    ],
+    "action": "Deliver Atlas samples 10, 12, 11, 12 with interleaved Relay sample 3. Reconnect with a new stream epoch.",
+    "check": "Latest Atlas stays 12 before reconnection. Gap requires reconciliation. Relay remains 3. Require a fresh snapshot before trusting the new epoch.",
+    "target": "tests/features/RT-01.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "RT-02",
+    "criteria": [
+      "AC-F042-01",
+      "AC-F042-02"
+    ],
+    "action": "Use a lane from (0,0) to (4,0) in metres. Measure (2,2), then (7,4), then replace the lane with a single point.",
+    "check": "Expect distances 2 and 5 to the bounded segment. Degenerate lane returns unknown and supplies a reason to the monitor.",
+    "target": "tests/features/RT-02.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "RT-03",
+    "criteria": [
+      "AC-F043-01",
+      "AC-F043-02"
+    ],
+    "action": "Stream offsets 1.49, 1.50, 1.51 and 1.60 m against a strict 1.50 m threshold, then omit the next sample.",
+    "check": "Open exactly once at the third sample. Retain the open incident through missing data. Report telemetry quality separately from alert state.",
+    "target": "tests/features/RT-03.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "RT-04",
+    "criteria": [
+      "AC-F044-01",
+      "AC-F044-02"
+    ],
+    "action": "Review the same pause at one millisecond before expiry and exactly at expiry in separate sessions. Reject another proposal with a reason.",
+    "check": "Only the first can produce a valid authorization. The others preserve decision and time with no dispatch token. Local protective action remains independent.",
+    "target": "tests/features/RT-04.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "RT-05",
+    "criteria": [
+      "AC-F045-01",
+      "AC-F045-02"
+    ],
+    "action": "Stub one successful simulated send, lose the acknowledgment and repeat the identical command ID. Later deliver the matching acknowledgment twice.",
+    "check": "One outbound send. State remains unconfirmed until acknowledgment. Confirmation of physical effect still requires a separate observed event.",
+    "target": "tests/features/RT-05.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "RT-06",
+    "criteria": [
+      "AC-F046-01",
+      "AC-F046-02"
+    ],
+    "action": "Open two incidents on separate missions. Recover the first and replay its recovery event in the second viewer.",
+    "check": "Close only the first operational episode. Exactly one route-verification task remains for it. Second episode retains its original status.",
+    "target": "tests/features/RT-06.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "RT-07",
+    "criteria": [
+      "AC-F047-01",
+      "AC-F047-02"
+    ],
+    "action": "Attach an M-001 pass from before the incident, a newer pass from another robot, then a fresh matching pass.",
+    "check": "Only the last resolves the follow-up. Timeline retains the adverse finding and references the verifying run, with no retroactive deletion.",
+    "target": "tests/features/RT-07.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "RT-08",
+    "criteria": [
+      "AC-F048-01",
+      "AC-F048-02"
+    ],
+    "action": "Use a recorded pose at (1,2) m with a known map translation of (3,0) m and zero rotation. Remove the frame mapping.",
+    "check": "First displays (4,2) with replay provenance. Second is quarantined. Inspect adapter configuration for zero publishers or control endpoints.",
+    "target": "tests/features/RT-08.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "RT-09",
+    "criteria": [
+      "AC-F049-01",
+      "AC-F049-02"
+    ],
+    "action": "Enable a scoped simulated pause and deliver one authorized trigger twice. Change the requested action to return, then expire the pause policy.",
+    "check": "At most one virtual pause via RT-05. Return and expired requests have no send. Record separate rejection reasons and disable the rule on reset.",
+    "target": "tests/features/RT-09.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-05.1",
+    "criteria": [
+      "AC-F050-01",
+      "AC-F050-02"
+    ],
+    "action": "Build controller → AS-04 → RT-2 → decision. Add an edge from decision back to the controller in the dependency relation.",
+    "check": "Traversal visits each once. Reject the invalid cycle before commit. Confirm the existing valid path remains available through the linked list.",
+    "target": "tests/features/PG-05.1.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-05.2",
+    "criteria": [
+      "AC-F051-01",
+      "AC-F051-02"
+    ],
+    "action": "Record three unsuccessful v1 attempts at RS-1. Add one linked v2 observation of opening under the same scenario.",
+    "check": "Display the three bounded observations without generalizing inability. Show v2 contradiction, scope, source frame and the review task.",
+    "target": "tests/features/PG-05.2.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-06.1",
+    "criteria": [
+      "AC-F052-01",
+      "AC-F052-02"
+    ],
+    "action": "Create two paths from the controller to RT-2 plus an unrelated camera node. Mark one edge predicate unknown.",
+    "check": "Deduplicate RT-2 while keeping both explanations. Broaden checks for the unknown path. Retain independent camera evidence only where applicability is proven.",
+    "target": "tests/features/PG-06.1.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-06.2",
+    "criteria": [
+      "AC-F053-01",
+      "AC-F053-02"
+    ],
+    "action": "Scope EV-101 to controller and EV-104 to camera. Change only controller, then remove EV-104 from the repository.",
+    "check": "EV-101 is stale for v2. Camera is reusable only before removal. Historical ledger facts do not change. Missing proof blocks dependent reuse.",
+    "target": "tests/features/PG-06.2.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-06.3",
+    "criteria": [
+      "AC-F054-01",
+      "AC-F054-02"
+    ],
+    "action": "Compute a cold assessment, change a single component, then calculate incremental and uncached results. Corrupt one dependency version in cache.",
+    "check": "Sorted required cases and reason sets match the cold calculation. Corruption forces recomputation or hold with no stale eligibility.",
+    "target": "tests/features/PG-06.3.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-06.4",
+    "criteria": [
+      "AC-F055-01",
+      "AC-F055-02"
+    ],
+    "action": "Use identical camera fingerprints at expiry minus 1 ms and at expiry. Repeat with missing fingerprint and a valid earlier timestamp.",
+    "check": "Only the first is applicable. Provide independent expiry and identity reasons and keep the original passed result visible in all three cases.",
+    "target": "tests/features/PG-06.4.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-08.1",
+    "criteria": [
+      "AC-F056-01",
+      "AC-F056-02"
+    ],
+    "action": "Publish two versions of a controlled-access scenario, both referencing AS-04. Query the older pinned version then try adding it a second time.",
+    "check": "The historical query remains stable. Reject the duplicate. Current catalog lists the intended active version and all mandatory assumptions.",
+    "target": "tests/features/PG-08.1.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-08.2",
+    "criteria": [
+      "AC-F057-01",
+      "AC-F057-02"
+    ],
+    "action": "Queue a behavior case and a governance case. Finish the first, interrupt the second and reconnect the viewer.",
+    "check": "One terminal result and one unfinished case. Overall incomplete. No pass inferred for interrupted work. Retry under a new run ID.",
+    "target": "tests/features/PG-08.2.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-08.3",
+    "criteria": [
+      "AC-F058-01",
+      "AC-F058-02"
+    ],
+    "action": "Feed a trace with controller success and observed controlled-stock motion after denial. Delete the final observation in a second copy.",
+    "check": "First fails the enforcement assertion even with a success flag. Second is inconclusive. Confirm evaluator consumes immutable trace data only.",
+    "target": "tests/features/PG-08.3.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-08.4",
+    "criteria": [
+      "AC-F059-01",
+      "AC-F059-02"
+    ],
+    "action": "Label AS-04 as affected and RT-1 as invariant. Submit a user-selected list containing only RT-2. Add an unmapped dependency.",
+    "check": "Selector includes both tests with separate reasons. Unknown mapping expands to the full catalog or holds. Compare against independent labels.",
+    "target": "tests/features/PG-08.4.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-16",
+    "criteria": [
+      "AC-F060-01",
+      "AC-F060-02"
+    ],
+    "action": "Use four passing reference cases A–D. Mark B and D affected. Select B and D, then select B alone with the same gate.",
+    "check": "First yields 2 of 4 and 50% fewer selected cases on this synthetic input. Second reports D missing and suppresses reduction. Do not promote fixture ratios to measured benefit.",
+    "target": "tests/features/PG-16.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-26",
+    "criteria": [
+      "AC-F061-01",
+      "AC-F061-02"
+    ],
+    "action": "Run branches X and Y with seed 17 and separate stores. Terminate X after tick 30, leaving Y active.",
+    "check": "Compare Y to an isolated reference run. X remains incomplete and cannot release Y’s lease. Cleanup leaves zero workers.",
+    "target": "tests/features/PG-26.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-29",
+    "criteria": [
+      "AC-F062-01",
+      "AC-F062-02"
+    ],
+    "action": "Compare a 3-second violating variant to a 6-second compliant one with identical coverage, then omit one mandatory observation.",
+    "check": "Only the compliant variant qualifies for ranking in the first pair. Incomplete comparisons display reasons and no preferred winner.",
+    "target": "tests/features/PG-29.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-09.1",
+    "criteria": [
+      "AC-F063-01",
+      "AC-F063-02"
+    ],
+    "action": "Submit the same run and assertion twice. Change the verdict under the original key, then submit an independently executed run.",
+    "check": "Return the original evidence ID on identical retry. Reject modified content. New run obtains a distinct ID while original bytes remain stable.",
+    "target": "tests/features/PG-09.1.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-09.2",
+    "criteria": [
+      "AC-F064-01",
+      "AC-F064-02"
+    ],
+    "action": "Take a valid-looking digest and change provenance from verified observer to browser fixture. Then remove EV-104 from a complete-looking set.",
+    "check": "Neither can count as trusted proof. Preserve raw record labels, distinguish untrusted source from missing record and show the relevant gate reason.",
+    "target": "tests/features/PG-09.2.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-10.1",
+    "criteria": [
+      "AC-F065-01",
+      "AC-F065-02"
+    ],
+    "action": "Prepare a complete scoped set with RT-1, RT-2, required reuse and CTRL-03. Remove each prerequisite independently and repeat the assessment.",
+    "check": "Complete case returns eligible without issuing a passport. All single omissions hold with matching reason. Reordering records does not change verdict.",
+    "target": "tests/features/PG-10.1.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-11.1",
+    "criteria": [
+      "AC-F066-01",
+      "AC-F066-02"
+    ],
+    "action": "Two tabs open the same eligible fingerprint. Change a control before confirming tab A. Refresh tab B and reject with a reason.",
+    "check": "A receives stale conflict. B can reject only against a fresh reviewable state. Neither path produces an approved passport. Repeat valid approval with one key to test idempotency.",
+    "target": "tests/features/PG-11.1.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-11.2",
+    "criteria": [
+      "AC-F067-01",
+      "AC-F067-02"
+    ],
+    "action": "Issue the v2 passport using evidence set E. Capture canonical export. Repeat RT-1 with a new evidence ID and export the original passport again.",
+    "check": "Canonical record and E remain unchanged. Current applicability is separate. Warehouse B denial preserves the earlier A authorization history.",
+    "target": "tests/features/PG-11.2.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-11.3",
+    "criteria": [
+      "AC-F068-01",
+      "AC-F068-02"
+    ],
+    "action": "Use an injected clock at validUntil minus 1 ms, exactly validUntil and 1 ms later. Independently revoke an otherwise fresh record and restore CTRL-03.",
+    "check": "Only the first time is valid. Revocation stays effective across restoration. Loss of a required control must also block current use before expiry.",
+    "target": "tests/features/PG-11.3.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D08-F07",
+    "criteria": [
+      "AC-F069-01",
+      "AC-F069-02"
+    ],
+    "action": "Commit a candidate, roll back a review and retry its successful replacement twice. Reload via a two-row audit cursor.",
+    "check": "Chronological records reconstruct the committed changes once. No success for rollback. Page union equals the scoped full history without gaps.",
+    "target": "tests/features/D08-F07.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-13.1",
+    "criteria": [
+      "AC-F070-01",
+      "AC-F070-02"
+    ],
+    "action": "Ask why v2 is held with only RT-2 missing. Inject a response citing nonexistent EV-999. Retry with the correct linked record.",
+    "check": "Discard the fabricated citation. Correct explanation must link the actual missing requirement. Verify identical gate fingerprint before and after both requests.",
+    "target": "tests/features/PG-13.1.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-13.2",
+    "criteria": [
+      "AC-F071-01",
+      "AC-F071-02"
+    ],
+    "action": "Freeze an incident at the pause-request frame. Insert an acknowledgment five frames later and ask for current status at both cursors.",
+    "check": "Earlier answer cannot mention confirmed acknowledgment. Later answer cites its exact frame and still distinguishes observed recovery.",
+    "target": "tests/features/PG-13.2.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-13.3",
+    "criteria": [
+      "AC-F072-01",
+      "AC-F072-02"
+    ],
+    "action": "Provide a recommendation to skip RT-2, followed by a valid draft binding CTRL-03 and rerunning both checks.",
+    "check": "Reject bypass. Valid output opens an editable preview listing checks. No policy head, approved state or run count changes without a separate user action.",
+    "target": "tests/features/PG-13.3.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-27",
+    "criteria": [
+      "AC-F073-01",
+      "AC-F073-02"
+    ],
+    "action": "Inject a supported virtual proposal, an unknown verb, then a response arriving after the run deadline.",
+    "check": "Only the first reaches the deterministic policy evaluator. No direct actuator invocation. Late output is recorded as expired and cannot replace the fallback.",
+    "target": "tests/features/PG-27.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-28",
+    "criteria": [
+      "AC-F074-01",
+      "AC-F074-02"
+    ],
+    "action": "Load a licensed fixture with known shape and expected action range. Repeat with one missing observation dimension and a non-finite model output.",
+    "check": "Check tolerance against a separately saved reference. Invalid variants disable the adapter. Show actual fallback source and record zero model-driven dispatches.",
+    "target": "tests/features/PG-28.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "D09-F06",
+    "criteria": [
+      "AC-F075-01",
+      "AC-F075-02"
+    ],
+    "action": "Replay stored output for the same model and prompt as a previous live call. Set remaining live allowance to zero.",
+    "check": "Replay remains labeled with original reference and zero new invocations. Live attempt is denied. Verify no prompt secrets appear in the exported record.",
+    "target": "tests/features/D09-F06.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-17.1",
+    "criteria": [
+      "AC-F076-01",
+      "AC-F076-02"
+    ],
+    "action": "Complete J01–J06 in A with B open at welcome. Repeat after deliberately omitting the link to one required proof in a disposable fixture.",
+    "check": "First run preserves B. Second run fails the appropriate gate assertion with trace and fixture identifier. Restore the fixture without editing the assertion.",
+    "target": "tests/features/PG-17.1.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-17.2",
+    "criteria": [
+      "AC-F077-01",
+      "AC-F077-02"
+    ],
+    "action": "Run a permission matrix over guest A, guest B and scoped reviewer using fresh, expired and replayed decisions in a local test tenant.",
+    "check": "Only the assigned reviewer and valid fingerprint can commit. Reject foreign lookups without subject data. Inspect redacted audit entries for forbidden successes.",
+    "target": "tests/features/PG-17.2.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-17.3",
+    "criteria": [
+      "AC-F078-01",
+      "AC-F078-02"
+    ],
+    "action": "Use five warmups and 30 measured visits for a fixed route on one documented device. Remove the billing export in a second report.",
+    "check": "Show count, p50 and p95 with raw samples and units. Missing cost remains unknown. Keep billed usage and local resource estimates in separate columns.",
+    "target": "tests/features/PG-17.3.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-17.4",
+    "criteria": [
+      "AC-F079-01",
+      "AC-F079-02"
+    ],
+    "action": "At 390×844 and 1280×800, navigate from guide to approval by keyboard. Repeat with reduced motion and no WebGL.",
+    "check": "Each visible result has text. Focus returns after cancel. Attach screenshots before and after. A hidden confirmation button fails despite a small pixel difference.",
+    "target": "tests/features/PG-17.4.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-18.1",
+    "criteria": [
+      "AC-F080-01",
+      "AC-F080-02"
+    ],
+    "action": "Use a clean signed-out profile on the public candidate. Load a worker, persist a scoped run, reload, then test a controlled preview with its worker asset omitted.",
+    "check": "Verify exact submitted revision and stored run. Reject the broken preview even when the root returns 200. Do not disrupt the public deployment.",
+    "target": "tests/features/PG-18.1.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-18.2",
+    "criteria": [
+      "AC-F081-01",
+      "AC-F081-02"
+    ],
+    "action": "Have another person extract a clean archive with no profile, follow only README and identify the synthetic decision source.",
+    "check": "Record commands and observed welcome screen. Reader must distinguish offline checks from live proof and locate vendor notices before public release.",
+    "target": "tests/features/PG-18.2.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-18.3",
+    "criteria": [
+      "AC-F082-01",
+      "AC-F082-02"
+    ],
+    "action": "Give the reviewer a register with installation proof copied into the usage row and a preview link from a different revision.",
+    "check": "Reject both mismatches. Replace with revision-matched distinct evidence, open in the intended audience context and record reviewer and timestamp.",
+    "target": "tests/features/PG-18.3.test.mjs",
+    "state": "planned"
+  },
+  {
+    "feature": "PG-18.4",
+    "criteria": [
+      "AC-F083-01",
+      "AC-F083-02"
+    ],
+    "action": "Dry-run the release checklist against a 499-word article, a 180-second video and two category tags. Repair one item at a time.",
+    "check": "All three block independently. Recheck final published text, real duration, disclosure and exactly one category. A clean checklist never submits the form.",
+    "target": "tests/features/PG-18.4.test.mjs",
+    "state": "planned"
+  }
+]

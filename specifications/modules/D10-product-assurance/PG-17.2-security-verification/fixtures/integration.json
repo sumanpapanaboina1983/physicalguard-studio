@@ -1,0 +1,8 @@
+{
+  "feature": "PG-17.2",
+  "setup": "Run a permission matrix over guest A, guest B and scoped reviewer using fresh, expired and replayed decisions in a local test tenant.",
+  "expected": "Only the assigned reviewer and valid fingerprint can commit. Reject foreign lookups without subject data. Inspect redacted audit entries for forbidden successes.",
+  "additionalFault": "Repeat the expired and cross-workspace reads during reset, then verify the original valid session can access only its own remaining records",
+  "independentReview": "Check direct scoped store counts and redacted access logs after attempted writes",
+  "status": "planned"
+}

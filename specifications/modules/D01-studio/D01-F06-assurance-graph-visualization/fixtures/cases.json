@@ -1,0 +1,50 @@
+[
+  {
+    "id": "D01-F06-C01",
+    "input": {
+      "node": "AS-04",
+      "known": true,
+      "graphAvailable": true
+    },
+    "expected": {
+      "view": "graph",
+      "selected": "AS-04"
+    }
+  },
+  {
+    "id": "D01-F06-C02",
+    "input": {
+      "node": "AS-04",
+      "known": true,
+      "graphAvailable": false
+    },
+    "expected": {
+      "view": "list",
+      "selected": "AS-04"
+    }
+  },
+  {
+    "id": "D01-F06-C03",
+    "input": {
+      "node": "CTRL-03",
+      "known": true,
+      "graphAvailable": false
+    },
+    "expected": {
+      "view": "list",
+      "selected": "CTRL-03"
+    }
+  },
+  {
+    "id": "D01-F06-C04",
+    "input": {
+      "node": "missing",
+      "known": false,
+      "graphAvailable": true
+    },
+    "expected": {
+      "view": "unresolved",
+      "selected": "none"
+    }
+  }
+]

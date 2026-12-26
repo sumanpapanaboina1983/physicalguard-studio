@@ -1,0 +1,62 @@
+[
+  {
+    "id": "PG-17.4-C01",
+    "input": {
+      "width": 390,
+      "reachable": true,
+      "labels": true,
+      "focus": true
+    },
+    "expected": {
+      "verdict": "pass"
+    }
+  },
+  {
+    "id": "PG-17.4-C02",
+    "input": {
+      "width": 1280,
+      "reachable": true,
+      "labels": true,
+      "focus": true
+    },
+    "expected": {
+      "verdict": "pass"
+    }
+  },
+  {
+    "id": "PG-17.4-C03",
+    "input": {
+      "width": 390,
+      "reachable": false,
+      "labels": true,
+      "focus": true
+    },
+    "expected": {
+      "verdict": "fail"
+    }
+  },
+  {
+    "id": "PG-17.4-C04",
+    "input": {
+      "width": 1280,
+      "reachable": true,
+      "labels": false,
+      "focus": true
+    },
+    "expected": {
+      "verdict": "fail"
+    }
+  },
+  {
+    "id": "PG-17.4-C05",
+    "input": {
+      "width": 720,
+      "reachable": true,
+      "labels": true,
+      "focus": false
+    },
+    "expected": {
+      "verdict": "fail"
+    }
+  }
+]

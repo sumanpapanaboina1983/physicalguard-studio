@@ -1,0 +1,62 @@
+[
+  {
+    "id": "D00-F05-C01",
+    "input": {
+      "quota": true,
+      "publicReachable": true,
+      "trustedWrites": true,
+      "buildMatch": true
+    },
+    "expected": {
+      "state": "previewReady"
+    }
+  },
+  {
+    "id": "D00-F05-C02",
+    "input": {
+      "quota": false,
+      "publicReachable": true,
+      "trustedWrites": true,
+      "buildMatch": true
+    },
+    "expected": {
+      "state": "quotaBlocked"
+    }
+  },
+  {
+    "id": "D00-F05-C03",
+    "input": {
+      "quota": true,
+      "publicReachable": false,
+      "trustedWrites": true,
+      "buildMatch": true
+    },
+    "expected": {
+      "state": "unreachable"
+    }
+  },
+  {
+    "id": "D00-F05-C04",
+    "input": {
+      "quota": true,
+      "publicReachable": true,
+      "trustedWrites": false,
+      "buildMatch": true
+    },
+    "expected": {
+      "state": "staticOnly"
+    }
+  },
+  {
+    "id": "D00-F05-C05",
+    "input": {
+      "quota": true,
+      "publicReachable": true,
+      "trustedWrites": true,
+      "buildMatch": false
+    },
+    "expected": {
+      "state": "wrongBuild"
+    }
+  }
+]

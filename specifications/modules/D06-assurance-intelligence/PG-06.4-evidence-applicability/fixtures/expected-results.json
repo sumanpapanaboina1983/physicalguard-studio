@@ -1,0 +1,18 @@
+{
+  "PG-06.4-C01": {
+    "applicable": true,
+    "reason": "clear"
+  },
+  "PG-06.4-C02": {
+    "applicable": false,
+    "reason": "unknown"
+  },
+  "PG-06.4-C03": {
+    "applicable": false,
+    "reason": "dependency"
+  },
+  "PG-06.4-C04": {
+    "applicable": false,
+    "reason": "expired"
+  }
+}

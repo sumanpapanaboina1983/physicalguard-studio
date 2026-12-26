@@ -1,0 +1,8 @@
+{
+  "feature": "PG-17.3",
+  "setup": "Use five warmups and 30 measured visits for a fixed route on one documented device. Remove the billing export in a second report.",
+  "expected": "Show count, p50 and p95 with raw samples and units. Missing cost remains unknown. Keep billed usage and local resource estimates in separate columns.",
+  "additionalFault": "For samples numbered 1 through 30 milliseconds require nearest-rank p95 of 29 ms. Remove billing and compare the same run without implying zero cost",
+  "independentReview": "Recalculate medians and totals from retained samples and dated billing view",
+  "status": "planned"
+}

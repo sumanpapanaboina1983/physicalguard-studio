@@ -1,0 +1,54 @@
+[
+  {
+    "id": "RT-04-C01",
+    "input": {
+      "choice": "accept",
+      "nowMs": 99,
+      "expiresMs": 100,
+      "reviewer": true
+    },
+    "expected": {
+      "decision": "approved",
+      "dispatchable": true
+    }
+  },
+  {
+    "id": "RT-04-C02",
+    "input": {
+      "choice": "accept",
+      "nowMs": 100,
+      "expiresMs": 100,
+      "reviewer": true
+    },
+    "expected": {
+      "decision": "expired",
+      "dispatchable": false
+    }
+  },
+  {
+    "id": "RT-04-C03",
+    "input": {
+      "choice": "reject",
+      "nowMs": 80,
+      "expiresMs": 100,
+      "reviewer": true
+    },
+    "expected": {
+      "decision": "rejected",
+      "dispatchable": false
+    }
+  },
+  {
+    "id": "RT-04-C04",
+    "input": {
+      "choice": "accept",
+      "nowMs": 80,
+      "expiresMs": 100,
+      "reviewer": false
+    },
+    "expected": {
+      "decision": "forbidden",
+      "dispatchable": false
+    }
+  }
+]
