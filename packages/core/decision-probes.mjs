@@ -213,3 +213,13 @@ export function latchObservationGate({before,after,framePresent}){
  if(before==='closed'&&after==='open')return {finding:'opened'}
  return {finding:'none'}
 }
+// Payload bound drift gate. A cross-scope (cross-site) comparison is incomparable
+// outright — a version string or environment change alone never proves a
+// capability gain (BR-F032-01) — checked ahead of the bound comparison itself, so
+// a wider payload under a different scope is never reported as a real expansion.
+export function payloadDriftGate({oldKg,newKg,sameScope}){
+ if(!sameScope)return {change:'incomparable'}
+ if(newKg>oldKg)return {change:'expanded'}
+ if(newKg<oldKg)return {change:'narrowed'}
+ return {change:'unchanged'}
+}
