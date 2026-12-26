@@ -40,3 +40,26 @@ test("PG-24 stop export excludes future events", () => {
   assert.equal(r.terminal.cutoffMs, 12000);
   assert.ok([...r.events, ...r.observations].every((f) => f.timeMs <= 12000));
 });
+test("D01-F06 a known node keeps its own ID selected on both the graph and list view", () => {
+  const p = fresh();
+  const graphMode = p.resolveAssuranceNode("v1", "auth", true);
+  const listMode = p.resolveAssuranceNode("v1", "auth", false);
+  assert.equal(graphMode.view, "graph");
+  assert.equal(graphMode.selected, "auth");
+  assert.equal(listMode.view, "list");
+  assert.equal(listMode.selected, "auth", "switching visual modes preserves the selection");
+});
+test("D01-F06 an unknown node always resolves to the unresolved view with no selection, even when the canvas is available", () => {
+  const p = fresh();
+  const result = p.resolveAssuranceNode("v1", "a-stale-node-id-from-before-a-config-switch", true);
+  assert.equal(result.view, "unresolved");
+  assert.equal(result.selected, "none");
+});
+test("D01-F06 a null node (no prior selection) resolves to the configuration's own default node, never unresolved", () => {
+  const p = fresh();
+  const v1default = p.resolveAssuranceNode("v1", null, true);
+  const v2default = p.resolveAssuranceNode("v2", null, true);
+  assert.equal(v1default.view, "graph");
+  assert.equal(v1default.selected, "auth");
+  assert.equal(v2default.selected, "as4");
+});

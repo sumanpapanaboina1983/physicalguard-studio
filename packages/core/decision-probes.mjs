@@ -345,6 +345,15 @@ export function changeImpactGate({pathsToRT2,condition,cameraDepends}){
  if(condition==='unknown')return {includeRT2:true,broad:true,cameraImpacted:cameraDepends}
  return {includeRT2:condition==='true',broad:false,cameraImpacted:cameraDepends}
 }
+// Assurance view gate. An unknown node always resolves to the unresolved view
+// with no selection, regardless of whether the graph canvas itself is available
+// — switching visual modes never recovers an unknown ID into a guessed one. A
+// known node keeps its own ID selected whether the canvas renders as a graph or
+// falls back to a list, so toggling modes always preserves the selection.
+export function assuranceViewGate({node,known,graphAvailable}){
+ if(!known)return {view:'unresolved',selected:'none'}
+ return {view:graphAvailable?'graph':'list',selected:node}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}

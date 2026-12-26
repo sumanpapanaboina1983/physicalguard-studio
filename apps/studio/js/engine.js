@@ -296,6 +296,18 @@ PG.graph=cfg=>{
   const impacted=v2?new Set(['ctl',...walk('ctl',0,1)]):inc?new Set(['as1','pol','rt1','e1','auth','c1']):new Set;
   return{nodes:n,edges:e,impacted,trail:(id,w)=>new Set([id,...(w==='up'?[]:walk(id,0,1)),...(w==='down'?[]:walk(id,1,0))])};
 };
+/* Resolves which assurance view to show for a requested node: unknown dependency
+   has explicit text and a fallback action even if the graph fails (BR-F015-01).
+   A known node keeps its own ID selected whether the canvas renders as a graph or
+   falls back to a list, so switching visual modes never loses the selection. */
+PG.resolveAssuranceNode=(cfg,nodeId,graphAvailable=true)=>{
+  let g=null;
+  try{g=PG.graph(cfg)}catch(err){return{view:'list',selected:nodeId||'none',graph:null,reason:'graph-failed'}}
+  if(!nodeId)return{view:graphAvailable?'graph':'list',selected:(cfg==='v2'?'as4':'auth'),graph:g};
+  const known=g.nodes.some(q=>q.id===nodeId);
+  if(!known)return{view:'unresolved',selected:'none',graph:g,reason:'unknown-node'};
+  return{view:graphAvailable?'graph':'list',selected:nodeId,graph:g};
+};
 
 /* ---------- guided journey: every step is judged from real state ---------- */
 PG.steps=()=>{
