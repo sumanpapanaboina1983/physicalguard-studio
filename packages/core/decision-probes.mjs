@@ -460,6 +460,15 @@ export function evidenceTrustGate({exists,verified,applicable,passed}){
  if(!passed)return {sufficient:false,reason:'outcome'}
  return {sufficient:true,reason:'clear'}
 }
+// Audit append gate. A rolled-back operation never advances the sequence or
+// appends a success event — the journal's high-water mark only ever moves on
+// an actually committed change (BR-F069-01). A repeated committed request
+// under the same operation key is treated as the same event, not a second
+// append, so retry or replay can never duplicate a decision.
+export function auditAppendGate({committed,duplicate,priorSeq}){
+ if(!committed||duplicate)return {eventsAdded:0,lastSeq:priorSeq}
+ return {eventsAdded:1,lastSeq:priorSeq+1}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
