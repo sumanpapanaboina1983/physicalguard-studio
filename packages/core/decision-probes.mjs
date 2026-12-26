@@ -175,3 +175,12 @@ export function configurationForkGate({expectedRevision,actualRevision,sameReque
  if(sameRequest)return {outcome:'replay',created:0}
  return {outcome:'conflict',created:0}
 }
+// Mission environment save gate. A non-positive zone width, an off-map target, or
+// an unknown asset class each block the save and name the offending field
+// (BR-F021-01); only a plan clear of all three saves.
+export function environmentSaveGate({widthM,inBounds,knownAsset}){
+ if(widthM<=0)return {saved:false,reason:'width'}
+ if(!inBounds)return {saved:false,reason:'bounds'}
+ if(!knownAsset)return {saved:false,reason:'asset'}
+ return {saved:true,reason:'clear'}
+}
