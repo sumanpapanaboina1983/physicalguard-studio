@@ -335,6 +335,16 @@ export function assumptionStateGate({bound,attempts,counterexample}){
  if(attempts===0)return {state:'untested'}
  return {state:'bounded'}
 }
+// Change impact gate. An unknown edge condition always propagates as potential
+// impact and requests broader verification, regardless of path count — it can
+// never be resolved to "unaffected" by default (BR-F052-01). A camera node's
+// impact is a direct, independent flag: it never derives from RT-2's own
+// reachability, so it stays unaffected by a controller-path change that doesn't
+// also name the camera as a direct dependency.
+export function changeImpactGate({pathsToRT2,condition,cameraDepends}){
+ if(condition==='unknown')return {includeRT2:true,broad:true,cameraImpacted:cameraDepends}
+ return {includeRT2:condition==='true',broad:false,cameraImpacted:cameraDepends}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
