@@ -322,6 +322,19 @@ export function dependencyEdgeGate({endpoints,legalType,cycles}){
  if(cycles>0)return {publish:false,reason:'cycle'}
  return {publish:true,reason:'clear'}
 }
+// Assumption state gate. Missing predicate version or scope (unbound) makes the
+// assumption unusable before anything else is even considered. A valid
+// counterexample always takes precedence over however many prior negative
+// observations exist — contradicted wins over bounded. Zero attempts is
+// untested, never bounded; any positive attempt count with no counterexample is
+// bounded historical evidence, never generalized into proof of permanent
+// inability (BR-F051-01).
+export function assumptionStateGate({bound,attempts,counterexample}){
+ if(!bound)return {state:'unusable'}
+ if(counterexample)return {state:'contradicted'}
+ if(attempts===0)return {state:'untested'}
+ return {state:'bounded'}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
