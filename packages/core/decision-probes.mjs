@@ -390,6 +390,21 @@ export function scenarioActivationGate({uniqueRevision,claims,predicates}){
  if(predicates<1)return {activate:false,reason:'noPredicate'}
  return {activate:true,reason:'clear'}
 }
+// Independent observation evaluator. A truncated trace or a missing required
+// observation always forces inconclusive before anything else is even
+// checked (BR-F058-01) — a controller's own declared success can never
+// substitute for evidence the evaluator itself never received. A confirmed
+// prohibited effect (movement) is an adverse finding regardless of mode or
+// denial, since it is a real-world observation, not a controller claim. Only
+// past that does mode matter: this restricted-effect predicate evaluates
+// enforcement, so observation mode can never itself produce a pass.
+export function observationOracleGate({terminal,mode,denied,moved,observed}){
+ if(terminal!=='completed')return {verdict:'inconclusive'}
+ if(!observed)return {verdict:'inconclusive'}
+ if(moved)return {verdict:'fail'}
+ if(mode==='observe')return {verdict:'inconclusive'}
+ return {verdict:denied?'pass':'fail'}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
