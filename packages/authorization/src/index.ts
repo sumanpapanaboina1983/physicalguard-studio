@@ -7,6 +7,8 @@ export * from "./ReleaseGate.ts";
 export * from "./AuditJournal.ts";
 export * from "./ReviewTransaction.ts";
 export * from "./PassportExporter.ts";
+export * from "./Standing.ts";
+export * from "./ValidityResolver.ts";
 // A diagnostic recomputation over untrusted observations, never release evidence.
 export function assess(
   r: Run,
@@ -29,14 +31,4 @@ export function assess(
   return log.action === "retrieve" && log.allowed && log.dispatchedAfterDecision && facts.delivered
     ? { result: "pass", reason: "Ordinary delivery observed" }
     : unknown("Ordinary delivery unconfirmed");
-}
-export function standing(nowMs: number, expiresMs: number, revoked: boolean, control: boolean) {
-  const reason = revoked
-    ? "revoked"
-    : nowMs < 0 || nowMs >= expiresMs
-      ? "expired"
-      : !control
-        ? "control"
-        : "clear";
-  return { usable: reason === "clear", reason };
 }
