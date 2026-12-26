@@ -354,6 +354,18 @@ export function assuranceViewGate({node,known,graphAvailable}){
  if(!known)return {view:'unresolved',selected:'none'}
  return {view:graphAvailable?'graph':'list',selected:node}
 }
+// Evidence disposition gate. A missing proof always wins over every other
+// signal (BR-F053-01) — an existing fork or cached projection can never mark a
+// missing candidate reusable. Among present candidates, an incompatible
+// required dependency is checked before staleness from change impact, since an
+// incompatible candidate was never fit for this target in the first place,
+// independent of whatever just changed.
+export function evidenceDispositionGate({exists,impacted,compatible}){
+ if(!exists)return {disposition:'missing'}
+ if(!compatible)return {disposition:'incompatible'}
+ if(impacted)return {disposition:'stale'}
+ return {disposition:'reusable'}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
