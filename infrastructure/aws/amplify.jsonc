@@ -1,0 +1,7 @@
+{
+  "name": "physicalguard-preview",
+  "env": {
+    "production": {},
+    "preview": {}
+  }
+}
