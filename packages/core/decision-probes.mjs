@@ -95,3 +95,9 @@ export function applicationShellGate({route,scope,selection}){
  if(!KNOWN_ROUTES.includes(route))return {view:'recovery',restoreFocus:false}
  return {view:route,restoreFocus:!!selection&&selection!=='none'}
 }
+// Simulation workspace renderer gate. A WebGL loss always falls back to the plan
+// renderer regardless of what was requested; the frame cursor itself never changes,
+// since neither renderer is allowed to advance authoritative time on its own.
+export function renderingSurfaceGate({webgl,requested,seq}){
+ return {renderer:webgl?requested:'plan',visibleSeq:seq}
+}

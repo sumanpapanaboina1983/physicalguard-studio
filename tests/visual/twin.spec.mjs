@@ -32,3 +32,22 @@ test('@visual renderer handoff keeps the same measured cursor',async({page},info
  }
  expect(await sample()).toEqual(a)
 })
+test('@visual losing the WebGL context falls back to the plan renderer with a source notice',async({page})=>{
+ test.setTimeout(60000)
+ if(process.env.PG_PLAN_ONLY==='1')test.skip()
+ await page.goto('/')
+ await page.click('#explore')
+ await page.click('[data-act=robot][data-arg="R-104"]')
+ await expect(page.locator('canvas.twin')).toHaveCount(1)
+ const before=await page.evaluate(()=>{const p=window.PG,c=p.floor('R-104',p.now());return {phase:c.phase,x:c.x.toFixed(2),z:c.z.toFixed(2)}})
+ await page.evaluate(()=>{
+  const canvas=document.querySelector('canvas.twin')
+  const gl=canvas.getContext('webgl2')||canvas.getContext('webgl')
+  gl.getExtension('WEBGL_lose_context').loseContext()
+ })
+ await expect(page.locator('#toast')).toHaveText('3D view stopped. Showing the 2D plan')
+ await expect(page.locator('canvas.twin')).toHaveCount(0)
+ await expect(page.locator('.plan2d svg')).toHaveCount(1)
+ const after=await page.evaluate(()=>{const p=window.PG,c=p.floor('R-104',p.now());return {phase:c.phase,x:c.x.toFixed(2),z:c.z.toFixed(2)}})
+ expect(after).toEqual(before)
+})
