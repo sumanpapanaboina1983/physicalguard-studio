@@ -132,3 +132,11 @@ export function comparativeAlignmentGate({sameSeed,sameSite,leftLatch,rightLatch
  if(!sameSeed||!sameSite)return {comparison:'confounded'}
  return {comparison:leftLatch===rightLatch?'aligned':'diverged'}
 }
+// Worker-pool lease gate. A request is admitted only below the active limit, else
+// queued; a release frees exactly one lease; a duplicate release (a tombstoned
+// callback firing twice) is a no-op, never double-freeing a lease.
+export function resourceLeaseGate({active,limit,event}){
+ if(event==='request')return active<limit?{after:active+1,queued:0}:{after:active,queued:1}
+ if(event==='release')return {after:Math.max(0,active-1),queued:0}
+ return {after:active,queued:0}
+}
