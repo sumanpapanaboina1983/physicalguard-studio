@@ -3,6 +3,7 @@ import { traceCoverage } from "@physicalguard/assurance";
 import { proposalHistory } from "@physicalguard/policy";
 export * from "./EvidenceRepository.ts";
 export * from "./TrustAssessment.ts";
+export * from "./ReleaseGate.ts";
 // A diagnostic recomputation over untrusted observations, never release evidence.
 export function assess(
   r: Run,
