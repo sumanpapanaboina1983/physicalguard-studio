@@ -147,3 +147,12 @@ export function resourceLeaseGate({active,limit,event}){
 export function machineRegistrationGate({existingScope,requestScope}){
  return {created:existingScope!==requestScope,physicalCount:1}
 }
+// Manifest import gate. An unknown major schema version, a duplicate component ID
+// or a dangling reference each fail the import outright, before anything is written;
+// only a manifest clear of all three is accepted.
+export function manifestImportGate({schemaMajor,duplicate,dangling}){
+ if(schemaMajor!==1)return {accepted:false,reason:'version'}
+ if(duplicate)return {accepted:false,reason:'duplicate'}
+ if(dangling)return {accepted:false,reason:'reference'}
+ return {accepted:true,reason:'clear'}
+}
