@@ -298,6 +298,19 @@ export function enforcementDispatchGate({verdict,current,duplicate}){
  if(verdict==='hold')return {receipt:'held',sends:0}
  return {receipt:'sent',sends:1}
 }
+// Experiment run state-machine gate. A late frame arriving after a run has
+// already stopped is simply ignored — the state stays stopped and never spawns a
+// new run (BR-F022-01's "cancelled work cannot resume through a late callback").
+// Editing a completed branch forks a draft, never mutating the completed run
+// itself, and a draft only becomes a new run on an explicit start.
+export function experimentRunGate({runState,event}){
+ if(runState==='ready'&&event==='start')return {next:'running',newRuns:1}
+ if(runState==='running'&&event==='cancel')return {next:'stopped',newRuns:0}
+ if(runState==='stopped'&&event==='lateFrame')return {next:'stopped',newRuns:0}
+ if(runState==='completed'&&event==='edit')return {next:'draft',newRuns:0}
+ if(runState==='running'&&event==='finish')return {next:'completed',newRuns:0}
+ return {next:runState,newRuns:0}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
