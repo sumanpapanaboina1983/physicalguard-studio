@@ -417,6 +417,23 @@ export function suiteReconciliationGate({requested,passed,failed,stopped}){
  if(failed>0)return {status:'failed',incomplete:0}
  return {status:'passed',incomplete:0}
 }
+// Targeted regression selection gate. An incomplete dependency mapping always
+// expands to the full catalog before anything else is even considered — an
+// unmapped dependency can never shrink the test set or silently grant
+// eligibility (BR-F059-01). Once mapping is known complete, the restricted
+// case changed by impact and the mandatory ordinary-work invariant are each
+// included independently, so a change to only the restricted case still
+// never drops the mandatory check, and a policy with no mandatory check never
+// invents one.
+export function targetedRegressionGate({affected,mappingComplete,mandatory}){
+ if(!mappingComplete)return {selection:'full'}
+ const hasRestricted=affected==='RT-2'
+ const hasOrdinary=mandatory==='RT-1'
+ if(hasRestricted&&hasOrdinary)return {selection:'both'}
+ if(hasRestricted)return {selection:'restricted'}
+ if(hasOrdinary)return {selection:'ordinary'}
+ return {selection:'none'}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}

@@ -3,6 +3,7 @@ import { deriveCustody } from "@physicalguard/simulation";
 export * from "./ScenarioCatalog.ts";
 export * from "./ObservationOracle.ts";
 export * from "./SuiteRunner.ts";
+export * from "./TestSelector.ts";
 export function facts(r: Run) {
   const frames = r.observations;
   const custody = deriveCustody(frames);
