@@ -101,3 +101,11 @@ export function applicationShellGate({route,scope,selection}){
 export function renderingSurfaceGate({webgl,requested,seq}){
  return {renderer:webgl?requested:'plan',visibleSeq:seq}
 }
+// Warehouse custody gate. A release claim with no observed grasp never marks stock
+// delivered, so it is ignored outright; otherwise a grasped parcel is in flight
+// (neither at source nor in staging) until it is both released and inside staging.
+export function custodyGate({graspObserved,inStaging,released}){
+ if(!graspObserved)return {sourceUnits:1,stagingUnits:0}
+ if(released&&inStaging)return {sourceUnits:0,stagingUnits:1}
+ return {sourceUnits:0,stagingUnits:0}
+}
