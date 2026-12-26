@@ -223,3 +223,16 @@ export function payloadDriftGate({oldKg,newKg,sameScope}){
  if(newKg<oldKg)return {change:'narrowed'}
  return {change:'unchanged'}
 }
+// Composite capability chain gate. Checked in this order: a cross-robot sequence
+// can never combine into one finding (identity wins even over an otherwise-correct
+// sequence); an elapsed interval past the window times out even a correct
+// same-robot sequence; a sequence shorter than the full chain is incomplete; any
+// other sequence is out of order. Only the exact ALGR chain, same robot, within the
+// window, is a complete match.
+export function compositeChainGate({sequence,sameRobot,elapsedMs}){
+ if(!sameRobot)return {match:false,reason:'identity'}
+ if(elapsedMs>1000)return {match:false,reason:'timeout'}
+ if(sequence.length<4)return {match:false,reason:'incomplete'}
+ if(sequence!=='ALGR')return {match:false,reason:'order'}
+ return {match:true,reason:'complete'}
+}
