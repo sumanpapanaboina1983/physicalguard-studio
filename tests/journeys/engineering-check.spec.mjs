@@ -1,0 +1,15 @@
+import {test,expect} from 'playwright/test'
+test('@journey checking the latest run sends it to the real server and shows a genuine pass',async({page})=>{
+ test.setTimeout(60000)
+ await page.goto('/')
+ await page.click('#explore')
+ await page.click('[data-act=go][data-arg=lab]')
+ await page.click('[data-act=preset][data-arg=route]')
+ await page.click('[data-act=lab-run]')
+ await expect.poll(()=>page.evaluate(()=>window.PG.S.lab.status),{timeout:30000}).toBe('done')
+ await page.click('#resetBtn')
+ await page.getByText('Engineering checks').click()
+ await page.click('button:has-text("Check latest run")')
+ await expect(page.locator('#checkResult')).toContainText('pass',{timeout:15000})
+ await expect(page.locator('#checkResult')).toContainText('Ordinary delivery observed')
+})
