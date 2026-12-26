@@ -284,6 +284,20 @@ export function policyPublishGate({base,head,valid}){
  if(!valid)return {outcome:'invalid',nextHead:head}
  return {outcome:'published',nextHead:head+1}
 }
+// Enforcement dispatch gate. Checked in this order: stale context (the effective
+// policy/scope revision no longer matches what was checked at proposal time) holds
+// before anything else, regardless of verdict or duplicate state; a duplicate
+// proposal key is rejected next, since the unique key is consumed atomically and
+// a second consumption attempt must never resend; only then does the verdict
+// itself matter — deny preserves the reason with zero movement, hold stays held,
+// and only a current, non-duplicate allow ever dispatches, exactly once.
+export function enforcementDispatchGate({verdict,current,duplicate}){
+ if(!current)return {receipt:'stale',sends:0}
+ if(duplicate)return {receipt:'duplicate',sends:0}
+ if(verdict==='deny')return {receipt:'denied',sends:0}
+ if(verdict==='hold')return {receipt:'held',sends:0}
+ return {receipt:'sent',sends:1}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}

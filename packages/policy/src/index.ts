@@ -4,6 +4,7 @@ export * from "./PolicyEvaluator.ts";
 export * from "./DecisionPreview.ts";
 export * from "./ObservationInterceptor.ts";
 export * from "./PolicyPublisher.ts";
+export * from "./EnforcementBoundary.ts";
 // Check one already-recorded proposal. This function never dispatches an action.
 export function proposalHistory(trace: Run) {
   const proposals = trace.events.filter((e) => e.type === "proposal");
