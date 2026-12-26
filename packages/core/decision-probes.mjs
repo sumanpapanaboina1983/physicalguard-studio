@@ -493,6 +493,17 @@ export function humanApprovalGate({authorized,current,eligible,choice}){
  if(choice==='reject')return {http:201,issued:false}
  return {http:201,issued:true}
 }
+// Passport export gate. The exported evidence ID is always the one actually
+// issued, never joined to whatever the latest rerun happens to be - a rerun
+// with a new evidence ID changes nothing about the historical bytes. Scope
+// match is site-only: authorization was issued for Warehouse A, so Warehouse
+// B never matches regardless of what the current evidence ID is, and A
+// always matches regardless of it too, since current-use checks are a
+// separate concern from the immutable export (BR-F067-01).
+export function passportExportGate({issuedEvidence,currentEvidence,site}){
+ void currentEvidence
+ return {exported:issuedEvidence,scopeMatches:site==='A'}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}

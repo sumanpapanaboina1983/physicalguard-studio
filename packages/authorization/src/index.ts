@@ -6,6 +6,7 @@ export * from "./TrustAssessment.ts";
 export * from "./ReleaseGate.ts";
 export * from "./AuditJournal.ts";
 export * from "./ReviewTransaction.ts";
+export * from "./PassportExporter.ts";
 // A diagnostic recomputation over untrusted observations, never release evidence.
 export function assess(
   r: Run,
