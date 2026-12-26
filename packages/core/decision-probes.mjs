@@ -479,6 +479,20 @@ export function commandCenterRenderGate({robots,heldCandidates,revision,currentR
  if(revision!==currentRevision)return {action:'discard',fleet:-1}
  return {action:'render',fleet:robots}
 }
+// Human approval decision gate. Authorization is checked before anything
+// else (an unauthorized reviewer gets 403, never a conflict that would leak
+// whether the fingerprint was current). A stale fingerprint or an eligibility
+// that no longer holds is rejected as a conflict before a decision is ever
+// issued (BR-F066-01) - changing a dependency between opening and confirming
+// must fail the attempt, not silently approve against outdated inputs. A
+// rejection is itself a committed decision without a passport, never a
+// conflict.
+export function humanApprovalGate({authorized,current,eligible,choice}){
+ if(!authorized)return {http:403,issued:false}
+ if(!current||!eligible)return {http:409,issued:false}
+ if(choice==='reject')return {http:201,issued:false}
+ return {http:201,issued:true}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
