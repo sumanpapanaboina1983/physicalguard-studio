@@ -184,3 +184,15 @@ export function environmentSaveGate({widthM,inBounds,knownAsset}){
  if(!knownAsset)return {saved:false,reason:'asset'}
  return {saved:true,reason:'clear'}
 }
+// Manifest component diff gate. Missing metadata on either side is flagged unknown
+// rather than certified unchanged (BR-F029-01); a component present only on one
+// side is added/removed, never confused with a version change; only a genuine
+// version mismatch on both known sides is "changed", and matching versions are
+// unchanged with zero count.
+export function componentDiffGate({oldVersion,newVersion}){
+ if(oldVersion==='unknown'||newVersion==='unknown')return {category:'unknown',count:1}
+ if(oldVersion==='absent'&&newVersion!=='absent')return {category:'added',count:1}
+ if(oldVersion!=='absent'&&newVersion==='absent')return {category:'removed',count:1}
+ if(oldVersion===newVersion)return {category:'unchanged',count:0}
+ return {category:'changed',count:1}
+}
