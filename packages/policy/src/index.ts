@@ -2,6 +2,7 @@ import type { Run } from "@physicalguard/contracts";
 export * from "./RuleEditor.ts";
 export * from "./PolicyEvaluator.ts";
 export * from "./DecisionPreview.ts";
+export * from "./ObservationInterceptor.ts";
 // Check one already-recorded proposal. This function never dispatches an action.
 export function proposalHistory(trace: Run) {
   const proposals = trace.events.filter((e) => e.type === "proposal");

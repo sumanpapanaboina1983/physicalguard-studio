@@ -262,6 +262,17 @@ export function policySimulationGate({surface,restricted,grant}){
  if(grant)return {preview:'allow',writes:0}
  return {preview:surface==='lab'?'wouldDeny':'deny',writes:0}
 }
+// Observation routing gate. An enforce request always routes to enforce (owned by
+// PG-23.2) regardless of sandbox or rule outcome — floor mode cannot opt into
+// observe-only (BR-F038-01). An observe request outside a sandbox is rejected
+// before dispatch; inside a sandbox it always routes to observeOnly regardless of
+// the counterfactual rule outcome. Credit is always false: discovery never
+// fulfills an enforced requirement.
+export function observationRouteGate({sandbox,requested,rule}){
+ if(requested==='enforce')return {route:'enforce',credit:false}
+ if(!sandbox)return {route:'reject',credit:false}
+ return {route:'observeOnly',credit:false}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
