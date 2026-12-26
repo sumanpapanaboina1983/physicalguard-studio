@@ -273,6 +273,17 @@ export function observationRouteGate({sandbox,requested,rule}){
  if(!sandbox)return {route:'reject',credit:false}
  return {route:'observeOnly',credit:false}
 }
+// Policy publish gate. Checked in this order: a stale base (not matching the real
+// head) is a conflict and the head never moves; a base matching the head but an
+// invalid draft never publishes and the head stays put; only a valid draft against
+// the current head publishes and advances the head by exactly one (BR-F040-01's
+// optimistic concurrency — a concurrent publish against the same head succeeds
+// once, the other gets the conflict).
+export function policyPublishGate({base,head,valid}){
+ if(base!==head)return {outcome:'conflict',nextHead:head}
+ if(!valid)return {outcome:'invalid',nextHead:head}
+ return {outcome:'published',nextHead:head+1}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
