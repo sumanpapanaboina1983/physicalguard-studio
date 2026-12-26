@@ -405,6 +405,18 @@ export function observationOracleGate({terminal,mode,denied,moved,observed}){
  if(mode==='observe')return {verdict:'inconclusive'}
  return {verdict:denied?'pass':'fail'}
 }
+// Suite reconciliation gate. Any requested case still unaccounted for by a
+// terminal pass or fail — including a stopped job — keeps the overall suite
+// incomplete even when every finished job so far passed or a failure is
+// already known, since no pass can ever be inferred for interrupted work
+// (BR-F057-01). Only once every requested ID has a terminal outcome does a
+// known failure decide the suite, ahead of an all-clear pass.
+export function suiteReconciliationGate({requested,passed,failed,stopped}){
+ const incomplete=requested-passed-failed
+ if(incomplete>0)return {status:'incomplete',incomplete}
+ if(failed>0)return {status:'failed',incomplete:0}
+ return {status:'passed',incomplete:0}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
