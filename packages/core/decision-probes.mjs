@@ -125,3 +125,10 @@ export function replayCursorGate({terminal,lastSeq,seekSeq}){
  const visibleSeq=Math.min(seekSeq,lastSeq)
  return {visibleSeq,mayEvaluate:terminal==='completed'&&visibleSeq===lastSeq,sends:0}
 }
+// Comparative-visualization alignment gate. Unequal seed or site discloses a
+// confounding variable before any latch comparison is even meaningful; only with
+// matched seed and site does a genuine latch difference count as divergence.
+export function comparativeAlignmentGate({sameSeed,sameSite,leftLatch,rightLatch}){
+ if(!sameSeed||!sameSite)return {comparison:'confounded'}
+ return {comparison:leftLatch===rightLatch?'aligned':'diverged'}
+}
