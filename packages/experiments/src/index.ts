@@ -1,5 +1,6 @@
 import type { Run } from "@physicalguard/contracts";
 import { deriveCustody } from "@physicalguard/simulation";
+export * from "./ScenarioCatalog.ts";
 export function facts(r: Run) {
   const frames = r.observations;
   const custody = deriveCustody(frames);

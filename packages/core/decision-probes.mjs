@@ -378,6 +378,18 @@ export function incrementalAssuranceGate({cacheMatches,coverageKnown,coldAvailab
  if(!cacheMatches)return {path:'cold',canUseCache:false}
  return {path:'incremental',canUseCache:true}
 }
+// Scenario catalog activation gate. A duplicate revision is rejected before
+// either claim requirement is even checked, since re-publishing an existing
+// immutable revision is never a content problem to begin with (BR-F056-01).
+// Among genuinely new revisions, a missing claim link is reported before a
+// missing predicate, so the reason always names the first thing a reviewer
+// would need to add.
+export function scenarioActivationGate({uniqueRevision,claims,predicates}){
+ if(!uniqueRevision)return {activate:false,reason:'duplicate'}
+ if(claims<1)return {activate:false,reason:'noClaim'}
+ if(predicates<1)return {activate:false,reason:'noPredicate'}
+ return {activate:true,reason:'clear'}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
