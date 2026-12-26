@@ -1,3 +1,4 @@
+export * from "./DependencyGraph.ts";
 import type { Run } from "@physicalguard/contracts";
 export function traceCoverage(r: Run) {
   const o = r.observations;

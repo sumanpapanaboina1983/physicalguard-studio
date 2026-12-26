@@ -311,6 +311,17 @@ export function experimentRunGate({runState,event}){
  if(runState==='running'&&event==='finish')return {next:'completed',newRuns:0}
  return {next:runState,newRuns:0}
 }
+// Dependency edge gate. Checked in this order: a dangling endpoint (either side
+// missing from the graph) first; then an illegal type pairing; then, only once
+// both endpoints exist and the pairing is legal, whether adding this edge would
+// close a dependency cycle. A descriptive cross-link is never routed through
+// this gate at all — it is excluded from dependency ordering entirely.
+export function dependencyEdgeGate({endpoints,legalType,cycles}){
+ if(!endpoints)return {publish:false,reason:'dangling'}
+ if(!legalType)return {publish:false,reason:'type'}
+ if(cycles>0)return {publish:false,reason:'cycle'}
+ return {publish:true,reason:'clear'}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
