@@ -252,6 +252,16 @@ export function policyDecisionGate({siteKnown,permitMatch,denyMatch,controlReady
  if(permitMatch)return {decision:'allow',reason:'permit'}
  return {decision:'deny',reason:'default'}
 }
+// Policy simulation preview gate. Floor (production) and lab (experiment)
+// surfaces project the identical underlying denial differently: floor reports a
+// real deny, lab reports what enforcement WOULD have denied (observation mode),
+// but neither ever writes anything — writes is always 0, since a preview has no
+// power to bind a control or approve a request (BR-F037-01).
+export function policySimulationGate({surface,restricted,grant}){
+ if(!restricted)return {preview:'allow',writes:0}
+ if(grant)return {preview:'allow',writes:0}
+ return {preview:surface==='lab'?'wouldDeny':'deny',writes:0}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
