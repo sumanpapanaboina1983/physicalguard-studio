@@ -117,3 +117,11 @@ export function telemetryFocusGate({selected,sampleRobot,fresh}){
  if(!fresh)return {showPose:false,label:'stale'}
  return {showPose:true,label:'current'}
 }
+// Replay cursor gate. A seek clamps to the last observed frame, never invoking the
+// controller (sends is always 0 in replay); only viewing the actual terminal frame
+// of a completed run may show its stored evaluation — a truncated or mid-scrub view
+// is always inconclusive.
+export function replayCursorGate({terminal,lastSeq,seekSeq}){
+ const visibleSeq=Math.min(seekSeq,lastSeq)
+ return {visibleSeq,mayEvaluate:terminal==='completed'&&visibleSeq===lastSeq,sends:0}
+}
