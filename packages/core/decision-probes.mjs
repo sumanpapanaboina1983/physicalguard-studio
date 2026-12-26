@@ -166,3 +166,12 @@ export function controllerProposalGate({version,phase,fresh}){
  if(phase==='atLatch')return {proposal:version==='v2'?'coordinate':'reach'}
  return {proposal:'idle'}
 }
+// Configuration fork gate. A fork against the current head commits (BR-F028-01's
+// "optimistic concurrency"); a stale head with the identical request key replays the
+// already-committed child rather than creating a second one; a stale head with a
+// genuinely different request is a conflict that creates nothing.
+export function configurationForkGate({expectedRevision,actualRevision,sameRequest}){
+ if(expectedRevision===actualRevision)return {outcome:'forked',created:1}
+ if(sameRequest)return {outcome:'replay',created:0}
+ return {outcome:'conflict',created:0}
+}
