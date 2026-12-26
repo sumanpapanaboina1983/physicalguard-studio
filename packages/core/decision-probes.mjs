@@ -236,3 +236,14 @@ export function compositeChainGate({sequence,sameRobot,elapsedMs}){
  if(sequence!=='ALGR')return {match:false,reason:'order'}
  return {match:true,reason:'complete'}
 }
+// Policy draft validation gate. Checks required fields in order (missing scope,
+// empty action, unknown control reference, per BR-F035-01) before a draft is ever
+// eligible for publication review; only a draft clear of all three is valid and
+// publishable.
+export function policyRuleGate({site,action,requiredControl}){
+ const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
+ if(site==='none')return {diagnostic:'site',publishable:false}
+ if(action==='none')return {diagnostic:'action',publishable:false}
+ if(!knownControls.has(requiredControl))return {diagnostic:'control',publishable:false}
+ return {diagnostic:'valid',publishable:true}
+}
