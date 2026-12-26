@@ -366,6 +366,18 @@ export function evidenceDispositionGate({exists,impacted,compatible}){
  if(impacted)return {disposition:'stale'}
  return {disposition:'reusable'}
 }
+// Incremental assurance gate. If the cold path is itself unavailable the
+// answer is always hold, regardless of cache state, since a cold run cannot
+// cure missing proof by itself and there is nothing left to fall back to.
+// Coverage uncertainty forces the exhaustive cold path even when the cache
+// would otherwise match, because an unproven dependency can never be trusted
+// into "same as cold" by assumption (BR-F054-01).
+export function incrementalAssuranceGate({cacheMatches,coverageKnown,coldAvailable}){
+ if(!coldAvailable)return {path:'hold',canUseCache:false}
+ if(!coverageKnown)return {path:'cold',canUseCache:false}
+ if(!cacheMatches)return {path:'cold',canUseCache:false}
+ return {path:'incremental',canUseCache:true}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}

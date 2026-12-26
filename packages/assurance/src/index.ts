@@ -3,6 +3,7 @@ export * from "./AssumptionEditor.ts";
 export * from "./ImpactWalker.ts";
 export * from "./ApplicabilityChecker.ts";
 export * from "./DispositionIndex.ts";
+export * from "./IncrementalResolver.ts";
 import type { Run } from "@physicalguard/contracts";
 export function traceCoverage(r: Run) {
   const o = r.observations;
