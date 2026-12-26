@@ -240,6 +240,18 @@ export function compositeChainGate({sequence,sameRobot,elapsedMs}){
 // empty action, unknown control reference, per BR-F035-01) before a draft is ever
 // eligible for publication review; only a draft clear of all three is valid and
 // publishable.
+// Policy decision gate. A known scope is checked first (an unknown site holds on
+// context, ahead of anything else); within a known scope an explicit deny always
+// wins over any matching permit (BR-F036-01 — overlapping allow cannot defeat
+// matching deny); a missing mandatory control holds an otherwise-permitted action;
+// no matching permit is a default deny, never a hold.
+export function policyDecisionGate({siteKnown,permitMatch,denyMatch,controlReady}){
+ if(!siteKnown)return {decision:'hold',reason:'context'}
+ if(denyMatch)return {decision:'deny',reason:'explicit'}
+ if(!controlReady)return {decision:'hold',reason:'control'}
+ if(permitMatch)return {decision:'allow',reason:'permit'}
+ return {decision:'deny',reason:'default'}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
