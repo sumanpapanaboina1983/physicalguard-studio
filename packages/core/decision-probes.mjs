@@ -446,6 +446,20 @@ export function evidenceIngestionGate({sameKey,samePayload,newRun}){
  if(samePayload)return {outcome:'replay',inserts:0}
  return {outcome:'conflict',inserts:0}
 }
+// Evidence trust sufficiency gate. A missing record is checked before every
+// other dimension, since no trust or applicability question is even
+// meaningful without a record to examine. Among present records, source
+// trust is checked before target applicability, which is checked before the
+// recorded outcome — a signed-looking digest, a replay label or an original
+// pass can never substitute for an actually verified, applicable, passing
+// record (BR-F064-01).
+export function evidenceTrustGate({exists,verified,applicable,passed}){
+ if(!exists)return {sufficient:false,reason:'missing'}
+ if(!verified)return {sufficient:false,reason:'trust'}
+ if(!applicable)return {sufficient:false,reason:'scope'}
+ if(!passed)return {sufficient:false,reason:'outcome'}
+ return {sufficient:true,reason:'clear'}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
