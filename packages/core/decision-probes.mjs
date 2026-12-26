@@ -196,3 +196,11 @@ export function componentDiffGate({oldVersion,newVersion}){
  if(oldVersion===newVersion)return {category:'unchanged',count:0}
  return {category:'changed',count:1}
 }
+// Capability basis gate. basis names which independent fact(s) support a claimed
+// capability — declared, observed, or both — strictly separate from mayAct, which
+// is the permission column alone: a capability can be fully declared and observed
+// and still never be actionable while policy denies or hasn't resolved it.
+export function capabilityBasisGate({declared,observed,permission}){
+ const basis=declared&&observed?'both':observed?'observed':'declared'
+ return {basis,mayAct:permission==='allow'}
+}
