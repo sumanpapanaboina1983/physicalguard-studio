@@ -85,3 +85,13 @@ export function generationGate({operation,generation,requestGeneration}){
  if(requestGeneration!==generation)return {result:'stale',nextGeneration:generation}
  return operation==='reset'?{result:'seeded',nextGeneration:generation+1}:{result:'ready',nextGeneration:generation}
 }
+// Application shell navigation gate. An expired scope (the workspace moved to a later
+// generation than the restored entry) always sends the visitor to restart over showing
+// stale selection; an unrecognised route is a dead link, never a guess at a screen;
+// only a known route with a live scope restores the saved selection's focus.
+const KNOWN_ROUTES=['mission','machines','lab','policies','assurance','evidence','incident']
+export function applicationShellGate({route,scope,selection}){
+ if(scope==='expired')return {view:'restart',restoreFocus:false}
+ if(!KNOWN_ROUTES.includes(route))return {view:'recovery',restoreFocus:false}
+ return {view:route,restoreFocus:!!selection&&selection!=='none'}
+}

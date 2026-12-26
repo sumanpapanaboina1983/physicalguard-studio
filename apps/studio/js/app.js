@@ -84,7 +84,21 @@ function watch(){const n=S.incident,st=n&&!n.rec?n.stage:null;if(st===stage)retu
 function leads(q){const g=$('#leads'),h=g?.parentNode;if(!h)return;const b=h.getBoundingClientRect(),st=$('#host').getBoundingClientRect();let o='';for(const id in q){const p=$('#pin-'+id);if(!p||!p.offsetWidth)continue;const r=p.getBoundingClientRect(),lf=p.classList.contains('lf'),x=(lf?r.right:r.left)-b.left,y=r.top+r.height/2-b.top,tx=q[id][0]+st.left-b.left,ty=q[id][1]+st.top-b.top,on=p.getAttribute('aria-pressed')==='true';o+=`<path class="${on?'on':''}" d="M${x} ${y}H${x+(lf?18:-18)}L${tx} ${ty}"/><circle class="${on?'on':''}" cx="${tx}" cy="${ty}" r="${on?4.5:3}"/>`}g.innerHTML=o}
 
 /* ---------- actions ---------- */
-const go=v=>{if(v!==S.view)S.follow=phone();S.view=v;S.wide=false;S.focus=null;dirty=true;try{history.replaceState(null,'','#'+v)}catch(e){}setTimeout(()=>$('#main')?.scrollTo(0,0),0)};
+/* Scoped origin descriptor: what Back/Forward restores for a view. selection is the
+   one thing each screen keys its focus on; generation guards against restoring a
+   selection that reset has since invalidated. */
+const selectionFor=v=>({mission:S.robot,machines:S.robot,incident:S.incSel,evidence:S.ev})[v]??null;
+const restoreSelection=(route,selection)=>{if(selection==null)return;if(route==='mission'||route==='machines')S.robot=selection;else if(route==='incident')S.incSel=selection;else if(route==='evidence')S.ev=selection};
+const go=v=>{
+  // The entry being left keeps its own generation: a reset must never relabel an
+  // older entry as current just because leaving it happens to come after the reset.
+  const prevGen=history.state&&history.state.generation!=null?history.state.generation:S.generation;
+  try{history.replaceState({route:S.view,selection:selectionFor(S.view),scrollY:$('#main')?.scrollTop||0,generation:prevGen},'')}catch(e){}
+  if(v!==S.view){S.follow=phone();S.view=v;S.wide=false;S.focus=null}
+  dirty=true;
+  try{history.pushState({route:v,selection:selectionFor(v),scrollY:0,generation:S.generation},'','#'+v)}catch(e){}
+  setTimeout(()=>$('#main')?.scrollTo(0,0),0)
+};
 let back=null;function open(html,focus){if(!dlg.open)back=document.activeElement;dlg.innerHTML=html;if(!dlg.open)dlg.showModal();$(focus)?.focus()}
 dlg.addEventListener('close',()=>{const id=back?.id;(id&&$('#'+CSS.escape(id))||(back?.isConnected?back:$('#main')))?.focus?.()});
 const down=sel=>setTimeout(()=>$(sel)?.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}),160);
@@ -173,7 +187,17 @@ document.addEventListener('keydown',e=>{if(dlg.open)return;if(e.key==='Escape'){
   if(e.code==='Space'&&S.entered&&(e.target===document.body||e.target.id==='main')){e.preventDefault();if(S.view==='mission')A['ops-play']();if(S.view==='lab'&&S.ltab==='run'&&!S.envDraft)S.lab.status==='ready'?runLab():S.lab.status!=='done'&&A['lab-play']();dirty=true}
   if(S.present&&e.target===document.body){if(e.key==='ArrowRight')A['pres-nav'](1);if(e.key==='ArrowLeft')A['pres-nav'](-1);dirty=true}});
 const known=v=>v==='incident'||PG.NAV.some(n=>n[0]===v);
-addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(known(v)&&v!==S.view){S.entered=true;S.view=v;dirty=true}});
+/* A real history navigation (Back/Forward) fires popstate with our descriptor.
+   hashchange also fires alongside it when the hash differs; skip there once popstate
+   already restored it, so only a hash typed or edited by hand falls through to it. */
+addEventListener('popstate',e=>{
+  const desc=e.state;
+  if(!desc||!known(desc.route)){const v=location.hash.slice(1);if(known(v)){S.entered=true;S.view=v;S.focus=null;dirty=true}return}
+  if(desc.generation!==S.generation){S.entered=true;S.view='mission';S.focus=null;dirty=true;toast('The workspace was reset since that page. Showing the current one');return}
+  S.entered=true;S.view=desc.route;S.focus=null;restoreSelection(desc.route,desc.selection);dirty=true;
+  setTimeout(()=>{const m=$('#main');if(m)m.scrollTop=desc.scrollY||0},0);
+});
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(history.state&&history.state.route===v)return;if(known(v)&&v!==S.view){S.entered=true;S.view=v;S.focus=null;dirty=true}});
 addEventListener('resize',()=>{fit.all=false;need=1;wake()});
 /* keep the session when a new version of this page is published */
 const hot=window.claude?.hot;hot?.snapshot?.(()=>PG.clone(PG.S));

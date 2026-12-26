@@ -87,9 +87,9 @@ const initial=()=>({v:3,passports:[seedPassport()],decisions:[],configs:clone(PG
   lab:{lanes:clone(PG.PRESETS[0].lanes),snaps:null,preset:'upgrade',label:'',q:'',t:0,playing:false,speed:2,status:'ready',done:[],split:false,show:'both',setup:true,rf:'all'},
   runs:[],evidence:PG.EVIDENCE.map(e=>({...e,site:'Warehouse A',origin:'seeded fixture'})),nextEv:201,nextRun:1,cov:{base:{},cand:{},ctrl:{}},suite:null,bench:null,vopt:{omit:false,unknown:false,weak:false},vf:{q:'',kind:'all',st:'all'},sc:null,
   pol:{where:'floor',cfg:'v1',site:'Warehouse A',asset:'controlled',authz:false},
-  tab:'ledger',rcfg:'v2',open:null,ev:'EV-101',evt:'v2',evf:{q:'',cfg:'all',result:'all',use:'all'},af:'all',node:null,gmode:'impact',gview:'graph',gz:1,gq:''});
+  tab:'ledger',rcfg:'v2',open:null,ev:'EV-101',evt:'v2',evf:{q:'',cfg:'all',result:'all',use:'all'},af:'all',node:null,gmode:'impact',gview:'graph',gz:1,gq:'',generation:1});
 let S=PG.S=initial();
-PG.reset=()=>{const e=S.entered;S=PG.S=initial();S.entered=e};
+PG.reset=()=>{const e=S.entered,g=S.generation;S=PG.S=initial();S.entered=e;S.generation=g+1};
 /* Run a check on a throwaway copy of the workspace. Nothing it does can reach the real state. */
 PG.sandbox=fn=>{const keep=S;S=PG.S=clone(S);try{return fn(S)}finally{S=PG.S=keep}};
 PG.clone=clone;
