@@ -434,6 +434,18 @@ export function targetedRegressionGate({affected,mappingComplete,mandatory}){
  if(hasOrdinary)return {selection:'ordinary'}
  return {selection:'none'}
 }
+// Evidence ledger ingestion gate. Identical canonical bytes under an existing
+// key are always a replay, never a new insert — the original evidence ID is
+// returned unchanged. Conflicting bytes under that same key are rejected
+// outright, never treated as an update, so recorded bytes can never change
+// underneath an existing ID. Any genuinely new key always creates a new
+// record, whether or not it happens to carry a payload identical to another
+// run's, since evidence identity is the key, not the content.
+export function evidenceIngestionGate({sameKey,samePayload,newRun}){
+ if(!sameKey)return {outcome:'created',inserts:1}
+ if(samePayload)return {outcome:'replay',inserts:0}
+ return {outcome:'conflict',inserts:0}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
