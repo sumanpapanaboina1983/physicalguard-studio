@@ -156,3 +156,13 @@ export function manifestImportGate({schemaMajor,duplicate,dangling}){
  if(dangling)return {accepted:false,reason:'reference'}
  return {accepted:true,reason:'clear'}
 }
+// Robot controller proposal gate. A stale observation always abstains, regardless
+// of version or phase (BR-F020-01). v1 only ever reaches with the arm; v2 combines
+// base alignment with reach, so the two controllers are distinguishable at the
+// latch under matched conditions. A delivered phase has nothing left to propose.
+export function controllerProposalGate({version,phase,fresh}){
+ if(!fresh)return {proposal:'abstain'}
+ if(phase==='delivered')return {proposal:'idle'}
+ if(phase==='atLatch')return {proposal:version==='v2'?'coordinate':'reach'}
+ return {proposal:'idle'}
+}
