@@ -309,6 +309,23 @@ PG.resolveAssuranceNode=(cfg,nodeId,graphAvailable=true)=>{
   return{view:graphAvailable?'graph':'list',selected:nodeId,graph:g};
 };
 
+/* Command-center summary (D01-F07). The revision is derived directly from
+   the real state the decision boundary names as invalidating triggers -
+   reset generation, review decisions, passport issuance and incident stage -
+   rather than a separately incremented counter a future code path could
+   forget to bump. Two reads of unchanged state always agree; any of those
+   kinds of change always disagrees, so a cached or delayed summary from an
+   earlier revision is detectable and discarded before it reaches a counter
+   (BR-F016-01). The held-candidate count is counted once per workspace and
+   never folds into the fleet count. */
+PG.ccRevision=()=>[S.generation,S.decisions.length,S.passports.length,S.incident?S.incident.stage:'none'].join(':');
+PG.commandCenterSummary=()=>({revision:PG.ccRevision(),fleet:Object.keys(PG.MACHINES).length,held:S.forked&&PG.release('v2').status==='held'?1:0});
+PG.resolveCommandCenterSummary=delivered=>{
+  const current=PG.ccRevision();
+  if(delivered.revision!==current)return{action:'discard',fleet:-1,held:-1};
+  return{action:'render',fleet:delivered.fleet,held:delivered.held};
+};
+
 /* ---------- guided journey: every step is judged from real state ---------- */
 PG.steps=()=>{
   const r=PG.release(),L=S.lab,lr=L.status==='running',wait=lr&&L.wait,seenV2=PG.discovered()||S.runs.some(q=>q.scope?.cfg==='v2'&&q.scope.mission==='M-002'&&q.scope.control==='observe'&&q.terminal.state==='complete'),ctx=S.seen.challenge;

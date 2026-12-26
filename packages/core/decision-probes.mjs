@@ -469,6 +469,16 @@ export function auditAppendGate({committed,duplicate,priorSeq}){
  if(!committed||duplicate)return {eventsAdded:0,lastSeq:priorSeq}
  return {eventsAdded:1,lastSeq:priorSeq+1}
 }
+// Command-center summary render gate. A summary delivered for any revision
+// other than the one currently in view is discarded before it can touch a
+// counter at all — the sentinel -1 means no render happened, never a real
+// fleet count of zero (BR-F016-01). The held-candidate count never leaks
+// into the fleet count: a held candidate increases its own count while the
+// fleet count tracks identities alone.
+export function commandCenterRenderGate({robots,heldCandidates,revision,currentRevision}){
+ if(revision!==currentRevision)return {action:'discard',fleet:-1}
+ return {action:'render',fleet:robots}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
