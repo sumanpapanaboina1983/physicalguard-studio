@@ -1,0 +1,40 @@
+name: PhysicalGuard local checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: pgci
+          POSTGRES_DB: pgtest
+          POSTGRES_PASSWORD: disposable_ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U pgci -d pgtest"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run verify
+      - run: npm run test:integration
+        env:
+          PG_TEST_POSTGRES: "1"
+          DATABASE_URL: postgresql://pgci:disposable_ci_only@127.0.0.1:5432/pgtest
+      - run: npm run test:performance
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          PG_PLAN_ONLY: "1"
+      - run: npm run test:e2e -- twin.spec
+      - run: npm run stage:preview
+      - run: npm run promotion-gate
