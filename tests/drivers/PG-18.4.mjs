@@ -1,1 +1,1 @@
-export { submissionSubset as run } from '../../packages/core/decision-probes.mjs'
+export { hackathonSubmissionGate as run } from '../../packages/core/decision-probes.mjs'

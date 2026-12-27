@@ -608,6 +608,18 @@ export function complianceEvidenceGate({reachable,redacted,revisionMatches,disti
  if(!distinctUse)return {decision:'duplicate'}
  return {decision:'reviewable'}
 }
+// Hackathon submission readiness gate. Category, article length, video
+// duration, disclosure and rights each block independently; checked in the
+// order the decision boundary states them, so the reported reason always
+// names the first real blocker rather than a generic failure.
+export function hackathonSubmissionGate({tags,words,seconds,disclosure,rights}){
+ if(tags!==1)return {ready:false,reason:'category'}
+ if(words<500)return {ready:false,reason:'article'}
+ if(seconds>=180)return {ready:false,reason:'duration'}
+ if(!disclosure)return {ready:false,reason:'disclosure'}
+ if(!rights)return {ready:false,reason:'rights'}
+ return {ready:true,reason:'clear'}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
