@@ -572,6 +572,19 @@ export function visualAccessibilityGate({width,reachable,labels,focus}){
  if(!focus)return {verdict:'fail'}
  return {verdict:'pass'}
 }
+// Deployment-verification ship gate. A successful HTTP 200 alone has no
+// release value: public reachability is checked first, then that the
+// served revision is actually the submitted one, then the worker asset
+// that makes the demo interactive, then that scoped persistence actually
+// reaches a real backend - in that order, so a denial always names the one
+// thing that would actually block judging rather than a generic failure.
+export function deploymentShipGate({publicAccess,correctBuild,worker,scopedRead}){
+ if(!publicAccess)return {ship:false,reason:'access'}
+ if(!correctBuild)return {ship:false,reason:'revision'}
+ if(!worker)return {ship:false,reason:'asset'}
+ if(!scopedRead)return {ship:false,reason:'backend'}
+ return {ship:true,reason:'clear'}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
