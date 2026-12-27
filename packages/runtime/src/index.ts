@@ -1,3 +1,4 @@
+export * from "./TelemetryReducer.ts";
 type Point = { x: number; y: number };
 export function segmentOffset(p: Point, a: Point, b: Point) {
   const dx = b.x - a.x,
