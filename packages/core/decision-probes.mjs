@@ -545,6 +545,19 @@ export function reviewCommitGate({validSession,owner,reviewer,fresh}){
  if(!fresh)return {http:409,approvals:0}
  return {http:201,approvals:1}
 }
+// Performance-cost reporting gate. A leaked worker fails the check outright,
+// regardless of how many samples were taken or how fast they ran - speed
+// never excuses a resource leak. Below the sample floor is reported as
+// insufficient rather than silently computing a distribution on too few
+// points. Missing billing is its own separate, honest state (partial, cost
+// unknown) rather than ever being read as zero cost.
+export function performanceCostGate({samples,billing,workerLeaks}){
+ const costKnown=billing
+ if(workerLeaks>0)return {status:'failed',costKnown}
+ if(samples<30)return {status:'insufficient',costKnown}
+ if(!billing)return {status:'partial',costKnown}
+ return {status:'measured',costKnown}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
