@@ -38,6 +38,7 @@ Open [http://127.0.0.1:4173](http://127.0.0.1:4173). Use that exact host. The fi
 | [evidence](evidence/README.md) | Destination for reviewed proof from your builds |
 | [references](references/README.md) | Unchanged source ZIPs and earlier design material |
 | [Verification](VERIFICATION.md) | What was exercised, remaining risks and delivery status |
+| [Third-party notices](NOTICE.md) | The bundled font and physics engine's own licenses, since the Studio's warehouse scene uses synthetic trajectories, not a real robot feed |
 
 ## First checks
 
@@ -65,13 +66,13 @@ A real AWS Amplify Gen 3 app, `physicalguard-preview`, is deployed with the stat
 To open it for submission (no confirmation prompt — every deployment in the environment becomes public immediately):
 
 ~~~sh
-aws amplifygen3 access-control disable --env preview --profile pg-personal
+aws amplifygen3 access-control disable --env preview --profile YOUR_AWS_PROFILE
 ~~~
 
 To re-gate it afterward:
 
 ~~~sh
-aws amplifygen3 access-control enable --env preview --profile pg-personal
+aws amplifygen3 access-control enable --env preview --profile YOUR_AWS_PROFILE
 ~~~
 
 Full command log, the exact diff, and the AWS org policy history behind this (including how an earlier Service Control Policy block on `amplifygen3:*` was found and later lifted) are in [evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md](evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md), [evidence/feature-verification/3.0.0/D00-F05/verification-report.md](evidence/feature-verification/3.0.0/D00-F05/verification-report.md) and [specifications/hackathon/aws-pending-actions.md](specifications/hackathon/aws-pending-actions.md). `infrastructure/aws/amplify.jsonc` holds the app's persistent identity so `npm run stage:app` never orphans it; `infrastructure/aws/bootstrap.sh` replays the whole setup (IAM user, build, backend, access control, environment variables) idempotently for a fresh AWS account.

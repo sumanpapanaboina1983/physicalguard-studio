@@ -8,6 +8,7 @@ const html=await readFile('apps/studio/index.html','utf8')
 if(!html.includes('</body>'))throw Error('Review new Studio entry')
 await writeFile(out+'/index.html',html.replace('</body>','<script src="bridge.js"></script></body>'))
 for(const f of ['mujoco.js','mujoco.wasm'])await cp('node_modules/@mujoco/mujoco/'+f,out+'/physics/'+f)
+await cp('NOTICE.md',out+'/NOTICE.md')
 const base={bundle:true,platform:'browser',target:'es2022'}
 await build({...base,entryPoints:['apps/bridge/main.ts'],outfile:out+'/bridge.js'})
 await build({...base,entryPoints:['apps/bridge/worker.ts'],outfile:out+'/physics/worker.js',format:'esm',

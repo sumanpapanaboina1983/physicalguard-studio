@@ -585,6 +585,17 @@ export function deploymentShipGate({publicAccess,correctBuild,worker,scopedRead}
  if(!scopedRead)return {ship:false,reason:'backend'}
  return {ship:true,reason:'clear'}
 }
+// Engineering-documentation publish gate. A clean-start failure is checked
+// first, since a reader who cannot even reproduce the setup never reaches
+// the point of checking licenses; missing notices are checked before a
+// private dependency, since both are real blockers on their own and the
+// decision always names the one that actually stopped publication.
+export function engineeringDocsGate({cleanStart,notices,privateDependency}){
+ if(!cleanStart)return {publish:false,reason:'startup'}
+ if(!notices)return {publish:false,reason:'licenses'}
+ if(privateDependency)return {publish:false,reason:'private'}
+ return {publish:true,reason:'clear'}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
