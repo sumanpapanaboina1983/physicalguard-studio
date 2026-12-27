@@ -531,6 +531,20 @@ export function integratedTestGate({complete,evidenceLinked,isolated}){
  if(!isolated)return {release:false,reason:'isolation'}
  return {release:true,reason:'clear'}
 }
+// Security-verification review-commit gate. Checked in this exact order:
+// session validity first (no scope-owning identity at all, 401), then scope
+// ownership (a valid session for the wrong record - a 404, never a 403, so a
+// foreign reference never discloses that the record exists), then reviewer
+// role, then freshness. A reviewer or freshness failure never leaks whether
+// the underlying record exists, since both come after the ownership check
+// has already passed.
+export function reviewCommitGate({validSession,owner,reviewer,fresh}){
+ if(!validSession)return {http:401,approvals:0}
+ if(!owner)return {http:404,approvals:0}
+ if(!reviewer)return {http:403,approvals:0}
+ if(!fresh)return {http:409,approvals:0}
+ return {http:201,approvals:1}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
