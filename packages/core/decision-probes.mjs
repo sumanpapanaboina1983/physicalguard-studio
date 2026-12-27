@@ -504,6 +504,19 @@ export function passportExportGate({issuedEvidence,currentEvidence,site}){
  void currentEvidence
  return {exported:issuedEvidence,scopeMatches:site==='A'}
 }
+// Guided-demo chapter gate. Chapter navigation alone has no authority: this
+// projection never issues a passport by itself (issuesPassport is always
+// false) - actual issuance only ever happens through the real review
+// transaction a chapter merely opens. Revisiting the approval chapter once a
+// candidate is already approved shows its history rather than reopening
+// review, and a site-change request is routed to its own scope check before
+// anything about required checks or approval is even considered.
+export function guidedDemoChapterGate({requested,completedChecks,approved}){
+ if(requested==='siteB')return {action:'checkScope',issuesPassport:false}
+ if(!completedChecks)return {action:'explainBlockers',issuesPassport:false}
+ if(!approved)return {action:'openReview',issuesPassport:false}
+ return {action:'showHistory',issuesPassport:false}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}

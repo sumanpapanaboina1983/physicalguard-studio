@@ -224,9 +224,11 @@ PG.track=()=>S.passports.forEach(p=>{const z=PG.standing(p);if(z.s!==p.last){if(
 PG.reviewKey=cfg=>JSON.stringify([PG.checks(cfg).map(c=>[c.id,c.ok,c.evs]),policy().v,S.bound,S.ctx,S.asms.map(a=>a.v)]);
 PG.issue=(cfg,key)=>{ // The evidence list is copied once and never recalculated.
   const c=PG.checks(cfg);if(c.some(q=>!q.ok)||S.ctx.cam||key!==PG.reviewKey(cfg)||[...S.decisions].reverse().find(d=>d.cfg===cfg)?.key===key)return null;
-  const old=PG.passport(cfg),id='PASSPORT-'+String(S.passports.length+1).padStart(3,'0'),v2=cfg==='v2',dec='DEC-'+String(S.decisions.length+1).padStart(3,'0');
+  const old=PG.passport(cfg);
+  if(old&&!old.revoked&&old.key===key)return old.id; // a replayed approval under the same reviewed key is the same decision, never a second one (BR-F017-01)
+  const id='PASSPORT-'+String(S.passports.length+1).padStart(3,'0'),v2=cfg==='v2',dec='DEC-'+String(S.decisions.length+1).padStart(3,'0');
   if(old&&!old.revoked){old.by=id;old.last='superseded';old.hist.push({e:'Superseded',w:id})}else if(old)old.by=id;
-  S.passports.push({id,dec,cfg,policy:policy().v,control:v2?'CTRL-03':null,site:'Warehouse A',reviewer:'Demo reviewer',at:PG.clock?.()||'',parts:{...S.configs[cfg]},asm:Object.fromEntries(S.asms.map(a=>[a.id,a.v])),evidence:c.flatMap(q=>q.evs||[]),revoked:null,by:null,last:'approved',hist:[{e:'Approved',w:'Demo reviewer'}]});
+  S.passports.push({id,dec,cfg,key,policy:policy().v,control:v2?'CTRL-03':null,site:'Warehouse A',reviewer:'Demo reviewer',at:PG.clock?.()||'',parts:{...S.configs[cfg]},asm:Object.fromEntries(S.asms.map(a=>[a.id,a.v])),evidence:c.flatMap(q=>q.evs||[]),revoked:null,by:null,last:'approved',hist:[{e:'Approved',w:'Demo reviewer'}]});
   S.decisions.push({id:dec,cfg,kind:'Approved',to:id});PG.aud('decision',`${dec}: R-104 ${cfg} approved for simulation`,{actor:'Demo reviewer',link:['tabgo','passports'],to:id});return id;
 };
 PG.reject=(cfg,why)=>{const dec='DEC-'+String(S.decisions.length+1).padStart(3,'0');S.decisions.push({id:dec,cfg,kind:'Rejected',why,key:PG.reviewKey(cfg)});PG.aud('decision',`${dec}: R-104 ${cfg} rejected`,{actor:'Demo reviewer',why,link:['review',cfg]});return dec};
@@ -324,6 +326,23 @@ PG.resolveCommandCenterSummary=delivered=>{
   const current=PG.ccRevision();
   if(delivered.revision!==current)return{action:'discard',fleet:-1,held:-1};
   return{action:'render',fleet:delivered.fleet,held:delivered.held};
+};
+
+/* Guided-demo chapter action resolver (D01-F08). Chapter navigation alone
+   never has authority to issue anything: this always resolves to an action
+   name, never to an issuance - the real issuance only ever happens through
+   PG.issue's own existing review-key dedup (app.js 'approve-ok'), which this
+   resolver does not duplicate or bypass. Revisiting the Decide chapter once
+   a candidate is already approved resolves to showing history (a link back
+   to the issued passport) rather than reopening review, so replaying that
+   chapter can never create a second decision (BR-F017-01). A Warehouse B
+   request is routed to its own scope check before completed checks or
+   approval are even considered. */
+PG.resolveGuideChapterAction=({requested,completedChecks,approved})=>{
+  if(requested==='siteB')return {action:'checkScope',issuesPassport:false};
+  if(!completedChecks)return {action:'explainBlockers',issuesPassport:false};
+  if(!approved)return {action:'openReview',issuesPassport:false};
+  return {action:'showHistory',issuesPassport:false};
 };
 
 /* ---------- guided journey: every step is judged from real state ---------- */
