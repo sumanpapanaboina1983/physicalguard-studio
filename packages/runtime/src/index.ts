@@ -6,3 +6,4 @@ export * from "./CommandGateway.ts";
 export * from "./IncidentTimeline.ts";
 export * from "./IncidentImpact.ts";
 export * from "./RecordedFleetBridge.ts";
+export * from "./SimulatedPauseRule.ts";
