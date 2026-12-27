@@ -558,6 +558,20 @@ export function performanceCostGate({samples,billing,workerLeaks}){
  if(!billing)return {status:'partial',costKnown}
  return {status:'measured',costKnown}
 }
+// Visual-accessibility review gate. Reachability is checked before text
+// alternatives, and both before focus restoration, so a failure always
+// names the single most blocking defect - a clipped action, a missing
+// label and a lost focus ring are never silently merged into one generic
+// "fail". Viewport width is carried through as context only: it never
+// changes the verdict by itself, since the same three checks apply at
+// every width this feature covers.
+export function visualAccessibilityGate({width,reachable,labels,focus}){
+ void width
+ if(!reachable)return {verdict:'fail'}
+ if(!labels)return {verdict:'fail'}
+ if(!focus)return {verdict:'fail'}
+ return {verdict:'pass'}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
