@@ -517,6 +517,20 @@ export function guidedDemoChapterGate({requested,completedChecks,approved}){
  if(!approved)return {action:'openReview',issuesPassport:false}
  return {action:'showHistory',issuesPassport:false}
 }
+// Integrated-test release gate. Completion is checked before evidence
+// linkage, and evidence linkage before isolation, so each failure names the
+// single most useful reason rather than ever defaulting to a generic
+// failure - a guessed value, test fixture or empty job can never read as
+// release:true. Isolation failing (a second browser context affected by the
+// first) blocks release even when every assertion in the completed run
+// itself passed, since a shared-state leak between sessions is its own
+// release blocker regardless of the suite's own pass count.
+export function integratedTestGate({complete,evidenceLinked,isolated}){
+ if(!complete)return {release:false,reason:'incomplete'}
+ if(!evidenceLinked)return {release:false,reason:'trace'}
+ if(!isolated)return {release:false,reason:'isolation'}
+ return {release:true,reason:'clear'}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
