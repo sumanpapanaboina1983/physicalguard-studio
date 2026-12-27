@@ -4,3 +4,4 @@ export * from "./DeviationDetector.ts";
 export * from "./ProposalReview.ts";
 export * from "./CommandGateway.ts";
 export * from "./IncidentTimeline.ts";
+export * from "./IncidentImpact.ts";
