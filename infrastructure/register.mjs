@@ -17,6 +17,10 @@ export function preflight(rows,{receipt=false}={}){
  }
  const proof=id=>rows.find(r=>r?.id===id)?.artifact?.toString().trim()
  if(proof('HC02')&&proof('HC02')===proof('HC03'))issues.push('HC03 needs distinct usage evidence or anchor')
+ // A skill-usage event and an actual-deployment event can be the same real action, but each
+ // row's condition is checked against its own distinct material, never a shared reference:
+ // a reviewer opening HC04 alone must land on deployment facts, not HC03's usage framing.
+ if(proof('HC03')&&proof('HC03')===proof('HC04'))issues.push('HC04 needs distinct deployment evidence or anchor')
  return issues
 }
 // Single category declared for the whole submission (HC09). Matches the official rules tag list.

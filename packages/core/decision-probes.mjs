@@ -596,6 +596,18 @@ export function engineeringDocsGate({cleanStart,notices,privateDependency}){
  if(privateDependency)return {publish:false,reason:'private'}
  return {publish:true,reason:'clear'}
 }
+// Compliance-evidence review gate. A dead link is checked first (nothing
+// else about a row matters if a reviewer cannot even open it), then an
+// exposed identifier (a reachable but sensitive artifact is its own
+// release blocker), then a stale revision, then reused material - each a
+// distinct, independently named reason rather than one generic rejection.
+export function complianceEvidenceGate({reachable,redacted,revisionMatches,distinctUse}){
+ if(!reachable)return {decision:'broken'}
+ if(!redacted)return {decision:'sensitive'}
+ if(!revisionMatches)return {decision:'stale'}
+ if(!distinctUse)return {decision:'duplicate'}
+ return {decision:'reviewable'}
+}
 export function policyRuleGate({site,action,requiredControl}){
  const knownControls=new Set(['CTRL-01','CTRL-02','CTRL-03'])
  if(site==='none')return {diagnostic:'site',publishable:false}
