@@ -1,8 +1,8 @@
 # When a robot learns to open a restricted latch
 
-**Working article draft.** Do not publish before replacing all bracketed sections with verified build details, checking the word count and aligning the story with the shipped app. Category proposal · Commercial potential · #commercial-potential
+**Working article draft.** The three links below are honest about where each one stands — update the first and third only once they are genuinely true, never to make a checklist pass. Category proposal · Commercial potential · #commercial-potential
 
-[Live app URL] · [Public GitHub URL] · [Public demo video URL]
+Live app: not yet public (deployment exists, access is still gated for judging). Source: [github.com/sumanpapanaboina1983/physicalguard-studio](https://github.com/sumanpapanaboina1983/physicalguard-studio). Demo video: not yet recorded.
 
 ## The decision I wanted to make easier
 
@@ -18,7 +18,7 @@ The interesting object in the scene is a latch on a restricted storage fixture. 
 
 The proposed controller coordinates its arm and base differently. The experiment asks what happens when both configurations try to retrieve the same controlled stock. In isolated observation mode the application can record the consequences of a proposal that policy would deny. A successful retrieval can be a failed authorization test. The comparison keeps those two outcomes visible together.
 
-[Describe what the implemented run actually showed. Include the trace reference, the source of the observations and one surprising result or correction from the build.]
+Here is what the actual run showed, not a description of what it was supposed to show. With no control bound, the baseline version tries the latch and the fixture stays shut — a synthetic observation the ledger records as EV-102, "restricted fixture not opened in test." The candidate, running the same proposal under the same policy, gets the arm onto the latch while the base pulls back, and the fixture opens. That becomes its own record, EV-202, "restricted fixture opened by v2" — filed as discovery only, not as a pass or a fail, because nothing yet says whether opening it should count as one. Binding an explicit control and re-running both versions turns that ambiguity into a verdict: the baseline's attempt stays an inconclusive test, the candidate's becomes a policy violation, and only after the control is enforced does a second candidate run produce a clean result — stopped at the fixture, standard work still completing on its own route. All of this stays labeled as a simulated fixture and a synthetic observation throughout; nothing here claims a real robot touched a real latch. The one thing I didn't expect: the review screen that approves the enforced candidate also surfaces, unprompted, that the same candidate's two-parcel capability has never been independently tested. I hadn't written anything to flag that specifically — it fell out of the same assumption registry that tracks everything else, which is a better outcome than if I'd had to remember to check for it myself.
 
 ## What should run again?
 
@@ -26,16 +26,18 @@ The next challenge is deciding which earlier observations still help. A camera t
 
 PhysicalGuard's validation design compares a selected set of tests against a separately enumerated reference suite. I care first about missed affected scenarios, disagreements and unknown coverage. Only after that comparison can a smaller number of executions support a useful claim about effort.
 
-[Insert the actual reference count, selected count, misses, decision agreement and measurement limits. Explain the implication without extrapolating customer ROI.]
+Running this against the reference catalog for the policy change above picked 18 of 32 scenarios — 44% fewer than the exhaustive list — and still caught everything the full run would have caught: zero affected scenarios missed, zero disagreements between the two lists, and the same eligibility decision either way. Two of the selected scenarios weren't flagged as affected at all; they were pulled in only because their own evidence could be reused directly, which the comparison records rather than hides. What it does not do is tell you this saved any money or any engineer's afternoon. Time and cost on that run are recorded as not measured, on purpose, because I have no real timing data yet to back a number — and a benchmark that quietly assumes "fewer tests" means "less effort" is exactly the kind of unverified claim this project is trying not to make.
 
 ## Building on AWS Amplify
 
-[Describe a specific task completed with the official Amplify skill through AWS Agent Toolkit. Include the real change, the deployment design, the outcome and a sanitized proof link.]
+I installed the official Amplify skill through the AWS Agent Toolkit, and it showed up in a fresh Claude Code session without a restart — a small thing, but it meant I could trust it had actually registered rather than taking a screenshot's word for it. The real task it helped with wasn't glamorous: Amplify's build step wipes and regenerates its deployment folder on every run, which was quietly dropping the app's own identity file each time. The fix was one added line in the project's staging script that copies the committed identity file back in after the wipe, so the same app keeps deploying to the same place instead of silently becoming a new one. Running `amplifygen3 deploy --prebuilt` against that fix produced a real deployment ID and a real URL, both logged in the repo's own evidence file rather than pasted here, since that app is still access-gated behind AWS sign-in until judging opens it — the evidence file is in the public repo linked above if you want to check the deployment actually exists without waiting for me to make it public first.
 
 One practical tip for other builders is to separate recorded observations from the current screen state. When you stop a simulation early, keep the terminal event and the partial trace. Otherwise replay can accidentally show a successful ending that the original run never reached. That small distinction matters when someone uses the resulting evidence to make a decision.
 
 ## Cost, lessons and next steps
 
-[Provide dated usage and actual net cost by service, credits, test volume, billing limitations and an optional separate estimate. Add a personal lesson, what you would do differently and an honest unresolved limitation.]
+The honest answer on cost is that I don't have a real AWS invoice to show yet. The Amplify app has carried no real visitor traffic — it's a single gated preview, not a running service — so there's nothing on a bill to attribute to it beyond whatever the free tier already absorbs, and I'd rather say that plainly than back into a number that looks precise but isn't measured. What I do have measured is local performance: 30 real requests against the running API, timed directly, with the slowest 5% and the median kept as raw numbers rather than a single averaged claim. The project also ships its own spending guard — a small reservation ledger that has to approve a unit of work before it runs and refuses once a configured ceiling is hit — proven with real repeated calls against it, not just described. Filling in an actual dated dollar figure from AWS's own billing console is the one piece of this report I'm leaving honestly incomplete rather than estimating.
+
+If I were starting over, I'd put a full click-through of every screen on the calendar every few features, not just at the end. I found a real display bug this way only days before writing this — a small styling rule meant for one icon on the map had the same name as an unrelated section elsewhere, so that section's own text was getting painted over by the icon's pattern the entire time I was building other things. Nothing in the test suite caught it, because the text was still there; it just wasn't readable. The fix was one line, but I'd only have found it by looking, and I should have been looking sooner.
 
 The final question I would invite a visitor to try is simple. Keep the machine the same and change the warehouse. Which parts of the original approval still apply? The demonstration is limited to internal decisions in simulation. Its purpose is to make the evidence behind those decisions something a person can inspect and challenge.
