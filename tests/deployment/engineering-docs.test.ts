@@ -10,7 +10,9 @@ import { engineeringDocsGate } from "../../packages/core/decision-probes.mjs";
 test("README's documented commands exist for real, and the bundled third-party assets are actually disclosed", async () => {
   const readme = await readFile("README.md", "utf8");
   const pkg = JSON.parse(await readFile("package.json", "utf8"));
-  const documentedCommands = [...readme.matchAll(/npm run ([\w:-]+)/g)].map((m) => m[1]);
+  const documentedCommands = [...readme.matchAll(/npm run ([\w:-]+)/g)]
+    .map((m) => m[1])
+    .filter((cmd): cmd is string => cmd !== undefined);
   assert.ok(documentedCommands.length > 0, "README must document at least one runnable command");
   for (const cmd of new Set(documentedCommands))
     assert.ok(cmd in pkg.scripts, `README documents "npm run ${cmd}" but package.json has no such script`);

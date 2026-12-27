@@ -29,7 +29,10 @@ export class RouteMonitor {
     let bestDist = Infinity;
     let bestIndex = -1;
     for (let i = 0; i < this.#route.length - 1; i++) {
-      const d = segmentOffset(pose, this.#route[i], this.#route[i + 1]);
+      const a = this.#route[i];
+      const b = this.#route[i + 1];
+      if (!a || !b) continue;
+      const d = segmentOffset(pose, a, b);
       // Take the minimum finite distance, breaking ties by segment index: a strict
       // "<" keeps the first (lowest-index) segment on an exact tie.
       if (d !== null && Number.isFinite(d) && d < bestDist) {
