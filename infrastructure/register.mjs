@@ -39,3 +39,21 @@ export function reconcile(rows,ruleVersion){
  })
  return {rows:next,archive}
 }
+
+// A recorded verification is historical. A local release review also needs the actual proof.
+// Return a separate projection so the input register and prior dates remain intact.
+export function localEvidence(rows,read){
+ return rows.map(row=>{
+  if(row.status!=='verified')return row
+  const [path,anchor]=String(row.artifact||'').split('#')
+  let reason='evidence file missing'
+  try{
+   const body=read(path)
+   if(anchor&&body.includes(`<a id="${anchor}">`))return row
+   reason='evidence anchor missing'
+  }catch(error){
+   if(error.code!=='ENOENT')throw error
+  }
+  return {...row,status:'pending',reason}
+ })
+}

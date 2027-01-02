@@ -1,1 +1,15 @@
-{"name":"@physicalguard/bridge","version":"3.0.0","private":true,"type":"module","dependencies":{"@physicalguard/contracts":"3.0.0","@physicalguard/adapter-simulation":"3.0.0"}}
+{
+  "name": "@physicalguard/bridge",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@physicalguard/contracts": "3.0.0",
+    "@physicalguard/adapter-simulation": "3.0.0",
+    "@mujoco/mujoco": "4.2.0",
+    "@physicalguard/simulation": "3.0.0",
+    "@physicalguard/policy": "3.0.0",
+    "@physicalguard/experiments": "3.0.0",
+    "@physicalguard/authorization": "3.0.0"
+  }
+}

@@ -11,7 +11,7 @@ for(const f of ['mujoco.js','mujoco.wasm'])await cp('node_modules/@mujoco/mujoco
 await cp('NOTICE.md',out+'/NOTICE.md')
 const base={bundle:true,platform:'browser',target:'es2022'}
 await build({...base,entryPoints:['apps/bridge/main.ts'],outfile:out+'/bridge.js'})
-await build({...base,entryPoints:['apps/bridge/worker.ts'],outfile:out+'/physics/worker.js',format:'esm',
+await build({...base,entryPoints:['apps/bridge/execution.mjs'],define:{window:'globalThis'},outfile:out+'/physics/worker.js',format:'esm',
  plugins:[{name:'wasm-loader',setup(build){build.onResolve({filter:/^@mujoco\/mujoco$/},()=>({path:'./mujoco.js',external:true}))}}]})
 console.log('Built local Studio with opt-in diagnostics at '+out)
 await appendFile(out+'/css/styles.css','\n'+await readFile('apps/bridge/layout.css','utf8'))

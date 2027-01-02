@@ -1,8 +1,8 @@
 # AWS — pending actions (you, not Claude)
 
-**Update, 2026-12-26, later the same day: the SCP deny itself is lifted.** `aws amplifygen3 app list --profile pg-personal` now succeeds live ("No apps found in this account and region."), re-verified twice independently. The account is still inside the same AWS Organization, so this wasn't a re-platforming — something (most likely the new "project" experience setup at settings.aws.com) actually detached or edited the blocking SCP. Amplify Gen 3 is unblocked; the Gen 2 workaround below is no longer required, though it remains a valid fallback if the deny ever reappears. Full log: [D00-F02 verification report, "Update" section](../../evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md).
+**Update, 2026-12-26, later the same day: the SCP deny itself is lifted.** `aws amplifygen3 app list --profile pg-personal` now succeeds live ("No apps found in this account and region."), re-verified twice independently. The account is still inside the same AWS Organization, so this wasn't a re-platforming — something (most likely the new "project" experience setup at settings.aws.com) actually detached or edited the blocking SCP. Amplify Gen 3 is unblocked; the Gen 2 workaround below is no longer required, though it remains a valid fallback if the deny ever reappears. Full log: D00-F02 (external verification report unavailable in this checkout).
 
-Previously resolved 2026-12-26 by switching tracks (superseded by the above). Full technical detail and command log: [D00-F02 verification report](../../evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md).
+Previously resolved 2026-12-26 by switching tracks (superseded by the above). Full technical detail and command log: D00-F02 (external verification report unavailable in this checkout).
 
 ## History (for context, no longer actionable)
 

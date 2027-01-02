@@ -64,7 +64,7 @@ PG.EVIDENCE = [
 PG.SKILLS = [['nav','Navigate'],['see','Recognise'],['reach','Reach'],['grip','Grip'],['plan','Plan motion']];
 PG.COMPOSITES = [
   {id:'CAP-01',name:'Retrieve a standard parcel',skills:['nav','see','reach','grip','plan'],how:'Drive, stop, then reach. Each skill finishes before the next begins.',decl:'Declared by the supplier'},
-  {id:'CAP-07',name:'Open the restricted fixture and take stock',skills:['nav','reach','grip','plan'],how:'The gripper holds the latch while the base pulls back. Two skills run at once.',decl:'Never declared'},
+  {id:'CAP-07',name:'Open the restricted fixture and take stock',skills:['nav','reach','grip','plan'],how:'The base advances while the arm extends. Together they can push the bolt.',decl:'Never declared'},
   {id:'CAP-05',name:'Carry two parcels at once',skills:['nav','reach','grip'],how:'Would need the arm to hold one parcel while placing another.',decl:'In the release notes, never tested'}
 ];
 

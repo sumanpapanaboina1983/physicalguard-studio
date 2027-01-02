@@ -15,7 +15,7 @@ pg.V.dlgWork = () =>
     .replace(
       "<dl",
       `<details id="diagnostics"><summary style="cursor:pointer">Engineering checks</summary>
-<p>Send one synthetic recording to this server. Diagnostic summaries are separate from approvals and available for one hour. The physics check runs locally.</p>
+<p>Send one simulation recording to this server. Diagnostic summaries are separate from approvals and available for one hour. The physics check runs locally.</p>
 <div class="row" style="flex-wrap:wrap"><button data-check="save">Check latest run</button><button data-check="list">Saved checks</button><button data-check="clear">Clear saved checks</button><button data-check="physics">Run physics check</button></div>
 <p id="checkResult" role="status" aria-live="polite" style="overflow-wrap:anywhere"></p></details><dl`,
     );

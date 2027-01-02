@@ -14,10 +14,9 @@ function substantiveWordCount(markdown) {
 
 test("the real submission article, after stripping unfilled draft prompts, is independently word-counted", () => {
   const article = readFileSync("specifications/hackathon/submission-article.md", "utf8");
-  // The draft still carries literal bracketed prompts ("[Describe what the implemented
-  // run actually showed...]") - a real example of the "insufficient words after removing
-  // all prompts" check this feature exists to apply, not a fixture.
-  assert.match(article, /\[Describe /, "this draft still contains unfilled bracketed prompts to strip");
+  // The current draft already contains prose. Exercise prompt stripping separately.
+  assert.doesNotMatch(article, /\[Describe /);
+  assert.equal(substantiveWordCount(article+"\n[Describe the actual run here]"),substantiveWordCount(article));
   const words = substantiveWordCount(article);
   assert.ok(words > 0);
   // Record what currently exists, not an assumed pass - this is the actual substantive

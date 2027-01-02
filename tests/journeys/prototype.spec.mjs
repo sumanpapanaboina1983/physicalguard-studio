@@ -16,6 +16,7 @@ test('stopped playback respects the cutoff and adds no evidence',async({page})=>
  await page.click('#explore')
  await page.evaluate(()=>{window.PG.debug.A.preset('route');window.PG.debug.touch()})
  await page.click('#labRun')
+ await page.waitForFunction(()=>!window.PG.S.lab.pending)
  await page.evaluate(()=>{window.PG.S.lab.t=12})
  await page.click('[data-act=lab-stop]')
  await expect.poll(()=>page.evaluate(()=>window.PG.S.runs.length)).toBe(1)

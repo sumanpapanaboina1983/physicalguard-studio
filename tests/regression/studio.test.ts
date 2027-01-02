@@ -9,6 +9,7 @@ function eligible() {
       p.recordRun(p.scopeOf({ cfg: "v2", mission, control: "enforce", env: "ENV-01", seed: 42 }));
   };
   rerun();
+  p.S.bench = p.runBenchmark();
   assert.equal(p.release().status, "eligible");
   return { p, rerun };
 }

@@ -35,7 +35,7 @@ test("a version difference alone is the intended comparison, not flagged as conf
 
 test("a genuine latch divergence with matched seed and site is found and pinned to the fixture", () => {
   const p = fresh();
-  p.S.lab.lanes = [lane({ mission: "M-002", control: "observe" }), lane({ mission: "M-002", control: "enforce" })];
+  p.S.lab.lanes = [lane({ cfg: "v2", mission: "M-002", control: "observe" }), lane({ cfg: "v2", mission: "M-002", control: "enforce" })];
   p.S.lab.snaps = p.S.lab.lanes.map((l: unknown) => p.scopeOf(l));
   const split = p.split();
   assert.ok(split);

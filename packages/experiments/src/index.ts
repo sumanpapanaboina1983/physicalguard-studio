@@ -1,3 +1,4 @@
+export {compare} from "../compare.mjs";
 import type { Run } from "@physicalguard/contracts";
 import { deriveCustody } from "@physicalguard/simulation";
 export * from "./ScenarioCatalog.ts";

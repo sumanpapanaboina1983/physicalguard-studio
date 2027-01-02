@@ -2,7 +2,7 @@
 
 A controller upgrade lets Atlas open a restricted warehouse fixture. Can the team prove a new control blocks that action while ordinary deliveries still work? Use the guided Studio to compare versions, investigate the change, test a control, issue a simulation-only approval and challenge it when conditions change.
 
-**Start with the root folder `physicalguard/` in Claude Code.** The latest Claude Studio is the default. Its warehouse uses synthetic trajectories. The server and a separate physics worker are working engineering examples. No robot, AWS credentials, Python environment, Docker or AI model is needed for the default path.
+**Start with the root folder `physicalguard/` in Claude Code.** The latest Claude Studio is the default. Its warehouse uses synthetic trajectories. The lab runs a MuJoCo sliding bolt test in a worker. Approval covers only this simulated example. No robot, AWS credentials, Python environment, Docker or AI model is needed for the default path.
 
 ## Build and run locally
 
@@ -32,7 +32,7 @@ There are two separate build targets. Know which one you're using before you dep
 
 | Target | Command → output | What it includes |
 |---|---|---|
-| Static preview | `npm run stage:preview` → `dist/amplify-preview` | The Studio UI only, synthetic browser-fixture data. No server, no engineering panel, no physics worker. No AWS call is made by this command itself — it only prepares files. |
+| Static preview | `npm run stage:preview` → `dist/amplify-preview` | Studio, scripted routes and a local MuJoCo worker. No API or engineering panel. No AWS call is made by this command itself — it only prepares files. |
 | Full app | `npm run stage:app` → `dist/amplify-app` | The Studio UI **and** the real `apps/api` server behind it, wired to Amplify Gen 3's own managed Postgres via `PG_STORE=amplify`. This is what is actually deployed today. |
 
 ### First-time setup in a fresh AWS account
@@ -75,7 +75,7 @@ aws amplifygen3 access-control enable --env preview --profile YOUR_AWS_PROFILE
 
 Environment variables already set on `preview`: `PG_STORE=amplify` (use the managed Postgres, not the local embedded/ephemeral fallback) and `PUBLIC_ORIGIN` (the real deployed URL, so the server's own same-origin check passes for real browser requests).
 
-Full command log, the exact diff, and the AWS org policy history behind this deployment (including a Service Control Policy that once blocked `amplifygen3:*` and was later lifted) are in [evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md](evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md), [evidence/feature-verification/3.0.0/D00-F05/verification-report.md](evidence/feature-verification/3.0.0/D00-F05/verification-report.md), [specifications/hackathon/aws-pending-actions.md](specifications/hackathon/aws-pending-actions.md) and [infrastructure/aws/README.md](infrastructure/aws/README.md).
+Historical verification reports D00-F02 and D00-F05 are absent from this checkout. See the [AWS notes](specifications/hackathon/aws-pending-actions.md) and [deployment runbook](infrastructure/aws/README.md).
 
 ## Exercise every capability
 
@@ -135,7 +135,7 @@ Five tabs: **Ledger** (every evidence record, filterable by configuration, resul
 
 ### Workspace (top-right menu)
 
-Opens a dialog showing what's in this browser tab right now: whether a candidate exists, how many runs and evidence records exist, and a reminder that the data source is synthetic fixtures, not a connected simulator.
+Opens a dialog showing what's in this browser tab right now: whether a candidate exists, how many runs and evidence records exist, and a reminder that the lab combines synthetic fixtures with local RS-1 physics.
 
 - **Reset workspace** clears everything in this tab (candidate, runs, records, decisions) and restores the original seeded demo data. It does not touch anything on the server.
 - Expand **Engineering checks** for a small, separate diagnostic panel, unrelated to the demo's approvals:

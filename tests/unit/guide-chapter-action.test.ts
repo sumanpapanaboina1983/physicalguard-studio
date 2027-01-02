@@ -31,6 +31,7 @@ test("replaying the approval chapter after a passport already exists never dupli
   const p = fresh();
   p.S.bound = true;
   for (const mission of ["M-001", "M-002"]) p.recordRun(p.scopeOf({ cfg: "v2", mission, control: "enforce", env: "ENV-01", seed: 42 }));
+  p.S.bench = p.runBenchmark();
   assert.equal(p.release().status, "eligible");
 
   const key = p.reviewKey("v2");

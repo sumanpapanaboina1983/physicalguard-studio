@@ -11,10 +11,11 @@ test('@visual renderer handoff keeps the same measured cursor',async({page},info
  await expect(page.locator('#guideGo')).toHaveAttribute('data-act','g-impact',{timeout:30000})
  const sample=()=>page.evaluate(()=>{
  const p=window.PG,r=p.laneRecs()[1],t=p.split().t,event=r.events.find(e=>e.text==='Latch opens')
- return {before:p.at(r,t-1).door,after:p.at(r,event.t).door,at:p.S.lab.t,count:p.S.runs.length}
+ return {before:p.at(r,t-1).door,crossing:p.at(r,event.t).door,after:p.at(r,event.t+.25).door,at:p.S.lab.t,count:p.S.runs.length}
  })
  const a=await sample()
  expect(a.before).toBe(0)
+ expect(a.crossing).toBeGreaterThan(.9)
  expect(a.after).toBeGreaterThan(.95)
  const plan=page.locator('.plan2d svg')
  const isPlan=process.env.PG_PLAN_ONLY==='1'
