@@ -21,6 +21,10 @@ test('@journey change → evaluate → approve → challenge → save → reload
  }
  }
  await expect(page.getByText('Journey complete.',{exact:true}).first()).toBeVisible()
+ await expect(page.locator('#main')).toContainText('Suspended')
+ expect(await page.evaluate(()=>window.PG.release('v2').status)).toBe('suspended')
+ await page.click('[data-act=ctx][data-arg=control]')
+ await page.click('[data-act=ctx][data-arg=site]')
  await expect(page.locator('#main')).toContainText('Not covered')
  expect(await page.evaluate(()=>window.PG.standing(window.PG.passport('v2')).t)).toBe('Approved')
  for(const key of ['g-fork','g-observe','g-impact','g-bind','g-required','g-bench','g-approve','g-challenge'])expect(seen.has(key),key).toBeTruthy()

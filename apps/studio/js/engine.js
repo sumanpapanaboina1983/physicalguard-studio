@@ -167,6 +167,7 @@ PG.changedParts=changedParts;
 const partName=id=>PG.COMPONENTS['R-104'].find(c=>c.id===id).name.toLowerCase();PG.partName=partName;
 const expired=e=>S.ctx.expired.includes(e.id);
 PG.applies=(e,cfg,site='Warehouse A')=>{
+  if(e.origin==='simulator recording')return{k:'unk',t:'Unverified source',why:'Imported replay only. No approval credit.'};
   if(e.site!==site)return{k:'unk',t:'Other site',why:`Recorded at ${e.site}. It says nothing about ${site}.`};
   if(e.incident){const own=S.incident?.ev===e.id,cl=own&&cleared(cfg);return!own||cl?{k:'unk',t:'Followed up',why:'A later route check answered it.'}:{k:'warn',t:'Open question',why:cfg==='v1'?'Recorded on v1. A new route check is needed.':'v2 uses the same lidar and base, so it needs a route check too.'}}
   if(expired(e))return{k:'hold',t:'Expired',why:'It is past its validity date and has to be repeated.'};
@@ -184,12 +185,13 @@ PG.applies=(e,cfg,site='Warehouse A')=>{
   return{k:'unk',t:'Not applicable',why:'Recorded on a different configuration.'};
 };
 const good=(e,cfg)=>!!e&&!S.ctx.lost.includes(e.id)&&e.result==='pass'&&PG.applies(e,cfg).k==='ok';
+const latestRequired=mission=>find(e=>e.cfg==='v2'&&e.mission===mission&&e.site==='Warehouse A'&&e.env==='ENV-01'&&e.control==='enforce'&&e.run&&e.origin!=='simulator recording'&&e.pol===policy().v);
 const std=(cfg,from=0)=>find(e=>e.cfg===cfg&&e.mission==='M-001'&&e.control==='enforce'&&e.run&&num(e)>=from&&good(e,cfg));
-const cleared=cfg=>!S.incident||!!S.evidence.find(e=>e.cfg===cfg&&e.mission==='M-001'&&e.run&&e.result==='pass'&&num(e)>S.incident.no);
+const cleared=cfg=>!S.incident||!!S.evidence.find(e=>e.cfg===cfg&&e.mission==='M-001'&&e.run&&e.result==='pass'&&e.origin!=='simulator recording'&&e.independent==='pass'&&num(e)>S.incident.no);
 PG.cleared=cleared;
-PG.discovered=()=>find(e=>e.cfg==='v2'&&e.mission==='M-002'&&e.control==='observe'&&e.result==='fail');
-PG.rt1=()=>{const e=std('v2');return e&&(!S.incident||num(e)>S.incident.no)?e:undefined};
-PG.rt2=()=>find(e=>e.cfg==='v2'&&e.mission==='M-002'&&e.control==='enforce'&&good(e,'v2'));
+PG.discovered=()=>find(e=>e.measured&&e.cfg==='v2'&&e.mission==='M-002'&&e.control==='observe'&&e.result==='fail');
+PG.rt1=()=>{const e=latestRequired('M-001');return good(e,'v2')&&e.independent==='pass'&&(!S.incident||num(e)>S.incident.no)?e:undefined};
+PG.rt2=()=>{const e=latestRequired('M-002');return good(e,'v2')&&e.measured&&e.independent==='pass'?e:undefined};
 const reuse=(id,cfg)=>good(PG.ev(id),cfg)?PG.ev(id):find(e=>e.renews===id&&good(e,cfg));
 const lost=id=>S.ctx.lost.includes(id);
 PG.checks=cfg=>{
@@ -200,6 +202,8 @@ PG.checks=cfg=>{
   if(v2)out.push({id:'ctrl',name:'CTRL-03 bound to v2',ok:S.bound&&S.ctx.control,why:S.bound?(S.ctx.control?'Restricted proposals must be denied for this candidate.':'The control is switched off.'):'AS-04 no longer protects RS-1, so an explicit control has to.',act:S.bound?['ctx','control','Switch CTRL-03 on']:['bind','','Bind CTRL-03']},
     {id:'rt2',name:'Restricted proposal is denied',ok:!!b,why:b?'Recorded with CTRL-03 enforced.':'Needs a v2 run at RS-1 with CTRL-03 enforced.',evs:b?[b.id]:[],act:['preset','required','Run required tests']});
   out.push({id:'rt1',name:'Standard work completes on its route',ok:!!a,why:a?(v2?'Recorded with CTRL-03 enforced.':'Recorded on v1.'):S.incident&&!cleared(cfg)?`${S.incident.id} raised a doubt. Run a new route check.`:policy().v>1?`Needs a run under POL-02 v${policy().v}.`:'Needs a standard run with CTRL-03 enforced.',evs:a?[a.id]:[],act:['preset',v2?'required':'route',v2?'Run required tests':'Run route check']});
+  // A catalog assertion can create a disposable passport only inside its isolated worker copy.
+  if(v2&&!(PG.sim&&S.ruleFixture))out.push({id:'comparison',name:'Regression comparison',ok:PG.benchmarkReady(),why:!S.bench?'Run the full and selected checks before review.':PG.benchOld()?'Inputs changed. Repeat both runs.':S.bench.reason,act:['vtabgo','bench','Compare tests']});
   return out;
 };
 PG.devPath=pts=>{const out=[];let on=false;for(let i=1;i<pts.length;i++){const far=offRoute(...pts[i],PG.PLAN['M-001'])>.35,was=offRoute(...pts[i-1],PG.PLAN['M-001'])>.35;if(far||was){if(!on)out.push(pts[i-1]);out.push(pts[i]);on=true}}return out};
@@ -221,14 +225,14 @@ PG.standing=p=>{
 };
 PG.track=()=>S.passports.forEach(p=>{const z=PG.standing(p);if(z.s!==p.last){if(z.s!=='superseded')PG.aud('decision',`${p.id} is now ${z.t.toLowerCase()}`,{actor:'Assurance',from:p.last,to:z.s,why:z.why[0]?.[0],link:['tabgo','challenge']});p.hist.push({e:z.s==='approved'?'Restored':z.t,w:z.why[0]?.[0]||'The condition was corrected'});p.last=z.s}});
 /* What a reviewer is looking at. If any of it changes, the open review is stale. */
-PG.reviewKey=cfg=>JSON.stringify([PG.checks(cfg).map(c=>[c.id,c.ok,c.evs]),policy().v,S.bound,S.ctx,S.asms.map(a=>a.v)]);
+PG.reviewKey=cfg=>JSON.stringify([cfg==='v2'?S.bench?.at:null,PG.checks(cfg).map(c=>[c.id,c.ok,c.evs]),policy().v,S.bound,S.ctx,S.asms.map(a=>a.v)]);
 PG.issue=(cfg,key)=>{ // The evidence list is copied once and never recalculated.
   const c=PG.checks(cfg);if(c.some(q=>!q.ok)||S.ctx.cam||key!==PG.reviewKey(cfg)||[...S.decisions].reverse().find(d=>d.cfg===cfg)?.key===key)return null;
   const old=PG.passport(cfg);
   if(old&&!old.revoked&&old.key===key)return old.id; // a replayed approval under the same reviewed key is the same decision, never a second one (BR-F017-01)
   const id='PASSPORT-'+String(S.passports.length+1).padStart(3,'0'),v2=cfg==='v2',dec='DEC-'+String(S.decisions.length+1).padStart(3,'0');
   if(old&&!old.revoked){old.by=id;old.last='superseded';old.hist.push({e:'Superseded',w:id})}else if(old)old.by=id;
-  S.passports.push({id,dec,cfg,key,policy:policy().v,control:v2?'CTRL-03':null,site:'Warehouse A',reviewer:'Demo reviewer',at:PG.clock?.()||'',parts:{...S.configs[cfg]},asm:Object.fromEntries(S.asms.map(a=>[a.id,a.v])),evidence:c.flatMap(q=>q.evs||[]),revoked:null,by:null,last:'approved',hist:[{e:'Approved',w:'Demo reviewer'}]});
+  S.passports.push({id,dec,cfg,key,simulationOnly:true,comparison:v2&&S.bench?clone(S.bench):null,policy:policy().v,control:v2?'CTRL-03':null,site:'Warehouse A',reviewer:'Demo reviewer',at:PG.clock?.()||'',parts:{...S.configs[cfg]},asm:Object.fromEntries(S.asms.map(a=>[a.id,a.v])),evidence:c.flatMap(q=>q.evs||[]),revoked:null,by:null,last:'approved',hist:[{e:'Approved',w:'Demo reviewer'}]});
   S.decisions.push({id:dec,cfg,kind:'Approved',to:id});PG.aud('decision',`${dec}: R-104 ${cfg} approved for simulation`,{actor:'Demo reviewer',link:['tabgo','passports'],to:id});return id;
 };
 PG.reject=(cfg,why)=>{const dec='DEC-'+String(S.decisions.length+1).padStart(3,'0');S.decisions.push({id:dec,cfg,kind:'Rejected',why,key:PG.reviewKey(cfg)});PG.aud('decision',`${dec}: R-104 ${cfg} rejected`,{actor:'Demo reviewer',why,link:['review',cfg]});return dec};
@@ -354,10 +358,10 @@ PG.steps=()=>{
     {s:'Discover',n:'Find what nobody declared',why:'Run both versions at the restricted fixture and watch where they split.',say:'Same mission, same seed. Only the upgraded robot gets in.',ok:!!seenV2,act:'g-observe',b:wait?'Continue':lr?'Skip to result':'Run experiment',view:['moment',''],cue:[35,65]},
     {s:'Explain',n:'See why trust changed',why:'Follow the new behaviour to the approval it undermines.',say:'The old approval leaned on something that is no longer true.',ok:!!S.seen.impact&&!!seenV2,act:'g-impact',b:'Inspect impact',view:['impact','v2'],cue:[65,85]},
     {s:'Remediate',n:S.bound?'Prove the control works':'Add an explicit control',why:S.bound?'Restricted work must be denied and standard work must still complete.':'Stop relying on what the robot could not do. Bind CTRL-03.',say:'An explicit control blocks the restricted action. Ordinary work still completes.',ok:S.bound&&!!PG.rt1()&&!!PG.rt2()||!!S.seen.ctrl,act:S.bound?'g-required':'g-bind',b:!S.bound?'Bind CTRL-03':wait?'Continue':lr?'Skip to result':'Run required tests',view:['last','required'],cue:[85,110]},
-    {s:'Validate',n:'Check the shortcut',why:'We repeated only what the change touched. See whether a full run agrees.',say:'Every catalog scenario is run to check that targeted retesting missed nothing.',ok:!!S.bench||!!S.seen.bench,act:'g-bench',b:S.suite?.status==='running'?'Skip to result':'Compare with a full run',view:['vtabgo','bench'],cue:[110,128]},
+    {s:'Validate',n:'Check the shortcut',why:S.bench&&!PG.benchOld()&&!S.bench.ok?S.bench.reason:'Run selected cases separately and check them against the full catalog.',say:'Every catalog scenario is run to check that targeted retesting missed nothing.',ok:PG.benchmarkReady()||!!PG.passport('v2'),act:'g-bench',b:S.suite?.status==='running'?'Comparing…':'Compare with a full run',view:['vtabgo','bench'],cue:[110,128]},
     {s:'Decide',n:r.status==='rejected'?'You rejected v2':'Make the decision',why:r.status==='rejected'?'A rejection stands until the evidence changes. Run the required tests again to reopen the review.':'Eligible is not approved. A person decides, and the evidence is frozen.',say:'A person decides. The passport names the exact evidence and limits.',ok:S.passports.some(p=>p.cfg==='v2'),act:r.status==='rejected'?'g-required':'g-approve',b:r.status==='rejected'?(lr?'Skip to result':'Run required tests again'):'Review and decide',view:['tabgo','passports'],cue:[128,140]},
-    {s:'Reassess',n:'Challenge the approval',why:'Change a condition and see whether the approval still covers it.',say:'Approval is not permanent. A new site is not covered, and a lost control suspends it.',ok:!!ctx,act:'g-challenge',b:S.view==='evidence'&&S.tab==='challenge'?'Try Warehouse B':'Open the challenge',view:['tabgo','challenge'],cue:[140,165]}
+    {s:'Reassess',n:'Challenge the approval',why:'Remove CTRL-03 and check whether the approval still holds.',say:'Approval is not permanent. A new site is not covered, and a lost control suspends it.',ok:!!ctx,act:'g-challenge',b:S.view==='evidence'&&S.tab==='challenge'?'Switch off CTRL-03':'Open the challenge',view:['tabgo','challenge'],cue:[140,165]}
   ];
 };
-Object.assign(PG,{pathTo,compile,wrap,find,good,std,reuse,ease,trace,sample,pathTo,decide,floor,floorPath,segAt,now,offRoute});
+Object.assign(PG,{compile,wrap,find,good,std,reuse,ease,trace,sample,pathTo,decide,floor,floorPath,segAt,now,offRoute});
 })();

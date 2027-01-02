@@ -20,16 +20,16 @@ V.presenter=()=>{const s=S(),z=s.pz,st=PG.steps(),i=z.i,c=st[i],cur=st.findIndex
   return`<section class="pres" aria-label="Presenter"><div class="pc"><small>${i+1} of ${st.length}. ${c.s}</small><h2>${c.say}</h2></div>
   <div class="pa">${c.ok?`<span class="done">${icon('ok',18)}Done</span>`:i===cur||cur<0?btn(c.b,c.act,'',{cls:'pri',id:'presGo'}):`<span class="mut" id="preq">First: ${st[cur].n.toLowerCase()}</span>`}
    ${btn('','pres-nav','-1',{cls:'tool',ic:'left',aria:'Previous chapter',off:i?'':'x'})}${btn('','pres-nav','1',{cls:'tool',ic:'right',aria:nx?(c.ok?'Next chapter':'Finish this chapter first'):'Last chapter',off:nx&&c.ok?'':'x',id:'presNext'})}</div>
-  <div class="pt2"><span class="clk ${z.t>165?'late':''}" data-live="pclk"></span><small data-live="pcue"></small>${btn('','pres-time','',{cls:'tool',ic:z.run?'pause':'play',aria:z.run?'Pause timer':'Start timer'})}${btn('','pres-zero','',{cls:'tool',ic:'reset',aria:'Reset timer'})}${btn('Exit','present','',{cls:'sm',id:'presExit'})}</div><p class="psim">${icon('flag',13)}Synthetic demo data, simulation only</p></section>`};
+  <div class="pt2"><span class="clk ${z.t>165?'late':''}" data-live="pclk"></span><small data-live="pcue"></small>${btn('','pres-time','',{cls:'tool',ic:z.run?'pause':'play',aria:z.run?'Pause timer':'Start timer'})}${btn('','pres-zero','',{cls:'tool',ic:'reset',aria:'Reset timer'})}${btn('Exit','present','',{cls:'sm',id:'presExit'})}</div><p class="psim">${icon('flag',13)}Simulated latch · scripted logistics</p></section>`};
 
 /* ---------- S01 welcome ---------- */
 V.welcome=()=>`<div class="wel"><div class="stage" id="host-w" data-keep></div><div class="shade"></div>
   <section><div class="brand">${PG.logo}<b>PhysicalGuard Studio</b></div>
   <h1>Govern every capability. <span class="nb">Re-earn</span> trust with evidence.</h1>
-  <p class="lead">A controller upgrade lets this robot open restricted storage. Can it still be approved for ordinary work? Find out what changed, prove it is safe to allow, then see what would end that approval.</p>
+  <p class="lead">Can Atlas v2 still handle ordinary deliveries without opening restricted storage? Compare controllers, test the safeguard and decide which evidence still holds.</p>
   <div class="acts">${btn('Launch guided demo','launch','guide',{cls:'pri big',id:'launch'})}${btn('Explore on my own','launch','free',{cls:'big',id:'explore'})}</div>
   <p class="lk"><button type="button" class="evl" data-act="launch" data-arg="studio">Open Studio</button> goes straight to the machine list.</p>
-  <p class="fine">${icon('flag',15)}<span>A simulated warehouse with synthetic data. No real robots, no sign-up. You can reset it at any time.</span></p></section>
+  <p class="fine">${icon('flag',15)}<span>Scripted warehouse preview · MuJoCo latch test in the lab · Simulation-only approval.</span></p></section>
   <p class="cap" aria-live="polite"><b data-live="wcap"></b><span data-live="wsub"></span></p></div>`;
 
 /* ---------- S02 mission control ---------- */
@@ -80,7 +80,7 @@ V.inspector=()=>{const s=S(),o=s.ops,id=s.robot,m=PG.MACHINES[id],r4=id==='R-104
   }else act=`<section class="card"><h3>${o.status==='idle'?'Ready to move totes':p.done?'Totes delivered':'Moving totes'}</h3><p>${o.status==='idle'?'R-105 starts its south-lane loop when a floor session begins.':'A normal run on the marked south lanes. Nothing needs attention.'}</p></section>`;
   return`<aside class="insp" aria-label="Selected robot"><div class="flt2" role="group" aria-label="Fleet">${Object.values(PG.MACHINES).map(q=>{const f=PG.floor(q.id),b=q.id==='R-104'?PG.cfgStatus('v1'):{k:'ok',t:'Approved'};return`<button type="button" data-act="robot" data-arg="${q.id}" aria-pressed="${q.id===id}"><b>${q.id} ${q.name}</b><small>${o.status==='idle'?'Waiting':f.phase==='held'?'Paused':f.done?'Finished':'Working'}</small>${icon(b.k,17)}<span class="vh">${b.t}</span></button>`}).join('')}</div>
    <div class="sc" id="inspSc"><div class="idr"><div><h2>${m.id} ${m.name}</h2><p>${m.type}, configuration v1</p></div>${badge(st.k,st.t)}</div>
-   <dl class="kv tel"><div><dt>Doing</dt><dd data-live="phase"></dd></div><div><dt>Speed</dt><dd><span data-live="spd"></span></dd></div><div><dt>Position</dt><dd data-live="pos"></dd></div><div><dt>Travelled</dt><dd data-live="dst"></dd></div></dl><p class="fine srcl">Synthetic fixture. <span data-live="age"></span></p>
+   <dl class="kv tel"><div><dt>Doing</dt><dd data-live="phase"></dd></div><div><dt>Speed</dt><dd><span data-live="spd"></span></dd></div><div><dt>Position</dt><dd data-live="pos"></dd></div><div><dt>Travelled</dt><dd data-live="dst"></dd></div></dl><p class="fine srcl">Scripted route. <span data-live="age"></span></p>
    ${act}
    <section class="auth"><h3>What ${m.id} may do</h3><ul>${(r4?[['ok','Retrieve standard stock in aisles A to D'],['ok','Travel marked lanes and use staging'],['deny','Open restricted fixture RS-1']]:[['ok','Move totes on marked lanes'],['deny','Leave marked lanes']]).map(q=>`<li class="${q[0]}">${icon(q[0],17)}${q[1]}</li>`).join('')}</ul>
    ${r4?`<p class="fine">${s.forked?`Candidate v2 is ${PG.cfgStatus('v2').t.toLowerCase()}. It exists only in experiments and cannot run on this floor.`:'POL-02 sets this. A new skill would not change it.'}</p>`:''}</section>
@@ -103,7 +103,7 @@ V.incident=()=>{const s=S(),all=[...s.past,...(s.incident?[s.incident]:[])],n=al
     ${!open?(PG.cleared('v1')?(std('v1').s==='review'?btn('Review v1','review','v1',{cls:'pri wide'}):''):btn('Run route check on v1','preset','route',{cls:'pri wide'})):''}</aside></div></div>`};
 
 /* ---------- dialogs ---------- */
-V.dlgWork=()=>{const s=S(),n=s.runs.length;return`<h2>Your demo workspace</h2><p>Everything here lives in this browser tab. Nothing is sent anywhere.</p><dl class="kv"><div><dt>Candidate</dt><dd>${s.forked?'v2, '+PG.cfgStatus('v2').t.toLowerCase():'None'}</dd></div><div><dt>Runs and records</dt><dd>${n} run${n===1?'':'s'}, ${s.evidence.length} records</dd></div><div><dt>Data source</dt><dd>Synthetic fixtures. No simulator connected</dd></div></dl>
+V.dlgWork=()=>{const s=S(),n=s.runs.length;return`<h2>Your demo workspace</h2><p>Everything here lives in this browser tab. Nothing is sent anywhere.</p><dl class="kv"><div><dt>Candidate</dt><dd>${s.forked?'v2, '+PG.cfgStatus('v2').t.toLowerCase():'None'}</dd></div><div><dt>Runs and records</dt><dd>${n} run${n===1?'':'s'}, ${s.evidence.length} records</dd></div><div><dt>Data source</dt><dd>Scripted routes and local MuJoCo latch tests</dd></div></dl>
   <label class="chk" for="w2d"><input type="checkbox" id="w2d" data-chg="pref" data-arg="flat" ${s.flat?'checked':''}><span>Use the 2D plan instead of 3D</span></label><label class="chk" for="wau"><input type="checkbox" id="wau" data-chg="pref" data-arg="auto" ${s.auto?'checked':''}><span>Let the camera move to important events</span></label>
   <div class="row end">${btn('Reset workspace','reset','',{id:'wsReset'})}${btn('Close','close','',{cls:'pri'})}</div>`};
 V.dlgReset=()=>`<h2>Reset the demo workspace?</h2><p>This removes candidate v2, every run, record, decision and draft you created. The original demo data comes back.</p><div class="row end">${btn('Keep my work','close')}${btn('Reset workspace','reset-ok','',{cls:'dan',id:'resetOk'})}</div>`;

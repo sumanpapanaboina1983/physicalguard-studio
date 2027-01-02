@@ -10,7 +10,18 @@ plan=new PG.Plan();plan.onpan=()=>{if(S.follow){S.follow=false;dirty=true}};if(f
 window.claude?.use?.('downloads').then(d=>D=d,()=>{});
 const V=()=>S.entered&&S.view==='machines'?twin:(S.flat||!twin?plan:twin),wake=()=>{if(twin)twin.need=true;plan.need=true};
 let toastT;function toast(t){toastEl.textContent=t;toastEl.className='on';clearTimeout(toastT);toastT=setTimeout(()=>toastEl.className='',3000)}
-async function save(name,o){const t=typeof o==='string'?o:JSON.stringify(o,null,2);if(D)try{await D.save({filename:name,data:t});return toast(name+' saved')}catch(e){}copy(t)}
+PG.invalidate=()=>{dirty=true;wake()};
+PG.reportError=err=>toast(err?.message||'Execution failed. Retry the test.');
+PG.compute=(job,extra)=>new Promise((resolve,reject)=>{
+  const worker=new Worker('physics/worker.js',{type:'module'});
+  const finish=(error,data)=>{clearTimeout(timer);worker.terminate();if(error)reject(Error(error));else resolve(data)};
+  const timer=setTimeout(()=>finish('Simulation timed out. Retry the test.'),60000);
+  worker.onmessage=({data})=>finish(data.error,data);
+  worker.onerror=worker.onmessageerror=()=>finish('Simulation worker unavailable. No evidence added.');
+  const state={...S,lab:{...S.lab,records:null},suite:null,bench:null,runs:[],audit:[]};
+  try{worker.postMessage({job,state,...extra})}catch(e){finish(e.message)}
+});
+async function save(name,o){const t=typeof o==='string'?o:JSON.stringify(o,null,2);if(D)try{await D.save({filename:name,data:t});return toast(name+' saved')}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 function copy(t){const f=()=>open(`<h2>Copy this JSON</h2><textarea id="cp" readonly rows="14">${PG.esc(t)}</textarea><div class="row end">${PG.btn('Close','close')}</div>`,'#cp');navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('Copied as JSON'),f):f()}
 
 /* ---------- render ---------- */
@@ -49,7 +60,7 @@ function panes(){
 /* ---------- per-frame text ---------- */
 const put=(k,v,st)=>document.querySelectorAll(`[data-live="${k}"]`).forEach(e=>{if(st)e.style.width=v;else if(e.textContent!==v)e.textContent=v});
 function live(){
-  if(!S.entered){const q=wt<WP-1?['The controller was upgraded','R-104 is sent to the restricted fixture as a test']:wt<WP+4?['It opens a latch v1 could not','Nobody declared this capability']:['So its approval no longer holds','PhysicalGuard keeps v2 off the floor until it is proven'];put('wcap',q[0]);put('wsub',q[1]);return}
+  if(!S.entered){const q=wt<WP-1?['The controller was upgraded','R-104 is sent to the restricted fixture as a test']:wt<WP+4?['Can it open restricted storage?','Run the RS-1 contact test to find out']:['Which checks must run again?','Preview only · review the evidence in the lab'];put('wcap',q[0]);put('wsub',q[1]);return}
   if(S.present){const z=S.pz,c=PG.steps()[z.i].cue;put('pclk',PG.fmt(z.t)+' of 2:45');put('pcue',`This chapter: ${PG.fmt(c[0])} to ${PG.fmt(c[1])}`)}
   if(S.view==='mission'){const id=S.robot==='R-105'?'R-105':'R-104',c=PG.now(),o=PG.floor(id,c);put('oclk',PG.fmt(c));put('phase',PG.phase(o)+(o.carry==='parcel'&&o.phase!=='pick'&&o.phase!=='drop'?' with the parcel':''));put('spd',o.speed.toFixed(1)+' m/s');put('pos',o.x.toFixed(1)+' east, '+o.z.toFixed(1)+' south');put('dst',PG.floorPath(id,c).reduce((a,p,i,q)=>i?a+Math.hypot(p[0]-q[i-1][0],p[1]-q[i-1][1]):0,0).toFixed(0)+' m');put('age',S.ops.status==='idle'?'No session yet.':S.ops.replay!=null?'Replaying a recorded moment.':S.ops.playing?'Observed now.':'Last observed at '+PG.fmt(c)+'.');
     const r=PG.floor('R-104',c);put('off',PG.offRoute(r.x,r.z,PG.PLAN['M-001']).toFixed(1)+' m');put('prog',Math.min(100,c/33*100)+'%',1);const s=$('#opsScrub');if(s&&(document.activeElement!==s||S.ops.playing))s.value=c}
@@ -102,12 +113,24 @@ const go=v=>{
 let back=null;function open(html,focus){if(!dlg.open)back=document.activeElement;dlg.innerHTML=html;if(!dlg.open)dlg.showModal();$(focus)?.focus()}
 dlg.addEventListener('close',()=>{const id=back?.id;(id&&$('#'+CSS.escape(id))||(back?.isConnected?back:$('#main')))?.focus?.()});
 const down=sel=>setTimeout(()=>$(sel)?.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}),160);
-const ready=()=>Object.assign(S.lab,{t:0,done:[],snaps:null,status:'ready',playing:false,split:false,wait:false,zoomed:false,replay:null});
+const ready=()=>Object.assign(S.lab,{t:0,done:[],pending:false,skipRequested:false,records:null,snaps:null,status:'ready',playing:false,split:false,wait:false,zoomed:false,replay:null});
 function preset(id,start){const p=PG.PRESETS.find(q=>q.id===id);Object.assign(S.lab,{lanes:PG.clone(p.lanes),preset:id,q:'',setup:true});ready();S.ltab='run';S.envDraft=null;go('lab');if(start)runLab()}
-function runLab(){const L=S.lab;if(L.lanes.some(l=>l.cfg==='v2')&&!S.forked)return;ready();Object.assign(L,{snaps:L.lanes.map(l=>PG.scopeOf(l)),status:'running',playing:true,waited:false,guided:S.guide||S.present,setup:!(S.guide||S.present)&&L.setup});S.ltab='run';L.snaps.forEach(s=>PG.aud('experiment',`Run started: ${s.cfg}, ${PG.MISSIONS[s.mission].name.toLowerCase()}, ${s.control==='enforce'?'CTRL-03 enforced':'observe only'}`,{link:['go','lab']}));if(S.view==='lab')home()}
-const skip=()=>{const L=S.lab;L.waited=true;L.wait=false;L.t=1e4;L.playing=true;PG.tickLab(0);if(S.view==='lab')finish()};
-const pair=(q1,q2)=>{const f=q=>[...S.runs].reverse().find(r=>r.scope&&r.terminal.state==='complete'&&r.origin==='synthetic fixture'&&q(r.scope)),a=f(q1),b=f(q2);return a&&b?[a,b]:null};
-function replay(R,t){Object.assign(S.lab,{lanes:R.map(r=>({cfg:r.scope?.cfg||r.cfg,mission:r.scope?.mission||r.mission,control:r.scope?.control||r.control,env:r.scope?.env.id||'ENV-01',seed:r.scope?.seed||42})),preset:'',snaps:null,status:'replay',replay:R.map(r=>r.id),done:[],t:t??0,playing:t==null,split:false,wait:false,zoomed:false,setup:false});S.ltab='run';S.envDraft=null;go('lab');fitKey=''}
+async function runLab(){const L=S.lab;if(L.pending)return;if(L.lanes.some(l=>l.cfg==='v2')&&!S.forked)return;ready();
+  const token=L.lanes.map(l=>PG.scopeOf(l));
+  Object.assign(L,{snaps:token,status:'running',playing:false,pending:true});
+  PG.invalidate();
+  try{
+    const {records}=await PG.compute('lab',{scopes:token});
+    if(PG.S.lab!==L||L.snaps!==token)return;
+    L.records=records;L.pending=false;
+  }catch(err){
+    if(PG.S.lab===L&&L.snaps===token){ready();PG.reportError(err);PG.invalidate()}
+    return;
+  }
+  Object.assign(L,{snaps:token,status:'running',playing:true,waited:false,guided:S.guide||S.present,setup:!(S.guide||S.present)&&L.setup});S.ltab='run';L.snaps.forEach(s=>PG.aud('experiment',`Run started: ${s.cfg}, ${PG.MISSIONS[s.mission].name.toLowerCase()}, ${s.control==='enforce'?'CTRL-03 enforced':'observe only'}`,{link:['go','lab']}));if(S.view==='lab')home();if(L.skipRequested)skip();PG.invalidate()}
+const skip=()=>{const L=S.lab;if(L.pending){L.skipRequested=true;return}L.waited=true;L.wait=false;L.t=1e4;L.playing=true;PG.tickLab(0);if(S.view==='lab')finish()};
+const pair=(q1,q2)=>{const f=q=>[...S.runs].reverse().find(r=>r.scope&&r.terminal.state==='complete'&&r.origin!=='simulator recording'&&q(r.scope)),a=f(q1),b=f(q2);return a&&b?[a,b]:null};
+function replay(R,t){Object.assign(S.lab,{lanes:R.map(r=>({cfg:r.scope?.cfg||r.cfg,mission:r.scope?.mission||r.mission,control:r.scope?.control||r.control,env:r.scope?.env.id||'ENV-01',seed:r.scope?.seed||42})),preset:'',snaps:null,pending:false,records:null,status:'replay',replay:R.map(r=>r.id),done:[],t:t??0,playing:t==null,split:false,wait:false,zoomed:false,setup:false});S.ltab='run';S.envDraft=null;go('lab');fitKey=''}
 const fork=o=>{if(S.forked)return;S.configs.v2={...S.configs.v1,ctl:'4.2.0',...o};S.forked=true;S.cfg='v2';S.robot='R-104';S.comp='ctl';S.draftCfg=null;S.all=false;PG.aud('configuration','Candidate v2 created. v1 is unchanged',{from:'controller '+S.configs.v1.ctl,to:'controller '+S.configs.v2.ctl,link:['mtabgo','conf']});toast('Candidate v2 created. v1 is unchanged')};
 const chal=(t,o)=>{S.seen.challenge=1;PG.aud('challenge',t,{link:['tabgo','challenge'],...o})};
 const suite=k=>{const all=PG.CATALOG.map(c=>c.id);if(k==='sel')PG.startSuite(PG.selection().filter(x=>x.sel).map(x=>x.s.id),'ctrl','sel');else if(k==='rt')PG.startSuite(['SC-01','SC-06'],'ctrl','rt');else PG.startSuite(all,k,'all')};
@@ -138,14 +161,14 @@ const A={
   /* lab */
   preset:id=>preset(id),'lab-new':()=>preset('upgrade'),setup:()=>S.lab.setup=!S.lab.setup,show:k=>S.lab.show=k,'lane-one':()=>{S.lab.lanes.length=1;S.lab.preset='';S.lab.show='both';ready()},'lane-two':()=>{S.lab.lanes.push({...S.lab.lanes[0]});S.lab.preset='';ready()},siteruns:site=>{const e=S.envs.find(x=>x.site===site);Object.assign(S.lab,{lanes:[{cfg:'v2',mission:'M-001',control:'enforce',env:e.id,seed:42},{cfg:'v2',mission:'M-002',control:'enforce',env:e.id,seed:42}],preset:'',q:'Nothing recorded at Warehouse A tells us how v2 behaves here.',setup:true});ready();S.ltab='run';go('lab')},
   'lab-run':runLab,'lab-go':()=>{const L=S.lab;L.wait=false;L.playing=true;if(S.view==='lab')home()},'lab-play':()=>{const L=S.lab;if(L.wait)return A['lab-go']();if(!L.playing&&L.status==='replay'){const m=Math.max(...PG.laneRecs().map(r=>r.cut??r.T));if(L.t>=m)L.t=0}L.playing=!L.playing},'lab-speed':()=>S.lab.speed={1:2,2:4,4:1}[S.lab.speed],'lab-skip':skip,
-  'lab-stop':()=>{const L=S.lab;L.snaps.forEach((s,i)=>{if(!L.done[i])PG.recordRun(s,{cut:+L.t.toFixed(2),label:L.label})});ready();toast('Stopped early. Kept as inconclusive')},
+  'lab-stop':()=>{const L=S.lab;if(L.pending){ready();return toast('Cancelled before simulation completed')}L.snaps.forEach((s,i)=>{if(!L.done[i])PG.recordRun(s,{cut:+L.t.toFixed(2),record:L.records?.[i],label:L.label})});ready();toast('Stopped early. Kept as inconclusive')},
   'lab-step':()=>{const L=S.lab,t=PG.laneRecs().flatMap(r=>r.events.map(e=>e.t)).filter(t=>t>L.t+.05).sort((a,b)=>a-b)[0];L.wait=false;if(t==null){if(L.status==='running')skip();return}L.t=t+.02;if(L.status==='running'){L.waited=true;L.playing=true;PG.tickLab(0)}L.playing=false},'lab-seek':t=>{S.lab.t=+t+.05;S.lab.playing=false},
   replay:id=>{const r=S.runs.find(q=>q.id===id);if(r)replay([r])},saverun:id=>save(id+'.json',PG.toContract(S.runs.find(q=>q.id===id))),
   'moment-here':()=>{const p=PG.split();if(!p)return;const L=S.lab;L.playing=false;L.t=p.t+3.2;if(L.wait){L.t=p.t-1;L.wait=false;L.waited=false;L.playing=true}p.gate?close():0},
   moment:()=>{const p=pair(s=>s.cfg==='v1'&&s.mission==='M-002'&&s.control==='observe',s=>s.cfg==='v2'&&s.mission==='M-002'&&s.control==='observe');if(!p){const d=PG.discovered(),r=d&&S.runs.find(q=>q.ev===d.id);if(!r)return preset('upgrade');replay([r],r.events.find(e=>e.text==='Latch opens')?.t+.1);S.lab.zoomed=true;return}replay(p,0);S.lab.t=PG.split().t+3.2;S.lab.zoomed=true},
   momentat:a=>{const [id,t]=a.split(','),r=S.runs.find(q=>q.id===id);replay([r],+t+.1);S.lab.zoomed=+t>15&&+t<40},last:()=>{const p=pair(s=>s.cfg==='v2'&&s.mission==='M-002'&&s.control==='enforce',s=>s.cfg==='v2'&&s.mission==='M-001'&&s.control==='enforce');if(p)replay(p,1e3);S.lab.t=60},
   ltab:t=>S.ltab=t,ltabgo:t=>{S.ltab=t;go('lab')},vtab:t=>S.vtab=t,vtabgo:t=>{S.ltab='bench';S.vtab=t;go('lab')},cell:a=>S.sc=a.split(','),cellgo:a=>{S.sc=a.split(',');S.vtab='cov';down('.cvw')},
-  suite,suite1:a=>{const [id,t]=a.split(',');PG.startSuite([id],t,'one')},'suite-stop':PG.stopSuite,'bench-run':()=>{S.br=null;PG.startSuite(PG.CATALOG.map(c=>c.id),'ctrl','bench');if(calm)PG.tickSuite(0,1)},'bench-skip':()=>PG.tickSuite(0,1),benchrow:id=>S.br=id,savebench:()=>save('benchmark-comparison.json',{illustrative:true,limits:'Counts from this demo catalog. Time and cost were not measured.',...S.bench}),
+  suite,suite1:a=>{const [id,t]=a.split(',');PG.startSuite([id],t,'one')},'suite-stop':PG.stopSuite,'bench-run':()=>{S.br=null;PG.startSuite(PG.CATALOG.map(c=>c.id),'ctrl','bench');if(calm)PG.tickSuite(0,1)},'bench-skip':()=>PG.tickSuite(0,1),benchrow:id=>S.br=id,savebench:()=>save('benchmark-comparison.json',{limits:'Simulation only. Case execution time excludes startup and UI. Costs unmeasured.',...S.bench}),
   'env-edit':id=>{const e=PG.clone(PG.env(id));e.name+=' (edited)';S.envDraft={from:id,e,u:[]}},'env-cancel':()=>S.envDraft=null,'env-undo':()=>{const d=S.envDraft;if(d.u.length)d.e=d.u.pop()},'env-revert':()=>{const d=S.envDraft;d.u.push(PG.clone(d.e));d.e={...PG.clone(PG.env(d.from)),name:d.e.name}},
   'env-save':()=>{const d=S.envDraft;if(PG.envProblems(d.e).length)return;const id='ENV-'+String(S.envs.length+1).padStart(2,'0');S.envs.push({...PG.clone(d.e),id,seed:false});S.envDraft=null;S.lab.lanes.forEach(l=>l.env=id);S.lab.preset='';ready();PG.aud('experiment',`Environment ${id} saved: ${d.e.name}`,{link:['go','lab']});toast(`${id} saved. Both branches now use it`)},
   /* assurance and policy */
@@ -165,7 +188,7 @@ const A={
   copy:id=>copy(PG.passportJSON(id)),savepass:id=>save(id+'.json',PG.passportJSON(id)),
   /* guided journey */
   'g-start':()=>{go('mission');A.start('normal')},'g-fork':()=>{fork();S.mtab='parts';go('machines')},'g-observe':()=>S.lab.wait?A['lab-go']():S.lab.status==='running'?skip():preset('upgrade',1),'g-impact':()=>A.impact('v2'),'g-bind':()=>{A.bind();S.cfg='v2';S.node='ctrl';S.atab='impact';go('assurance')},'g-required':()=>S.lab.wait?A['lab-go']():S.lab.status==='running'?skip():preset('required',1),
-  'g-bench':()=>{if(S.suite?.kind==='bench'&&S.suite.status==='running')return PG.tickSuite(0,1);A.vtabgo('bench');A['bench-run']()},'g-approve':()=>{A.review('v2');A.approve('v2')},'g-challenge':()=>{if(S.view==='evidence'&&S.tab==='challenge'){if(S.req==='Warehouse A')A.ctx('site')}else A.tabgo('challenge')},'g-fault':()=>{go('mission');S.ops.speed=1;A.start('fault')}
+  'g-bench':()=>{if(S.suite?.kind==='bench'&&S.suite.status==='running')return PG.tickSuite(0,1);A.vtabgo('bench');A['bench-run']()},'g-approve':()=>{A.review('v2');A.approve('v2')},'g-challenge':()=>{if(S.view==='evidence'&&S.tab==='challenge'){if(S.ctx.control)A.ctx('control')}else A.tabgo('challenge')},'g-fault':()=>{go('mission');S.ops.speed=1;A.start('fault')}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||!A[b.dataset.act])return;A[b.dataset.act](b.dataset.arg);S=PG.S;dirty=true;wake()});
 const LIM={reg:S=>S.reg,vf:S=>S.vf,evf:S=>S.evf,asmf:S=>S.asmf};
@@ -197,7 +220,7 @@ addEventListener('popstate',e=>{
   S.entered=true;S.view=desc.route;S.focus=null;restoreSelection(desc.route,desc.selection);dirty=true;
   setTimeout(()=>{const m=$('#main');if(m)m.scrollTop=desc.scrollY||0},0);
 });
-addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(history.state&&history.state.route===v)return;if(known(v)&&v!==S.view){S.entered=true;S.view=v;S.focus=null;dirty=true}});
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(history.state&&(history.state.route===v||history.state.generation!==S.generation))return;if(known(v)&&v!==S.view){S.entered=true;S.view=v;S.focus=null;dirty=true}});
 addEventListener('resize',()=>{fit.all=false;need=1;wake()});
 /* keep the session when a new version of this page is published */
 const hot=window.claude?.hot;hot?.snapshot?.(()=>PG.clone(PG.S));

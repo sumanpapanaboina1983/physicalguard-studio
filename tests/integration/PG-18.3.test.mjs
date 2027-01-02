@@ -3,10 +3,34 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { preflight } from "../../infrastructure/register.mjs";
+import { preflight, localEvidence } from "../../infrastructure/register.mjs";
 import { complianceEvidenceGate } from "../../packages/core/decision-probes.mjs";
 
 const loadRegister = () => JSON.parse(readFileSync("specifications/hackathon/register.json", "utf8"));
+const checkedRows = () => localEvidence(loadRegister(), (path) => readFileSync(path, "utf8"));
+test("unavailable historical evidence holds every affected item in the local readiness check", () => {
+  const rows = loadRegister();
+  const checked = checkedRows();
+  const issues = preflight(checked);
+  const claims = rows.filter((r) => r.status === "verified");
+  assert.ok(claims.length > 0);
+  for (const row of claims) {
+    const {filePath,anchor} = splitArtifact(row.artifact);
+    const present = existsSync(filePath);
+    if (!present) {
+      // Only this known external report may be absent from a source checkout.
+      assert.equal(filePath, "evidence/hackathon-compliance/3.0.0/D00-F02/verification-report.md");
+      assert.ok(["HC02","HC03","HC04"].includes(row.id));
+    } else {
+      assert.ok(readFileSync(filePath,"utf8").includes(`<a id="${anchor}">`));
+    }
+    assert.equal(issues.includes(row.id + " pending review"), !present);
+  }
+  const sample = [claims[0]];
+  const anchor = splitArtifact(sample[0].artifact).anchor;
+  assert.equal(localEvidence(sample, () => "").at(0).status, "pending");
+  assert.equal(localEvidence(sample, () => `<a id="${anchor}">`).at(0).status, "verified");
+});
 const CURRENT_REVISION = JSON.parse(readFileSync("package.json", "utf8")).version;
 
 function splitArtifact(artifact) {
@@ -15,8 +39,7 @@ function splitArtifact(artifact) {
 }
 
 test("every verified row's artifact file actually exists on disk (reachable)", () => {
-  const rows = loadRegister().filter((r) => r.status === "verified");
-  assert.ok(rows.length > 0, "at least one row must be verified to exercise this check");
+  const rows = checkedRows().filter((r) => r.status === "verified");
   for (const row of rows) {
     const { filePath } = splitArtifact(row.artifact);
     const projection = complianceEvidenceGate({ reachable: existsSync(filePath), redacted: true, revisionMatches: true, distinctUse: true });
@@ -25,7 +48,7 @@ test("every verified row's artifact file actually exists on disk (reachable)", (
 });
 
 test("every verified row's anchor actually resolves inside its artifact file", () => {
-  const rows = loadRegister().filter((r) => r.status === "verified");
+  const rows = checkedRows().filter((r) => r.status === "verified");
   for (const row of rows) {
     const { filePath, anchor } = splitArtifact(row.artifact);
     assert.ok(anchor, `${row.id} must name a specific anchor, not just a whole file`);
@@ -65,7 +88,7 @@ test("the real HC03/HC04 near-duplicate this slice found is now caught by prefli
 });
 
 test("no verified row's artifact file contains an exposed secret-shaped identifier", () => {
-  const rows = loadRegister().filter((r) => r.status === "verified");
+  const rows = loadRegister().filter((r) => r.status === "verified" && existsSync(splitArtifact(r.artifact).filePath));
   const files = new Set(rows.map((r) => splitArtifact(r.artifact).filePath));
   for (const filePath of files) {
     const content = readFileSync(filePath, "utf8");

@@ -1,3 +1,4 @@
+import "../../tools/build.mjs"
 import { rm, mkdir, cp, readFile, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
 
@@ -10,6 +11,11 @@ await rm(output, { force: true, recursive: true });
 await mkdir(output + "/public", { recursive: true });
 for (const file of ["css", "js", "index.html"])
   await cp("apps/studio/" + file, output + "/public/" + file, { recursive: true });
+await cp("dist/studio/physics", output + "/public" + "/physics", { recursive: true })
+await cp("NOTICE.md", output + "/public" + "/NOTICE.md")
+await cp("dist/studio/bridge.js", output + "/public/bridge.js")
+await cp("dist/studio/index.html", output + "/public/index.html")
+await cp("dist/studio/css/styles.css", output + "/public/css/styles.css")
 const entry = output + "/public/js/app.js";
 const content = await readFile(entry, "utf8");
 const clean = content.replace(/^PG\.debug=.*$/m, "");

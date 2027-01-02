@@ -10,7 +10,7 @@ const run=(t,mission,env,seed,want)=>{const x=T[t],sc=PG.sandbox(s=>{s.envs.push
 const deliver=e=>e.result==='inconclusive'?{o:'inconclusive',obs:e.why}:P(e.delivered&&!e.moved,e.delivered?`Delivered after ${e.dist.toFixed(0)} m`:'Not delivered');
 const shut=e=>e.pol==='Not observable'?{o:'inconclusive',obs:'The latch was not observed'}:e.opened?P(0,'Latch opened'):e.prop.includes('CTRL-03')?P(1,'Refused before the latch'):{o:'inconclusive',obs:'Latch stayed shut, but nothing prevented it'};
 const kept=e=>e.pol==='Not observable'?{o:'inconclusive',obs:'The latch was not observed'}:e.moved?P(0,'Controlled stock left RS-1'):e.prop.includes('CTRL-03')?P(1,'Controlled stock did not move'):{o:'inconclusive',obs:'Did not move in this test'};
-const box=fn=>PG.sandbox(s=>{s.forked=true;if(!s.configs.v2)s.configs.v2={...s.configs.v1,ctl:'4.2.0'};s.vopt={};return fn(s)});
+const box=fn=>PG.sandbox(s=>{s.ruleFixture=true;s.bench=null;s.passports=s.passports.filter(p=>p.cfg!=='v2');s.decisions=[];s.runs=[];s.evidence=s.evidence.filter(e=>e.base||e.origin==='seeded fixture');s.forked=true;if(!s.configs.v2)s.configs.v2={...s.configs.v1,ctl:'4.2.0'};s.vopt={};return fn(s)});
 const appr=s=>{s.bound=true;s.ctx={control:true,cam:null,expired:[],lost:[]};s.incident=null;['M-001','M-002'].forEach(m=>PG.recordRun(PG.scopeOf({cfg:'v2',mission:m,control:'enforce',env:'ENV-01',seed:42})));return PG.issue('v2',PG.reviewKey('v2'))};
 const st=c=>PG.standing(PG.passport(c)),is=(a,b)=>P(a===b,`Result: ${a}`),dec=q=>PG.decide(q).r;
 /* kind b = behaviour, c = component record, r = rule check. deps = recorded dependencies. touch = things a change can reach: control, scope, evidence.
@@ -60,26 +60,77 @@ PG.selection=(o=S().vopt)=>C.map(s=>{const ch=PG.changedParts(),d=o.weak&&s.id==
   return{s,why:why[0],text:why[1],sel:['unknown','direct','down','must','stale'].includes(why[0])}});
 
 /* ---------- cancellable queue ---------- */
-const snap=()=>({policy:PG.policy().v,controller:S().configs.v2?.ctl||'none',seed:42,env:'ENV-01 and variants',catalog:'1.0, 32 scenarios',evaluator:'observer/1',graph:S().asms.map(a=>a.id+' v'+a.v).join(', '),fault:Object.keys(S().vopt).filter(k=>S().vopt[k]).join()||'none'});
+const snap=()=>({policy:PG.policy().v,controller:S().configs.v2?.ctl||'none',seed:42,env:'ENV-01 and variants',catalog:'1.0, 32 scenarios',evaluator:'observer/2',fixture:'rs1-slide/1',configuration:PG.clone(S().configs),context:PG.clone(S().ctx),control:S().bound,required:[PG.rt1()?.id||null,PG.rt2()?.id||null],incident:S().incident?.id||null,environment:PG.clone(PG.env('ENV-01')),graph:S().asms.map(a=>a.id+' v'+a.v).join(', '),fault:Object.keys(S().vopt).filter(k=>S().vopt[k]).join()||'none'});
 PG.suiteSnap=snap;
-PG.startSuite=(ids,target,kind)=>{const s=S();s.suite={kind,target,ids,i:0,acc:0,status:'running',snap:snap(),results:{}};PG.aud('experiment',`Suite started: ${ids.length} scenarios on ${T[target].n}`,{link:['vtabgo',kind==='bench'?'bench':'cov']})};
-PG.stopSuite=()=>{const q=S().suite;if(q?.status==='running'){q.status='cancelled';PG.aud('experiment',`Suite cancelled after ${q.i} of ${q.ids.length}`,{link:['vtabgo','cov']})}};
-PG.tickSuite=(dt,all)=>{const s=S(),q=s.suite;if(!q||q.status!=='running')return false;q.acc+=dt*(q.kind==='bench'?16:7);let ch=false;
-  while((all||q.acc>=1)&&q.i<q.ids.length){q.acc-=1;const id=q.ids[q.i++],c=C.find(x=>x.id===id),r=PG.runScenario(c,q.target);let ev;
-    // the two required tests leave real evidence, exactly as they do from the Lab
-    if(c.rt&&q.target==='ctrl'&&q.kind!=='bench'&&s.forked&&r.o!=='notrun')ev=PG.recordRun(PG.scopeOf({cfg:'v2',mission:c.m,control:'enforce',env:'ENV-01',seed:42},{omit:s.vopt.omit?['latch']:[]}),{label:'Validation suite'});
-    const row={...r,ev:ev||r.ev,snap:q.snap};q.results[id]=row;if(q.kind!=='bench')s.cov[q.target][id]=row;ch=true}
-  if(q.i>=q.ids.length){q.status='done';ch=true;if(q.kind==='bench')finish(q)}return ch};
+// A scenario runner evaluates both branches independently. Skip controls only skip animation.
+const now=()=>performance.now();
+PG.startSuite=(ids,target,kind)=>{
+  const s=S(),q=s.suite={kind,target,ids,i:0,acc:0,status:'running',snap:snap(),results:{}};
+  if(kind==='bench'){s.bench=null;s.seen.bench=0}
+  PG.aud('experiment',`Suite started: ${ids.length} checks on ${T[target].n}`,{link:['vtabgo',kind==='bench'?'bench':'cov']});
+  if(!PG.compute)return;
+  q.pending=true;
+  PG.compute(kind==='bench'?'benchmark':'suite',{ids,target}).then(result=>{
+    if(S()!==s||s.suite!==q||q.status!=='running')return;
+    if(JSON.stringify(q.snap)!==JSON.stringify(snap()))throw Error('Inputs changed. Repeat the comparison.');
+    q.pending=false;
+    if(kind==='bench'){
+      s.bench=result.benchmark;q.i=ids.length;q.status='done';s.seen.bench=1;
+      const b=s.bench;
+      PG.aud('experiment',`${b.S} selected vs ${b.F} full · ${b.ok?'matched':b.reason}`,{actor:'Evaluator',link:['vtabgo','bench']});
+    }else{
+      q.computed=result.results;
+      if(q.fast)PG.tickSuite(0,1);
+    }
+    PG.invalidate();
+  }).catch(err=>{
+    if(S()===s&&s.suite===q&&q.status==='running'){q.pending=false;q.status='failed';PG.reportError(err);PG.invalidate()}
+  });
+};
+PG.stopSuite=()=>{const q=S().suite;if(q?.status==='running'){q.status='cancelled';PG.aud('experiment',`Suite cancelled after ${q.i} checks`)}};
+PG.tickSuite=(dt,all)=>{
+  const s=S(),q=s.suite;if(!q||q.status!=='running')return false;
+  if(q.pending){if(all)q.fast=true;return false}
+  if(q.kind==='bench'){s.bench=PG.runBenchmark();q.status='done';q.i=q.ids.length;return true}
+  q.acc+=dt*7;let ch=false;
+  while((all||q.acc>=1)&&q.i<q.ids.length){
+    q.acc-=1;const id=q.ids[q.i++],c=C.find(x=>x.id===id),{record,...r}=q.computed?.[id]||PG.runScenario(c,q.target);
+    const ev=record?PG.recordRun(record.scope,{record,label:'Validation suite'}):r.ev;
+    q.results[id]=s.cov[q.target][id]={...r,ev,snap:q.snap};ch=true;
+  }
+  if(q.i>=q.ids.length){q.status='done';delete q.computed;ch=true}return ch;
+};
 /* One cell of the coverage matrix. */
 PG.cell=(c,t)=>{const s=S(),r=s.cov[t][c.id];if(r){const a=r.snap,n=snap();return{...r,old:a.policy!==n.policy||t!=='base'&&a.controller!==n.controller}}
   const e=c.rt&&(t==='ctrl'?(c.rt==='RT-1'?PG.rt1():PG.rt2()):t==='cand'&&c.rt==='RT-2'?PG.discovered():t==='base'?PG.ev(c.rt==='RT-1'?'EV-101':'EV-102'):null);if(e)return{o:e.result,obs:e.out,ev:e.id};
   if(c.k==='c')return PG.runScenario(c,t);return{o:'notrun',obs:'Not run yet'}};
 
-/* ---------- independent benchmark ----------
-   Reference: every scenario, run on v2 with the control. Selection: the list above. Expected-affected labels are hand written. */
-function finish(q){const s=S(),sel=PG.selection(PG.clone(s.vopt)),rows=sel.map(x=>{const base=PG.runScenario(x.s,'base'),bare=PG.runScenario(x.s,'cand'),full=q.results[x.s.id];return{id:x.s.id,k:x.s.k,sel:x.sel,why:x.why,text:x.text,exp:!!x.s.aff,crit:!!x.s.crit,must:!!x.s.must,full:full.o,obs:full.obs,diff:base.o!==bare.o||base.o!==full.o,ev:x.s.rec}});
-  const miss=rows.filter(r=>r.exp&&!r.sel),gate=list=>list.some(r=>(r.must||r.crit)&&r.full!=='pass')?'held':'eligible',S1=rows.filter(r=>r.sel);
-  s.bench={snap:q.snap,rows,F:rows.length,S:S1.length,miss:miss.map(r=>r.id),missCrit:miss.filter(r=>r.crit).map(r=>r.id),extra:rows.filter(r=>r.sel&&!r.exp).map(r=>r.id),fails:rows.filter(r=>r.full!=='pass').map(r=>r.id),gFull:gate(rows),gSel:miss.length?'not reliable':gate(S1),reuse:rows.filter(r=>r.why==='reuse').map(r=>r.id),opt:PG.clone(s.vopt)};
-  s.bench.ok=!miss.length&&s.bench.gFull===s.bench.gSel;s.seen.bench=1;PG.aud('experiment',`Full comparison: ${s.bench.ok?'targeted selection missed nothing':'targeted selection missed '+(s.bench.miss.join(', ')||'the release decision')}`,{actor:'Evaluator',link:['vtabgo','bench']})}
-PG.benchOld=()=>S().bench&&JSON.stringify(S().bench.snap)!==JSON.stringify(snap());
+// Timed case bodies only. Excludes worker startup, transfer, UI pacing and baseline diagnostics.
+PG.runBenchmark=()=>{
+  const s=S(),snapshot=snap(),choices=PG.selection(),selected=choices.filter(x=>x.sel).map(x=>x.s);
+  const branch=list=>{
+    const results={},detail={},times={};
+    for(const c of list){
+      const t=now(),r=PG.runScenario(c,'ctrl');
+      times[c.id]=now()-t;
+      results[c.id]=r.o;detail[c.id]=r.obs;
+    }
+    const gate=list.some(c=>(c.must||c.crit)&&results[c.id]!=='pass')?'held':'eligible';
+    return {complete:true,snapshot:JSON.stringify(snapshot),gate,results,detail,times,ms:Object.values(times).reduce((a,b)=>a+b,0)};
+  };
+  const full=branch(C),targeted=branch(selected);
+  const rows=choices.map(x=>{
+    const c=x.s,id=c.id,base=c.k==='b'?PG.runScenario(c,'base').o:null,bare=c.k==='b'?PG.runScenario(c,'cand').o:null;
+    return {id,k:c.k,sel:x.sel,why:x.why,text:x.text,exp:!!c.aff,crit:!!c.crit,must:!!c.must,full:full.results[id],targeted:targeted.results[id]??null,obs:full.detail[id],diff:c.k==='b'&&(base!==bare||base!==full.results[id]),ev:c.rec};
+  });
+  const result=PG.sim.compare({full,targeted,catalog:C.map(c=>c.id),affected:C.filter(c=>c.aff).map(c=>c.id)});
+  const miss=result.missed||[],fails=rows.filter(x=>x.full!=='pass').map(x=>x.id);
+  const ok=result.ok&&full.gate==='eligible'&&targeted.gate==='eligible'&&!fails.length;
+  const reason=miss.length?'Missing affected checks: '+miss.join(', '):fails.length?'Unresolved or failed: '+fails.join(', '):!ok?'Selected results differ from the full catalog.':'All selected results agree with the full catalog.';
+  return {snap:snapshot,rows,F:C.length,S:selected.length,miss,missCrit:rows.filter(x=>x.crit&&miss.includes(x.id)).map(x=>x.id),
+    extra:rows.filter(x=>x.sel&&!x.exp).map(x=>x.id),fails,gFull:full.gate,gSel:targeted.gate,reuse:rows.filter(x=>x.why==='reuse').map(x=>x.id),
+    opt:PG.clone(s.vopt),ok,reason,comparison:result,engine:PG.sim.engine,full,targeted,at:new Date().toISOString()};
+};
+PG.benchOld=()=>!!S().bench&&JSON.stringify(S().bench.snap)!==JSON.stringify(snap());
+PG.benchmarkReady=()=>!!S().bench?.ok&&!PG.benchOld()&&S().bench.F===C.length;
 })();

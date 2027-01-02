@@ -1,9 +1,11 @@
 import {readFileSync} from 'node:fs'
-import {preflight,OFFICIAL_CATEGORIES} from '../infrastructure/register.mjs'
+import {preflight,localEvidence,OFFICIAL_CATEGORIES} from '../infrastructure/register.mjs'
 import {hackathonSubmissionGate} from '../packages/core/decision-probes.mjs'
 const receipt=process.argv.includes('--receipt')
 const rows=JSON.parse(readFileSync('specifications/hackathon/register.json','utf8'))
-const issues=preflight(rows,{receipt})
+const effective=localEvidence(rows,path=>readFileSync(path,'utf8'))
+for(const row of effective)if(row.reason)console.error(row.id+' '+row.reason)
+const issues=preflight(effective,{receipt})
 console.log(receipt?'Receipt-inclusive check':'Pre-entry check. HC11 proof follows actual submission.')
 for(const issue of issues)console.error(issue)
 console.log('Structural blockers: '+issues.length+'. Verify links, eligibility, rights, current rules, release and proof manually.')
